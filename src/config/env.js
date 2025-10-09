@@ -6,19 +6,19 @@
 const envConfig = {
   development: {
     API_BASE_URL: 'http://localhost:3000/api',
-    APP_TITLE: '华大康成官网-开发环境',
+    APP_TITLE: '华大康成-开发环境',
     DEBUG: true,
     LOG_LEVEL: 'debug'
   },
   test: {
     API_BASE_URL: 'https://test-api.huadakangcheng.com/api',
-    APP_TITLE: '华大康成官网-测试环境',
+    APP_TITLE: '华大康成-测试环境',
     DEBUG: true,
     LOG_LEVEL: 'info'
   },
   production: {
     API_BASE_URL: 'https://api.huadakangcheng.com/api',
-    APP_TITLE: '华大康成官网',
+    APP_TITLE: '华大康成',
     DEBUG: false,
     LOG_LEVEL: 'error'
   }
