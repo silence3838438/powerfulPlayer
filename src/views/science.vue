@@ -1,0 +1,1690 @@
+<template>
+	<div class="science-container">
+		<div class="science-bg">
+			<div class="science-text">
+				<h1 class="science-title" v-html="data.scienceContent.title"></h1>
+				<p class="science-subtitle" v-html="data.scienceContent.subtitle"></p>
+			</div>
+		</div>
+		<div class="science-pictures">
+			<div v-for="(picture, index) in data.sciencePictures" :key="picture.id" 
+				class="science-picture-item" 
+				:class="{ 'selected': data.selectedVideoIndex === index, 'unselected': data.selectedVideoIndex !== index }">
+				<img :src="picture.src" :alt="picture.alt" class="science-picture" 
+					@click="() => data.videoList[index] && switchVideo(data.videoList[index])" />
+				<!-- 当当前视频索引对应这个图片时，显示video-category-section -->
+				<div v-if="data.currentVideoIndex === index" class="video-category-section">
+					<div class="category-content">
+						<div class="category-text">
+							<h2 class="category-title">{{ data.currentVideoTitleDisplay.substring(0, 4) }}</h2>
+							<p class="category-subtitle">{{ data.currentVideoTitleEn.substring(0, 4) }}</p>
+						</div>
+						<button @click="togglePlay" class="category-play-btn">
+							<img :src="data.isPlaying ? pause : playVideo" alt="播放" class="category-play-icon" />
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		<VideoPlayer
+			:video-src="data.currentVideo"
+			:video-title="data.currentVideoTitle"
+			:poster="posterPic"
+			@video-ended="onVideoEnded"
+			@play="onPlay"
+			@pause="onPause"
+			@time-update="onTimeUpdate"
+			ref="videoPlayerRef"
+		/>
+		<div class="video-description">
+			<p class="description-text" v-html="data.scienceContent.videoDescription"></p>
+		</div>
+		<div class="divider-line">
+			<div class="more-videos-btn">
+				<span class="more-videos-text" v-html="data.scienceContent.moreVideosText"></span>
+			</div>
+		</div>
+		<div class="video-grid">
+			<div v-for="(video, index) in data.videoList.slice(0, 9)" :key="video.id" class="video-item" @click="switchVideo(video)">
+				<div class="video-cover">
+					<img :src="video.cover" :alt="video.title" class="cover-image" />
+					<div class="play-overlay">
+						<div class="play-icon-overlay">
+							<img :src="data.isPlaying && data.currentVideoIndex === index ? pause : playVideo" alt="播放" class="play-icon-white" />
+						</div>
+					</div>
+				</div>
+				<div class="video-title-item">
+					{{ video.title }}
+				</div>
+			</div>
+		</div>
+		
+		<!-- 视频索引指示器 -->
+		<div class="video-index-indicator">
+			<div class="index-dot"></div>
+			<div class="index-items">
+				<div 
+					v-for="(video, index) in data.videoList.slice(0, 9)" 
+					:key="`index-${video.id}`" 
+					class="index-item"
+					:class="{ 'active': data.currentVideoIndex === index }"
+					@click="switchVideo(video)"
+				>
+					{{ String(index + 1).padStart(2, '0') }}
+				</div>
+			</div>
+			<div class="index-dot"></div>
+		</div>
+		
+		<div class="home-footer">
+			<Footer :isFixed="false"></Footer>
+		</div>
+	</div>
+</template>
+
+<script setup>
+	import { ref, reactive, onMounted, onUnmounted } from 'vue'
+	import factory1 from '@/static/knowCompany.png'
+	import kepu1 from '@/static/kepu1.png'
+	import kepu2 from '@/static/kepu2.png'
+	import kepu3 from '@/static/kepu3.png'
+	import kepu4 from '@/static/kepu4.png'
+	import posterPic from '@/static/aboutUs2.png'
+	import dachengVideo from '@/static/dachengVideo.mp4'
+	import kepuPaopao from '@/static/kepuPaopao.png'
+	import pause from '@/static/pause.png'
+	import playVideo from '@/static/playVideo.png'
+	import Footer from '@/components/footer/index.vue'
+	import VideoPlayer from '@/components/video-player/index.vue'
+
+	// 统一数据管理
+	const data = reactive({
+		// 科普图片数据
+		sciencePictures: [
+			{
+				id: 1,
+				src: kepu1,
+				alt: '科普图片1'
+			},
+			{
+				id: 2,
+				src: kepu2,
+				alt: '科普图片2'
+			},
+			{
+				id: 3,
+				src: kepu3,
+				alt: '科普图片3'
+			},
+			{
+				id: 4,
+				src: kepu4,
+				alt: '科普图片4'
+			}
+		],
+		// 视频列表数据
+		videoList: [
+			{
+				id: 1,
+				title: '维生素D与孕期健康',
+				titleEn: 'Vitamin D and Pregnancy Health',
+				cover: kepu1,
+				src: dachengVideo,
+				category: '孕妇',
+				categoryEn: 'Pregnant Women'
+			},
+			{
+				id: 2,
+				title: '妊娠期糖尿病管理',
+				titleEn: 'Gestational Diabetes Management',
+				cover: kepu2,
+				src: dachengVideo,
+				category: '糖尿病',
+				categoryEn: 'Diabetes'
+			},
+			{
+				id: 3,
+				title: '孕期营养指导',
+				titleEn: 'Pregnancy Nutrition Guide',
+				cover: kepu3,
+				src: dachengVideo,
+				category: '营养',
+				categoryEn: 'Nutrition'
+			},
+			{
+				id: 4,
+				title: '胎儿发育监测',
+				titleEn: 'Fetal Development Monitoring',
+				cover: kepu4,
+				src: dachengVideo,
+				category: '胎儿',
+				categoryEn: 'Fetus'
+			},
+			{
+				id: 5,
+				title: '孕期运动建议',
+				titleEn: 'Pregnancy Exercise Recommendations',
+				cover: kepu1,
+				src: dachengVideo,
+				category: '运动',
+				categoryEn: 'Exercise'
+			},
+			{
+				id: 6,
+				title: '产前检查指南',
+				titleEn: 'Prenatal Examination Guide',
+				cover: kepu2,
+				src: dachengVideo,
+				category: '检查',
+				categoryEn: 'Examination'
+			},
+			{
+				id: 7,
+				title: '孕期心理调节',
+				titleEn: 'Pregnancy Psychological Adjustment',
+				cover: kepu3,
+				src: dachengVideo,
+				category: '心理',
+				categoryEn: 'Psychology'
+			},
+			{
+				id: 8,
+				title: '分娩准备事项',
+				titleEn: 'Delivery Preparation Items',
+				cover: kepu4,
+				src: dachengVideo,
+				category: '分娩',
+				categoryEn: 'Delivery'
+			},
+			{
+				id: 9,
+				title: '产后护理要点',
+				titleEn: 'Postpartum Care Essentials',
+				cover: kepu1,
+				src: dachengVideo,
+				category: '产后',
+				categoryEn: 'Postpartum'
+			},
+			{
+				id: 10,
+				title: '孕期睡眠管理',
+				titleEn: 'Pregnancy Sleep Management',
+				cover: kepu2,
+				src: dachengVideo,
+				category: '睡眠',
+				categoryEn: 'Sleep'
+			},
+			{
+				id: 11,
+				title: '孕期用药安全',
+				titleEn: 'Pregnancy Medication Safety',
+				cover: kepu3,
+				src: dachengVideo,
+				category: '用药',
+				categoryEn: 'Medication'
+			},
+			{
+				id: 12,
+				title: '孕期体重控制',
+				titleEn: 'Pregnancy Weight Control',
+				cover: kepu4,
+				src: dachengVideo,
+				category: '体重',
+				categoryEn: 'Weight'
+			},
+			{
+				id: 13,
+				title: '孕期口腔保健',
+				titleEn: 'Pregnancy Oral Health Care',
+				cover: kepu1,
+				src: dachengVideo,
+				category: '口腔',
+				categoryEn: 'Oral Health'
+			},
+			{
+				id: 14,
+				title: '孕期皮肤护理',
+				titleEn: 'Pregnancy Skin Care',
+				cover: kepu2,
+				src: dachengVideo,
+				category: '皮肤',
+				categoryEn: 'Skin Care'
+			},
+			{
+				id: 15,
+				title: '孕期环境安全',
+				titleEn: 'Pregnancy Environmental Safety',
+				cover: kepu3,
+				src: dachengVideo,
+				category: '环境',
+				categoryEn: 'Environment'
+			}
+		],
+		// 视频播放相关数据
+		isPlaying: false,
+		currentVideo: dachengVideo, // 本地视频文件
+		currentVideoTitle: '01维生素D与孕期妇女及胎儿健康', // 当前视频标题
+		// 当前分类数据
+		currentCategory: '孕妇',
+		currentCategoryEn: 'Pregnant Women',
+		// 当前视频标题数据
+		currentVideoTitleDisplay: '维生素D与孕期健康',
+		currentVideoTitleEn: 'Vitamin D and Pregnancy Health',
+		// 当前选中的视频索引
+		currentVideoIndex: 0,
+		// 当前选中的视频索引（用于science-pictures显示）
+		selectedVideoIndex: 0,
+		// 大成科普文字内容
+		scienceContent: {
+			title: '大成科普',
+			subtitle: 'SCIENCE POPULARIZATION',
+			videoDescription: '妊娠是每个女性生命中的重要阶段，对于胎儿和孕妇的健康都具有至关重要的意义。妊娠期糖尿病（GDM）与妊娠期高血压疾病HDCP是孕期常见的并发症。且易与妊娠期甲状腺疾病相伴随，易导致母婴出现不良的结局，如胎膜早破、剖宫产、胎儿窘迫、死胎、新生儿窒息、新生儿畸形等。在孕期中进行科学、规范的保健与健康管理，不仅能够保障胎儿的正常发育，还能预防孕妇在孕期出现与健康相关的问题。',
+			moreVideosText: '更多相关视频'
+		}
+	})
+
+	// 视频播放器引用
+	const videoPlayerRef = ref(null)
+
+	// 视频事件处理函数
+	const onVideoEnded = () => {
+		console.log('视频播放结束')
+		data.isPlaying = false
+	}
+
+	const onPlay = () => {
+		console.log('视频开始播放')
+		data.isPlaying = true
+	}
+
+	const onPause = () => {
+		console.log('视频暂停')
+		data.isPlaying = false
+	}
+
+	const onTimeUpdate = (currentTime) => {
+		console.log('视频时间更新:', currentTime)
+	}
+
+	// 切换播放/暂停
+	const togglePlay = () => {
+		if (videoPlayerRef.value) {
+			if (data.isPlaying) {
+				videoPlayerRef.value.pause()
+			} else {
+				videoPlayerRef.value.play()
+			}
+		}
+	}
+
+	// 切换视频
+	const switchVideo = (video) => {
+		console.log('切换视频被调用:', video)
+		if (!video) {
+			console.error('视频对象为空')
+			return
+		}
+		console.log('切换视频:', video.title, '分类:', video.category, video.categoryEn)
+		
+		// 检查是否是同一个视频
+		const videoIndex = data.videoList.findIndex(v => v.id === video.id)
+		const isSameVideo = data.currentVideoIndex === videoIndex
+		
+		data.currentVideo = video.src
+		data.currentVideoTitle = video.title
+		data.currentCategory = video.category
+		data.currentCategoryEn = video.categoryEn
+		
+		// 更新视频标题显示
+		data.currentVideoTitleDisplay = video.title
+		data.currentVideoTitleEn = video.titleEn
+		
+		// 更新当前视频索引（基于videoList中的索引）
+		data.currentVideoIndex = videoIndex
+		data.selectedVideoIndex = videoIndex
+		
+		console.log('当前分类已更新:', data.currentCategory, data.currentCategoryEn)
+		console.log('当前视频标题已更新:', data.currentVideoTitleDisplay, data.currentVideoTitleEn)
+		console.log('当前视频索引:', data.currentVideoIndex)
+		console.log('选中视频索引:', data.selectedVideoIndex)
+		
+		// 使用VideoPlayer组件的方法
+		if (videoPlayerRef.value) {
+			videoPlayerRef.value.load()
+			
+			if (isSameVideo) {
+				// 如果是同一个视频，切换播放/暂停状态
+				if (data.isPlaying) {
+					videoPlayerRef.value.pause()
+					data.isPlaying = false
+				} else {
+					videoPlayerRef.value.play()
+					data.isPlaying = true
+				}
+			} else {
+				// 如果是不同视频，开始播放
+				setTimeout(() => {
+					videoPlayerRef.value.play()
+					data.isPlaying = true
+				}, 100)
+			}
+		}
+	}
+</script>
+
+<style lang="scss" scoped>
+	.science-container {
+		padding: 0;
+		min-height: 100vh;
+		background-color: #f5f5f5;
+		margin-top: 60px;
+		padding-top: 0rem;
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		overflow-x: hidden;
+	}
+
+	.science-bg {
+		height: 12vh;
+		min-height: 100px;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		position: relative;
+		flex-shrink: 0;
+	}
+
+	.science-text {
+		position: absolute;
+		top: 30px;
+		text-align: center;
+		z-index: 2;
+	}
+
+	.science-title {
+		font-size: 1rem;
+		font-weight: bold;
+		color: #333;
+		margin: 0 0 5px 0;
+		font-family: 'Arial Black', Arial, sans-serif;
+	}
+
+	.science-subtitle {
+		font-size: 0.6rem;
+		color: #999;
+		margin: 0;
+	}
+
+	.science-image {
+		max-width: 100%;
+		max-height: 100%;
+		object-fit: contain;
+		margin-top: 250px;
+		width: auto;
+		height: auto;
+		flex-shrink: 0;
+	}
+
+
+	.science-pictures {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		margin: 0.5rem 2rem 0.5rem 2rem;
+		max-width: calc(100vw - 4rem);
+		padding: 0;
+		flex-shrink: 0;
+		width: 100%;
+	}
+	
+	.video-player {
+		margin: 2rem auto;
+		width: 100%;
+		max-width: 1000px;
+		flex-shrink: 0;
+	}
+	
+	.video-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1rem;
+		margin: 2rem auto 0;
+		width: 100%;
+		max-width: 1000px;
+		flex-shrink: 0;
+	}
+
+	.video-category-section {
+		position: absolute;
+		top: 90%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		width: 20rem;
+		height: 90px;
+		background-image: url('@/static/kepuPaopao.png');
+		background-size: cover;
+		background-position: center;
+		background-repeat: no-repeat;
+		border-radius: 15px;
+		overflow: hidden;
+		z-index: 10;
+	}
+
+	.category-content {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		height: 100%;
+		padding: 0 1rem;
+	}
+
+	.category-text {
+		display: flex;
+		flex-direction: column;
+		gap: 0rem;
+		align-items: flex-start;
+		text-align: left;
+	}
+
+	.category-title {
+		color: #fff;
+		font-size: 0.6rem;
+		font-weight: 600;
+		margin: 0;
+	}
+
+	.category-subtitle {
+		color: #fff;
+		font-size: 0.4rem;
+		margin: 0;
+		opacity: 0.8;
+	}
+
+	.category-play-btn {
+		background: transparent;
+		border: none;
+		cursor: pointer;
+		padding: 0.5rem;
+		border-radius: 50%;
+		transition: all 0.3s ease;
+		margin-right: 0.5rem;
+		margin-left: 0.5rem;
+	}
+
+	.category-play-btn:hover {
+		background: rgba(255, 255, 255, 0.1);
+		transform: scale(1.1);
+	}
+
+	.category-play-icon {
+		width: 14px;
+		height: 14px;
+		object-fit: contain;
+	}
+
+	.science-picture-item {
+		perspective: 1000px;
+		transition: transform 0.3s ease;
+		flex: 1;
+		height: 6rem;
+		position: relative;
+		// background-color: orange;
+	}
+
+	// 选中状态的图片样式
+	.science-picture-item.selected {
+		flex: 0 0 20rem;
+		height: 14rem;
+	}
+
+	// 未选中状态的图片样式
+	.science-picture-item.unselected {
+		flex: 0.8;
+		height: 9rem;
+		opacity: 0.7;
+	}
+
+	.science-picture {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border-radius: 15px;
+		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+		transition: all 0.3s ease;
+		transform-style: preserve-3d;
+		cursor: pointer;
+	}
+
+	.science-picture-item:hover {
+		transform: translateY(-10px) rotateX(5deg) rotateY(5deg);
+	}
+
+	.science-picture-item:hover .science-picture {
+		box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+		transform: scale(1.05);
+	}
+
+	.science-picture:active {
+		transform: scale(0.6);
+		box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+	}
+
+
+	.video-description {
+		margin: 2rem 2rem;
+		max-width: calc(100vw - 4rem);
+	}
+
+	.description-text {
+		font-size: 0.6rem;
+		line-height: 2.2;
+		color: #A1A1A1;
+		margin: 0 0 1.2rem 0;
+		text-align: justify;
+	}
+
+	.description-text:last-child {
+		margin-bottom: 0;
+	}
+
+	.divider-line {
+		height: 1px;
+		background-color: #CFCFCF;
+		margin: 2rem auto 0;
+		max-width: 1000px;
+		width: 100%;
+		position: relative;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		flex-shrink: 0;
+	}
+
+	.more-videos-btn {
+		background-color: #72B84A;
+		border-radius: 0.6rem;
+		padding: 0.3rem 0.9rem;
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		cursor: pointer;
+		transition: all 0.3s ease;
+	}
+
+	.more-videos-btn:hover {
+		background-color: #5a9a3a;
+		transform: translate(-50%, -50%) scale(1.05);
+	}
+
+	.more-videos-text {
+		color: rgba(255, 255, 255, 0.8);
+		font-size: 0.75rem;
+		font-weight: 500;
+		white-space: nowrap;
+		text-align: center;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 100%;
+	}
+
+	.video-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 0.1rem;
+		margin: 3rem 2rem;
+		max-width: calc(100vw - 4rem);
+	}
+
+	// 视频索引指示器
+	.video-index-indicator {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		margin: 2rem 0;
+		gap: 1rem;
+	}
+
+	.index-dot {
+		width: 8px;
+		height: 8px;
+		background-color: #6EBA44;
+		border-radius: 50%;
+	}
+
+	.index-items {
+		display: flex;
+		gap: 0.5rem;
+		align-items: center;
+		flex-wrap: wrap;
+		justify-content: center;
+	}
+
+	.index-item {
+		width: 16px;
+		height: 16px;
+		background-color: #6EBA44;
+		color: white;
+		border-radius: 50%;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		font-size: 8px;
+		font-weight: bold;
+		cursor: pointer;
+		transition: all 0.3s ease;
+	}
+
+	.index-item:hover {
+		transform: scale(1.1);
+	}
+
+	.index-item.active {
+		transform: scale(1.25);
+		font-size: 7px;
+		width: 15px;
+		height: 15px;
+	}
+
+	.video-item {
+		cursor: pointer;
+		transition: all 0.3s ease;
+		margin-bottom: 0.7rem;
+	}
+
+	.video-item:hover {
+		transform: translateY(-5px);
+	}
+
+	.video-cover {
+		position: relative;
+		width: 100%;
+		height: 10rem;
+		// border-radius: 5px;
+		overflow: hidden;
+		margin-bottom: 0.8rem;
+	}
+
+	.cover-image {
+		width: 85%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.play-overlay {
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		background: transparent;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		opacity: 1;
+		transition: opacity 0.3s ease;
+	}
+
+	.video-item:hover .play-overlay {
+		opacity: 1;
+	}
+
+	.play-icon-overlay {
+		width: 30px;
+		height: 30px;
+		background: transparent;
+		border-radius: 50%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.play-icon-white {
+		width: 30px;
+		height: 30px;
+		object-fit: contain;
+	}
+
+	.video-title-item {
+		font-size: 0.5rem;
+		color: #9D9D9D;
+		text-align: center;
+		line-height: 1.4;
+		font-weight: 500;
+	}
+
+	.video-container {
+		background: transparent;
+		border-radius: 15px;
+		overflow: hidden;
+		position: relative;
+		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+		transition: all 0.3s ease;
+	}
+
+	.video-container.fullscreen {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100vw;
+		height: 100vh;
+		z-index: 9999;
+		border-radius: 0;
+		background: #000;
+	}
+
+	.video-container.fullscreen .video-content {
+		height: calc(100vh - 140px);
+		margin-top: 60px;
+	}
+
+	.video-container.fullscreen .video-element {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+	}
+
+	.video-container.fullscreen .video-header {
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		width: 90%;
+		background: rgba(0, 0, 0, 0.8);
+		z-index: 10;
+	}
+
+	.video-container.fullscreen .video-controls-bottom {
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		width: 100%;
+		background: rgba(0, 0, 0, 0.8);
+		padding: 1rem 1.5rem;
+		justify-content: center;
+		z-index: 10;
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+	}
+
+	.video-container.fullscreen .video-controls-bottom .control-btn {
+		margin-left: 0;
+		z-index: 25;
+		position: relative;
+	}
+
+	.video-container.fullscreen .video-controls-bottom .progress-container {
+		flex: 1;
+		max-width: 400px;
+		margin: 0 1rem;
+		z-index: 25;
+		position: relative;
+	}
+
+	.video-container.fullscreen .video-controls-bottom .time-display {
+		position: absolute;
+		width: 25rem;
+		top: 3rem;
+		left: 43%;
+		right: 10rem;
+		display: flex;
+		justify-content: space-between;
+		font-size: 0.4rem;
+		color: rgba(255, 255, 255, 0.6);
+		font-family: monospace;
+		z-index: 30;
+	}
+
+	.video-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 0.8rem 2rem;
+		background:transparent;
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		z-index: 10;
+	}
+
+	.video-title {
+		color: #fff;
+		font-size: 0.6rem;
+		margin: 0;
+		font-weight: 600;
+	}
+
+	.video-controls-top {
+		display: flex;
+		gap: 0.1rem;
+	}
+
+	.screen-btn {
+		background: transparent;
+		border: none;
+		color: #fff;
+		cursor: pointer;
+		padding: 0.5rem;
+		border-radius: 5px;
+		transition: background-color 0.3s ease;
+	}
+
+	.screen-btn:hover {
+		background: rgba(255, 255, 255, 0.1);
+	}
+
+	.screen-icon {
+		width: 15px;
+		height: 15px;
+		object-fit: contain;
+	}
+
+	.video-content {
+		position: relative;
+		width: 100%;
+		height: 490px;
+		cursor: pointer;
+	}
+
+	.video-element {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.video-overlay {
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		background: rgba(0, 0, 0, 0.5);
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		z-index: 5;
+	}
+
+	.play-button {
+		width: 2rem;
+		height: 2rem;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		cursor: pointer;
+		transition: all 0.3s ease;
+	}
+
+	.play-button:hover {
+		// background: #fff;
+		transform: scale(1.1);
+	}
+
+	.play-icon {
+		width: 32px;
+		height: 32px;
+		object-fit: contain;
+	}
+
+	.video-controls-bottom {
+		display: flex;
+		align-items: center;
+		justify-content: flex-start;
+		padding: 0.1rem 1rem;
+		background: rgba(0, 0, 0, 0.8);
+		gap: 0.4rem;
+		position: relative;
+		width: 100%;
+		z-index: 20;
+	}
+
+	.control-btn {
+		background: transparent;
+		border: none;
+		color: #fff;
+		cursor: pointer;
+		padding: 0.5rem;
+		border-radius: 5px;
+		transition: all 0.3s ease;
+		font-size: 1.2rem;
+		z-index: 25;
+		position: relative;
+	}
+
+	.control-btn:hover {
+		background: rgba(255, 255, 255, 0.1);
+	}
+
+	.control-icon {
+		width: 16px;
+		height: 16px;
+		object-fit: contain;
+	}
+
+	.play-pause {
+		font-size: 1.5rem;
+	}
+
+	.progress-container {
+		flex: 1;
+		margin: 0 2rem;
+		margin-right: 3rem;
+		z-index: 25;
+		position: relative;
+	}
+
+	.progress-bar {
+		position: relative;
+		height: 2px;
+		background: rgba(255, 255, 255, 0.3);
+		border-radius: 1px;
+		cursor: pointer;
+	}
+
+	.progress-bg {
+		width: 100%;
+		height: 100%;
+		background: rgba(255, 255, 255, 0.3);
+		border-radius: 1.5px;
+	}
+
+	.progress-fill {
+		position: absolute;
+		top: 0;
+		left: 0;
+		height: 100%;
+		background: #72B84A;
+		border-radius: 1.5px;
+		transition: width 0.1s ease;
+	}
+
+	.time-display {
+		flex: 1;
+		position: absolute;
+		top: 2rem;
+		left: 10rem;
+		right: 4rem;
+		display: flex;
+		justify-content: space-between;
+		font-size: 0.4rem;
+		color: rgba(255, 255, 255, 0.6);
+		font-family: monospace;
+	}
+
+	// 图标样式
+	.icon-play::before { content: '▶'; }
+	.icon-pause::before { content: '⏸'; }
+	.icon-backward::before { content: '⏪'; }
+	.icon-forward::before { content: '⏩'; }
+	.icon-maximize::before { content: '⛶'; }
+	.icon-minimize::before { content: '⛷'; }
+
+	.home-footer {
+		width: 100%;
+		margin-top: 2rem;
+	}
+
+
+	// 手机端适配
+	// PC端响应式设计
+	@media (min-width: 1200px) {
+		.science-container {
+			min-height: 100vh;
+			display: flex;
+			flex-direction: column;
+		}
+		
+		.science-bg {
+			height: 15vh;
+			min-height: 120px;
+		}
+		
+		.science-image {
+			width: 60%;
+			max-width: 600px;
+			height: auto;
+			aspect-ratio: 2.5/1;
+		}
+		
+		.science-pictures {
+			margin: 2rem auto;
+			max-width: 1200px;
+			width: 90%;
+		}
+		
+		.science-picture-item {
+			height: 7rem;
+			min-height: 100px;
+		}
+		
+		.science-picture-item.selected {
+			flex: 0 0 25rem;
+			height: 9rem;
+		}
+		
+		.science-picture-item.unselected {
+			flex: 0.8;
+			height: 8rem;
+		}
+		
+		.video-category-section {
+			width: 17rem;
+			height: 5rem;
+		}
+		
+		.video-player {
+			margin: 2rem auto;
+			max-width: 1000px;
+			width: 85%;
+		}
+		
+		.video-container {
+			margin: 0 1rem;
+		}
+		
+		.video-content {
+			height: 500px;
+		}
+		
+		.video-grid {
+			margin: 3rem auto 0;
+			max-width: 1000px;
+			width: 85%;
+		}
+		
+		.video-item {
+			margin-bottom: 1rem;
+		}
+		
+		.video-cover {
+			height: 9rem;
+		}
+		
+		.video-title-item {
+			font-size: 0.8rem;
+		}
+		
+		.divider-line {
+			margin: 3rem auto 0;
+			max-width: 1000px;
+			width: 85%;
+		}
+		
+		.more-videos-btn {
+			width: 120px;
+			height: 35px;
+			font-size: 0.8rem;
+		}
+	}
+	
+	@media (min-width: 1600px) {
+		.science-container {
+			min-height: 100vh;
+		}
+		
+		.science-bg {
+			height: 18vh;
+			min-height: 150px;
+		}
+		
+		.science-image {
+			width: 50%;
+			max-width: 800px;
+			height: auto;
+			aspect-ratio: 2.2/1;
+		}
+		
+		.science-pictures {
+			max-width: 1400px;
+			width: 80%;
+		}
+		
+		.science-picture-item {
+			height: 8rem;
+			min-height: 120px;
+		}
+		
+		.science-picture-item.selected {
+			flex: 0 0 30rem;
+			height: 11rem;
+		}
+		
+		.science-picture-item.unselected {
+			height: 9rem;
+		}
+		
+		.video-category-section {
+			width: 17rem;
+			height: 5rem;
+		}
+		
+		.video-player {
+			max-width: 1200px;
+			width: 75%;
+		}
+		
+		.video-container {
+			margin: 0 1rem;
+		}
+		
+		.video-content {
+			height: 600px;
+		}
+		
+		.video-grid {
+			max-width: 1200px;
+			width: 75%;
+		}
+		
+		.video-cover {
+			height: 140px;
+		}
+		
+		.divider-line {
+			max-width: 1200px;
+			width: 75%;
+		}
+	}
+
+	@media (max-width: 720px) {
+		.science-container {
+			overflow-x: hidden;
+		}
+		.home-footer {
+			width: 100%;
+			margin-top: 2rem;
+		}
+
+		.science-bg {
+			height: 10vh;
+		}
+
+		.science-image {
+			width: 80%;
+			height: auto;
+			margin-top: 150px;
+		}
+
+		.science-title {
+			font-size: 0.8rem;
+		}
+
+		.science-subtitle {
+			font-size: 0.5rem;
+		}
+
+		.science-pictures {
+			gap: 0.5rem;
+			margin: 0.2rem 2rem;
+			max-width: calc(100vw - 4rem);
+			padding: 0;
+		}
+
+		.video-category-section {
+			position: absolute;
+			top: 55%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			width: 180px;
+			height: 45px;
+			z-index: 10;
+		}
+
+		.category-text {
+			align-items: flex-start;
+			text-align: left;
+		}
+
+		.category-title {
+			font-size: 0.4rem;
+		}
+
+		.category-subtitle {
+			font-size: 0.35rem;
+		}
+
+		.category-play-icon {
+			width: 12px;
+			height: 12px;
+		}
+
+		.science-picture-item {
+			width: 130px;
+			height: 35px;
+		}
+
+		// 选中状态的图片样式
+		.science-picture-item.selected {
+			flex: 0 0 150px;
+			height: 30px;
+		}
+
+		// 未选中状态的图片样式
+		.science-picture-item.unselected {
+			width: 130px;
+			height: 35px;
+			opacity: 0.7;
+		}
+
+		.science-picture {
+			width: 100%;
+		}
+
+
+		.video-description {
+			margin: 1.5rem 2rem;
+		}
+
+		.description-text {
+			font-size: 0.5rem;
+			line-height: 2.0;
+		}
+
+		.divider-line {
+			margin: 2rem 2rem 0 2rem;
+		}
+
+		.more-videos-btn {
+			// padding: 0.1rem 1rem;
+			height: 9px;
+			line-height: 9px;
+			text-align: center;
+		}
+
+		.more-videos-text {
+			font-size: 0.5rem;
+			color: rgba(255, 255, 255, 0.8);
+			text-align: center;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			height: 100%;
+		}
+
+		.video-grid {
+			grid-template-columns: repeat(3, 1fr);
+			gap: 0.5rem;
+			margin: 2rem 2rem;
+		}
+
+		// 视频索引指示器 - 768px
+		.video-index-indicator {
+			margin: 1.5rem 0;
+			gap: 0.8rem;
+		}
+
+		.index-dot {
+			width: 6px;
+			height: 6px;
+			background-color: #6EBA44;
+		}
+
+		.index-items {
+			gap: 0.4rem;
+		}
+
+		.index-item {
+			width: 10px;
+			height: 10px;
+			background-color: #6EBA44;
+			font-size: 4px;
+		}
+
+		.index-item.active {
+			transform: scale(1.25);
+			font-size: 6px;
+			width: 12px;
+			height: 12px;
+		}
+
+		.video-cover {
+			height: 80px;
+			border-radius: 8px;
+			overflow: hidden;
+		}
+
+		.cover-image {
+			border-radius: 8px;
+		}
+
+		.video-item {
+			margin-bottom: 0.7rem;
+			border-radius: 8px;
+			overflow: hidden;
+		}
+
+		.video-title-item {
+			font-size: 0.6rem;
+			color: #9D9D9D;
+		}
+
+		.play-icon-overlay {
+			width: 30px;
+			height: 30px;
+		}
+
+		.play-icon-white {
+			width: 24px;
+			height: 24px;
+		}
+
+		.video-content {
+			height: 150px;
+		}
+
+		.video-header {
+			padding: 0.6rem 1.5rem;
+		}
+
+		.video-title {
+			font-size: 0.6rem;
+		}
+
+		.video-controls-bottom {
+			padding: 0.1rem 1rem;
+			gap: 0.4rem;
+			background: rgba(0, 0, 0, 0.8);
+			position: relative;
+			width: 100%;
+		}
+
+		.progress-bar {
+			height: 2px;
+			border-radius: 1px;
+		}
+
+		.progress-bg {
+			border-radius: 1.5px;
+		}
+
+		.progress-fill {
+			border-radius: 1.5px;
+		}
+
+		.time-display {
+			flex: 1;
+			position: absolute;
+			top: 2rem;
+			left: 10rem;
+			right: 4rem;
+			justify-content: space-between;
+			font-size: 0.5rem;
+			color: rgba(255, 255, 255, 0.7);
+		}
+
+		.control-icon {
+			width: 16px;
+			height: 16px;
+		}
+
+		.play-icon {
+			width: 32px;
+			height: 32px;
+		}
+
+		.screen-icon {
+			width: 15px;
+			height: 15px;
+		}
+
+		.control-btn {
+			font-size: 1rem;
+		}
+
+		.play-pause {
+			font-size: 1.3rem;
+		}
+
+		.time-display {
+			font-size: 0.6rem;
+		}
+
+	}
+
+	@media (max-width: 480px) {
+		.science-bg {
+			height: 10vh;
+		}
+
+		.science-image {
+			width: 80%;
+			margin-top: 100px;
+		}
+
+		.science-pictures {
+			gap: 0.3rem;
+			margin: 0.3rem 1.5rem;
+			max-width: calc(100vw - 3rem);
+			padding: 0;
+		}
+
+		.video-category-section {
+			position: absolute;
+			top: 60%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			width: 170px;
+			height: 38px;
+			z-index: 10;
+		}
+
+		.category-text {
+			align-items: flex-start;
+			text-align: left;
+		}
+
+		.category-title {
+			font-size: 0.4rem;
+		}
+
+		.category-subtitle {
+			font-size: 0.35rem;
+		}
+
+		.category-play-icon {
+			width: 12px;
+			height: 12px;
+		}
+
+		.science-picture-item {
+			width: 140px;
+			height: 35px;
+		}
+
+		// 选中状态的图片样式
+		.science-picture-item.selected {
+			flex: 0 0 160px;
+			height: 35px;
+		}
+
+		// 未选中状态的图片样式
+		.science-picture-item.unselected {
+			width: 140px;
+			height: 35px;
+			opacity: 0.7;
+		}
+
+		.science-picture {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+
+
+		.video-description {
+			margin: 0 2rem;
+		}
+
+		.description-text {
+			font-size: 0.4rem;
+			line-height: 2;
+		}
+
+		.divider-line {
+			margin: 2rem 1.5rem 0 1.5rem;
+		}
+
+		.more-videos-btn {
+			padding: 0.2rem 0.8rem;
+		}
+
+		.more-videos-text {
+			font-size: 0.6rem;
+			color: rgba(255, 255, 255, 0.8);
+			text-align: center;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			height: 100%;
+		}
+
+		.video-grid {
+			grid-template-columns: repeat(3, 1fr);
+			gap: 0.4rem;
+			margin: 1.5rem 2rem;
+		}
+
+		// 视频索引指示器 - 480px
+		.video-index-indicator {
+			margin: 1rem 0;
+			gap: 0.6rem;
+		}
+
+		.index-dot {
+			width: 5px;
+			height: 5px;
+			background-color: #6EBA44;
+		}
+
+		.index-items {
+			gap: 0.3rem;
+		}
+
+		.index-item {
+			width: 12px;
+			height: 12px;
+			background-color: #6EBA44;
+			font-size: 5px;
+		}
+
+		.index-item.active {
+			transform: scale(1.25);
+			font-size: 7px;
+			width: 13px;
+			height: 13px;
+		}
+
+		.video-cover {
+			height: 70px;
+		}
+
+		.video-item {
+			margin-bottom: 0.7rem;
+		}
+
+		.video-title-item {
+			font-size: 0.45rem;
+			color: #9D9D9D;
+		}
+
+		.play-icon-overlay {
+			width: 25px;
+			height: 25px;
+		}
+
+		.play-icon-white {
+			width: 20px;
+			height: 20px;
+		}
+
+		.video-content {
+			height: 180px;
+		}
+
+		.video-header {
+			padding: 0.6rem 1rem;
+		}
+
+		.video-title {
+			font-size: 0.7rem;
+		}
+
+		.video-controls-bottom {
+			padding: 0.5rem 0.6rem;
+			gap: 0.2rem;
+			background-color: transparent;
+			position: relative;
+			width: 100%;
+		}
+
+		.progress-container {
+			flex: 1;
+			margin: 0 0.8rem;
+			margin-right: 1.5rem;
+			z-index: 25;
+			position: relative;
+		}
+
+		.progress-bar {
+			height: 2px;
+			border-radius: 1px;
+		}
+
+		.progress-bg {
+			border-radius: 1.5px;
+		}
+
+		.progress-fill {
+			border-radius: 1.5px;
+		}
+
+		.time-display {
+			position: absolute;
+			top: 4px;
+			left: 7rem;
+			right: 1.5rem;
+			justify-content: space-between;
+			font-size: 0.4rem;
+			color: rgba(255, 255, 255, 0.6);
+		}
+
+		.control-icon {
+			width: 14px;
+			height: 14px;
+		}
+
+		.play-icon {
+			width: 28px;
+			height: 28px;
+		}
+
+		.screen-icon {
+			width: 16px;
+			height: 16px;
+		}
+
+		.control-btn {
+			font-size: 0.9rem;
+		}
+
+		.play-pause {
+			font-size: 1.1rem;
+		}
+
+		.time-display {
+			font-size: 0.7rem;
+		}
+
+		.home-footer {
+			width: 100%;
+			margin-top: 2rem;
+		}
+	}
+</style>

@@ -1,0 +1,96 @@
+<template>
+  <div class="common-layout">
+    <el-container>
+      <el-header :style="{ background: headerBackgroundColor }">
+        <Header></Header>
+      </el-header>
+      <el-container>
+        <el-main>
+          <RouterView />
+        </el-main>
+      </el-container>
+    </el-container>
+  </div>
+</template>
+<script setup>
+import { RouterView, useRoute } from 'vue-router'
+import { computed } from 'vue'
+import Header from '@/components/header/index.vue'
+
+const route = useRoute()
+
+// 根据当前路由设置header背景色
+const headerBackgroundColor = computed(() => {
+  if (route.path === '/product') {
+    return 'rgba(111, 186, 69, 0.8)'
+  }
+  if (route.path === '/science') {
+    return 'rgba(111, 186, 69, 0.8)'
+  }
+  if (route.path === '/factory') {
+    return 'rgba(111, 186, 69, 0.8)'
+  }
+  if (route.path === '/about') {
+    return 'rgba(111, 186, 69, 0.8)'
+  }
+  return 'rgba(128, 128, 128, 0.5)'
+})
+</script>
+
+<style scoped lang="scss">
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body, html {
+  background-color: transparent;
+}
+
+
+@media only screen and (max-width: 1200px) {
+  .header {
+    padding: .2rem .3rem;
+  }
+}
+
+.common-layout {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  overflow-x: hidden;
+}
+
+.el-main {
+  background-color: transparent;
+  color: #333;
+  text-align: center;
+  padding: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: calc(100vh);
+}
+
+.el-container {
+  position: relative;
+  height: 100vh;
+  overflow-x: hidden;
+}
+
+  .el-header {
+    height: 60px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    color: #333;
+    text-align: center;
+    z-index: 100;
+    margin: 0;
+    padding: 0;
+    transition: all .6s;
+  }
+
+</style>
