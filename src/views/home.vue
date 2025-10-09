@@ -14,7 +14,7 @@
 		</div>
 		<div class="home-part">
 			<div class="detail-button">
-				<span class="detail-text">查看详情</span>
+				<span class="detail-text">查看详情99</span>
 				<img style="width:9px;height:9px;" :src="homeRightArrow" />
 			</div>
 		</div>
