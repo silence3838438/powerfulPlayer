@@ -1,0 +1,678 @@
+<template>
+  <div class="video-player">
+    <div class="video-container" :class="{ 'fullscreen': isFullscreen }">
+      <div class="video-header">
+        <h3 class="video-title">{{ videoTitle }}</h3>
+        <div class="video-controls-top">
+          <button @click="toggleSmallScreen" class="screen-btn">
+            <img :src="smallScreen" alt="小屏" class="screen-icon" />
+          </button>
+          <button @click="toggleFullScreen" class="screen-btn">
+            <img :src="fullScreen" alt="全屏" class="screen-icon" />
+          </button>
+        </div>
+      </div>
+      <div class="video-content" @click="togglePlay">
+        <video 
+          ref="videoPlayer"
+          :src="videoSrc"
+          @timeupdate="updateProgress"
+          @loadedmetadata="updateDuration"
+          @ended="onVideoEnded"
+          :poster="poster"
+          class="video-element"
+        ></video>
+        <div class="video-overlay">
+          <div class="play-button">
+            <img :src="isPlaying ? pauseIcon : playIcon" alt="播放/暂停" class="play-icon" />
+          </div>
+        </div>
+      </div>
+      <div class="video-controls-bottom">
+        <button @click.stop="seekBackward" class="control-btn">
+          <img :src="backIcon" alt="后退" class="control-icon" />
+        </button>
+        <button @click.stop="togglePlay" class="control-btn play-pause">
+          <img :src="isPlaying ? pauseIcon : playIcon" alt="播放/暂停" class="control-icon" />
+        </button>
+        <button @click.stop="seekForward" class="control-btn">
+          <img :src="frontIcon" alt="前进" class="control-icon" />
+        </button>
+        <div class="progress-container">
+          <div class="progress-bar" @click.stop="seekTo">
+            <div class="progress-bg"></div>
+            <div class="progress-fill" :style="{ width: progressPercentage + '%' }"></div>
+          </div>
+        </div>
+        <div class="time-display">
+          <span style="font-size:0.4rem;" class="current-time">{{ formatTime(currentTime) }}</span>
+          <span style="font-size: 0.4rem;" class="duration">{{ formatTime(duration) }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { ref, onMounted, onUnmounted, watch } from 'vue'
+import backVideo from '@/static/backVideo.png'
+import pause from '@/static/pause.png'
+import playVideo from '@/static/playVideo.png'
+import frontVideo from '@/static/frontVideo.png'
+import smallScreen from '@/static/smallScreen.png'
+import fullScreen from '@/static/fullScreen.png'
+
+// Props
+const props = defineProps({
+  videoSrc: {
+    type: String,
+    required: true
+  },
+  videoTitle: {
+    type: String,
+    default: '视频标题'
+  },
+  poster: {
+    type: String,
+    default: ''
+  },
+  playIcon: {
+    type: String,
+    default: playVideo
+  },
+  backIcon: {
+    type: String,
+    default: backVideo
+  },
+  pauseIcon: {
+    type: String,
+    default: pause
+  },
+  frontIcon: {
+    type: String,
+    default: frontVideo
+  },
+  smallScreenIcon: {
+    type: String,
+    default: smallScreen
+  },
+  fullScreenIcon: {
+    type: String,
+    default: fullScreen
+  }
+})
+
+// Emits
+const emit = defineEmits(['videoEnded', 'play', 'pause', 'timeUpdate'])
+
+// Refs
+const videoPlayer = ref(null)
+const isPlaying = ref(false)
+const isFullscreen = ref(false)
+const currentTime = ref(0)
+const duration = ref(0)
+const progressPercentage = ref(0)
+
+// 播放/暂停切换
+const togglePlay = () => {
+  if (videoPlayer.value) {
+    if (isPlaying.value) {
+      videoPlayer.value.pause()
+      emit('pause')
+    } else {
+      videoPlayer.value.play()
+      emit('play')
+    }
+    isPlaying.value = !isPlaying.value
+  }
+}
+
+// 小屏切换
+const toggleSmallScreen = () => {
+  if (isFullscreen.value) {
+    if (document.exitFullscreen) {
+      document.exitFullscreen()
+    } else if (document.webkitExitFullscreen) {
+      document.webkitExitFullscreen()
+    } else if (document.mozCancelFullScreen) {
+      document.mozCancelFullScreen()
+    } else if (document.msExitFullscreen) {
+      document.msExitFullscreen()
+    }
+    isFullscreen.value = false
+  }
+}
+
+// 全屏切换
+const toggleFullScreen = () => {
+  if (!isFullscreen.value) {
+    const container = document.querySelector('.video-container')
+    if (container.requestFullscreen) {
+      container.requestFullscreen()
+    } else if (container.webkitRequestFullscreen) {
+      container.webkitRequestFullscreen()
+    } else if (container.mozRequestFullScreen) {
+      container.mozRequestFullScreen()
+    } else if (container.msRequestFullscreen) {
+      container.msRequestFullscreen()
+    }
+    isFullscreen.value = true
+  } else {
+    if (document.exitFullscreen) {
+      document.exitFullscreen()
+    } else if (document.webkitExitFullscreen) {
+      document.webkitExitFullscreen()
+    } else if (document.mozCancelFullScreen) {
+      document.mozCancelFullScreen()
+    } else if (document.msExitFullscreen) {
+      document.msExitFullscreen()
+    }
+    isFullscreen.value = false
+  }
+}
+
+// 快进
+const seekForward = () => {
+  if (videoPlayer.value) {
+    videoPlayer.value.currentTime += 10
+  }
+}
+
+// 快退
+const seekBackward = () => {
+  if (videoPlayer.value) {
+    videoPlayer.value.currentTime -= 10
+  }
+}
+
+// 进度条点击
+const seekTo = (event) => {
+  if (videoPlayer.value) {
+    const progressBar = event.currentTarget
+    const rect = progressBar.getBoundingClientRect()
+    const clickX = event.clientX - rect.left
+    const percentage = clickX / rect.width
+    videoPlayer.value.currentTime = percentage * duration.value
+  }
+}
+
+// 更新进度
+const updateProgress = () => {
+  if (videoPlayer.value) {
+    currentTime.value = videoPlayer.value.currentTime
+    progressPercentage.value = (currentTime.value / duration.value) * 100
+    emit('timeUpdate', currentTime.value)
+  }
+}
+
+// 更新时长
+const updateDuration = () => {
+  if (videoPlayer.value) {
+    duration.value = videoPlayer.value.duration
+  }
+}
+
+// 视频结束
+const onVideoEnded = () => {
+  isPlaying.value = false
+  currentTime.value = 0
+  progressPercentage.value = 0
+  emit('videoEnded')
+}
+
+// 格式化时间显示
+const formatTime = (time) => {
+  if (isNaN(time)) return '00:00'
+  const minutes = Math.floor(time / 60)
+  const seconds = Math.floor(time % 60)
+  return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`
+}
+
+// 全屏状态监听
+const handleFullscreenChange = () => {
+  isFullscreen.value = !!(
+    document.fullscreenElement ||
+    document.webkitFullscreenElement ||
+    document.mozFullScreenElement ||
+    document.msFullscreenElement
+  )
+}
+
+// 监听视频源变化
+watch(() => props.videoSrc, (newSrc) => {
+  if (videoPlayer.value && newSrc) {
+    videoPlayer.value.load()
+  }
+})
+
+// 组件挂载时添加事件监听
+onMounted(() => {
+  document.addEventListener('fullscreenchange', handleFullscreenChange)
+  document.addEventListener('webkitfullscreenchange', handleFullscreenChange)
+  document.addEventListener('mozfullscreenchange', handleFullscreenChange)
+  document.addEventListener('MSFullscreenChange', handleFullscreenChange)
+})
+
+// 组件卸载时移除事件监听
+onUnmounted(() => {
+  document.removeEventListener('fullscreenchange', handleFullscreenChange)
+  document.removeEventListener('webkitfullscreenchange', handleFullscreenChange)
+  document.removeEventListener('mozfullscreenchange', handleFullscreenChange)
+  document.removeEventListener('MSFullscreenChange', handleFullscreenChange)
+})
+
+// 暴露方法给父组件
+defineExpose({
+  play: () => {
+    if (videoPlayer.value) {
+      videoPlayer.value.play()
+      isPlaying.value = true
+    }
+  },
+  pause: () => {
+    if (videoPlayer.value) {
+      videoPlayer.value.pause()
+      isPlaying.value = false
+    }
+  },
+  load: () => {
+    if (videoPlayer.value) {
+      videoPlayer.value.load()
+    }
+  }
+})
+</script>
+
+<style lang="scss" scoped>
+.video-player {
+  margin: 1.5rem 2rem;
+  max-width: calc(100vw - 4rem);
+}
+
+.video-container {
+  background: transparent;
+  border-radius: 25px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  margin-top: 0rem;
+  margin: 0 1rem;
+  padding-bottom: 1rem;
+}
+
+.video-container::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.1));
+  pointer-events: none;
+  z-index: 1;
+}
+
+.video-container.fullscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  border-radius: 0;
+  margin-top: 0;
+}
+
+.video-container.fullscreen::after {
+  height: 3rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.2));
+  z-index: 5;
+}
+
+.video-container.fullscreen .video-content {
+  height: calc(100vh - 140px);
+  margin-top: 60px;
+}
+
+.video-container.fullscreen .video-element {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-color: #000;
+}
+
+.video-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent);
+  padding: 1rem 1.5rem;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.video-title {
+  color: white;
+  font-size: 1rem;
+  margin: 0;
+  font-weight: bold;
+}
+
+.video-controls-top {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.screen-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.3rem;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+}
+
+.screen-btn:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.screen-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.video-content {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  cursor: pointer;
+}
+
+.video-element {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-color: #000;
+}
+
+.video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+  transition: background 0.3s ease;
+}
+
+.video-overlay:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.play-button {
+  width: 80px;
+  height: 80px;
+  background: transparent;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0.8;
+}
+
+.play-button:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.play-icon {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.video-controls-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.3));
+  padding: 1.5rem 1.2rem 0rem 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 10;
+}
+
+.control-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.3rem;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+}
+
+.control-btn:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.control-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.progress-container {
+  flex: 1;
+  margin: 0 1rem;
+  position: relative;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 1.5px;
+  cursor: pointer;
+  position: relative;
+}
+
+.progress-bg {
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+}
+
+.progress-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: #16af4f;
+  border-radius: 2px;
+  transition: width 0.1s ease;
+}
+
+.time-display {
+  color: white;
+  align-items: center;
+  position: absolute;
+  left: 9.3rem;
+  right: 9rem;
+  width: 81%;
+  top: 77%;
+  transform: translateY(-50%);
+  font-size: 0.6rem;
+  display: flex;
+  justify-content: space-between;
+  z-index: 15;
+}
+
+.current-time,
+.duration {
+  font-size: 0.5rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+// 响应式设计
+@media (max-width: 768px) {
+  .video-player {
+    margin: 1.5rem 2rem;
+  }
+  
+  .video-container::after {
+    height: 1.5rem;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.08));
+  }
+
+  .video-content {
+    height: 250px;
+  }
+
+  .video-header {
+    padding: 0.6rem 1.5rem;
+  }
+
+  .video-title {
+    font-size: 0.6rem;
+  }
+
+  .video-controls-bottom {
+    padding: 1rem 1rem 0.1rem 1rem;
+    gap: 0.4rem;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.2));
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+  }
+
+  .progress-bar {
+    height: 2px;
+    border-radius: 1px;
+  }
+
+  .progress-container {
+    margin: 0 3rem 0 0;
+    margin-right: 3rem;
+  }
+
+  .time-display {
+    position: absolute;
+	left: 6.8rem;
+    right: 8.5rem;
+	width: 63%;
+    top: 79%;
+    transform: translateY(-50%);
+    font-size: 0.25rem;
+  }
+
+  .screen-icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  .control-icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  .play-icon {
+    width: 25px;
+    height: 25px;
+  }
+
+  .play-button {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  .video-player {
+    margin: 0.8rem 2rem;
+  }
+  
+  .video-container::after {
+    height: 1rem;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.06));
+  }
+
+  .video-content {
+    height: 220px;
+  }
+
+  .video-header {
+    padding: 0.8rem 1.2rem;
+  }
+
+  .video-title {
+    font-size: 0.8rem;
+  }
+
+  .video-controls-bottom {
+    padding: 0.8rem 0.8rem 0.6rem 0.8rem;
+    gap: 0.3rem;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.2));
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+  }
+
+  .progress-bar {
+    height: 2px;
+    border-radius: 1px;
+  }
+
+  .progress-container {
+    margin: 0 0.8rem;
+    margin-right: 1.5rem;
+  }
+
+  .time-display {
+    position: absolute;
+	left: 6.8rem;
+	right: 8.5rem;
+	width: 63%;
+	top: 79%;
+	transform: translateY(-50%);
+	font-size: 0.25rem;
+  }
+
+  .screen-icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .control-icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .play-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .play-button {
+    width: 50px;
+    height: 50px;
+  }
+}
+</style>
