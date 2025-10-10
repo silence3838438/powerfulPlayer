@@ -21,8 +21,8 @@
 		<div class="applicable-population">
 			<div class="top-people">
 				<div style="display: flex;flex-direction: column;">
-					<span style="font-size: 0.8rem;font-weight: bold;">适用人群</span>
-					<span style="font-size: 0.4rem;color:gray;margin-top: 5px;">口感消新、居冢必苗，老人孩子都发喝</span>
+					<span style="font-size: 1.1rem;font-weight: bold;">适用人群</span>
+					<span style="font-size: 0.6rem;color:gray;margin-top: 5px;">口感消新、居冢必苗，老人孩子都发喝</span>
 				</div>
 				<div class="people-button">
 					<span class="people-detail-text">查看详情</span>
@@ -41,8 +41,8 @@
 			<div class="healthy-view">
 				<div class="healthy-top-people">
 					<div style="display: flex;flex-direction: column;">
-						<span style="font-size:10px;font-weight: bold;">随时随D健康加D</span>
-						<span style="font-size:8px;color:gray;margin-top: 5px;">每天喝一杯，补充维生素D，变得超享受</span>
+						<span style="font-size:1.1rem;font-weight: bold;">随时随D健康加D</span>
+						<span style="font-size:0.6rem;color:gray;margin-top: 5px;">每天喝一杯，补充维生素D，变得超享受</span>
 					</div>
 					<div class="arrow-buttons">
 						<img :src="homeLeftArrow" alt="左箭头" class="arrow-left" />
@@ -236,6 +236,8 @@
 	.carousel-view {
 		width: 100vw;
 		margin-top: 60px;
+		position: relative;
+		z-index: 10;
 		-webkit-transform: translateZ(0);
 		transform: translateZ(0);
 		-webkit-backface-visibility: hidden;
@@ -247,11 +249,11 @@
 		cursor: pointer;
 		
 		&:hover {
-			transform: scale(1.05) translateZ(0);
+			transform: scale(1.02) translateZ(0);
 		}
 		
 		&:active {
-			transform: scale(1.08) translateZ(0);
+			transform: scale(1.05) translateZ(0);
 		}
 		
 		&.carousel-switch-animation {
@@ -335,7 +337,7 @@
 
 	.detail-text {
 		color: rgba(255, 255, 255, 0.7);
-		font-size: 8px;
+		font-size: 10px;
 		font-weight: 500;
 		white-space: nowrap;
 	}
@@ -390,7 +392,7 @@
 			}
 
 			.people-detail-text {
-				font-size: 8px;
+				font-size: 10px;
 				font-weight: 500;
 				white-space: nowrap;
 				color: rgba(255, 255, 255, 0.7);
@@ -534,8 +536,8 @@
 		justify-content: space-between;
 		align-items: center;
 		margin-top: 20px;
-		gap: 1rem;
-		padding: 0 1rem;
+		gap: 0rem;
+		padding: 0 0.5rem;
 		/* Safari兼容性修复 */
 		-webkit-box-orient: horizontal;
 		-webkit-box-direction: normal;
@@ -553,7 +555,7 @@
 		padding: 0;
 		cursor: pointer;
 		transition: transform 0.3s ease;
-		margin: 0 0.05rem;
+		margin: 0 0.02rem;
 		text-align: center;
 	}
 
@@ -571,7 +573,7 @@
 	}
 
 	.healthy-title {
-		font-size: 0.7rem;
+		font-size: 0.9rem;
 		color: #333;
 		text-align: center;
 		width: 100%;
@@ -583,7 +585,7 @@
 	}
 
 	.healthy-subtitle {
-		font-size: 0.5rem;
+		font-size: 0.6rem;
 		color: #666;
 		text-align: center;
 		margin-top: 2px;
@@ -626,12 +628,13 @@
 	}
 
 	.healthy-image {
-		width: 100%;
+		width: 85%;
 		height: 18rem;
-		object-fit: contain;
+		object-fit: cover;
 		display: block;
 		max-width: 100%;
-		margin: 1rem auto;
+		margin: 0.5rem auto;
+		border-radius: 1rem;
 		// background-color: orange;
 		/* Safari兼容性修复 */
 		-webkit-object-fit: contain;
@@ -639,7 +642,7 @@
 	}
 
 	.category-name {
-		font-size: 12px;
+		font-size: 14px;
 		color: #333;
 		font-weight: 500;
 		text-align: center;

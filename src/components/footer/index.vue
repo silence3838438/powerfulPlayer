@@ -14,8 +14,8 @@
 			</div>
 			<div class="footer-copyright">
 				<div class="copyright-text">
-					<span style="font-size:0.5rem;">© 2024 南京大成电子商务有限公司 版权所有</span>
-					<span style="font-size:0.5rem;" class="icp-info">
+					<span style="font-size:0.7rem;">© 2024 南京大成电子商务有限公司 版权所有</span>
+					<span style="font-size:0.7rem;" class="icp-info">
 						<img :src="homeBeianIcon" alt="ICP备案图标" class="icp-icon" />
 						京ICP备2024000000号-1
 					</span>
@@ -160,8 +160,8 @@ const bottomIcons = ref([
 	gap: 5px;
 }
 .footer-bottom-icon {
-	width: 100px;
-	height: 15px;
+	width: 130px;
+	height: 17px;
 	object-fit: contain;
 }
 

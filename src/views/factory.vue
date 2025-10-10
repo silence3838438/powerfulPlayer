@@ -28,11 +28,7 @@
 								<img :src="icon.src" :alt="icon.alt" class="icon-image" />
 							</div>
 						</div>
-						<div class="top-right-title">
-							<p class="title-line-1" v-html="data.factoryContent.tab0.titleLine1"></p>
-							<p class="title-line-2" v-html="data.factoryContent.tab0.titleLine2"></p>
-							<p class="title-line-3" v-html="data.factoryContent.tab0.titleLine3"></p>
-						</div>
+						<div class="top-right-title" v-html="data.factoryContent.tab0.topRightText"></div>
 					</div>
 					<div class="zizhi-view">
 						<div class="zizhi-text">
@@ -60,11 +56,7 @@
 								<img :src="icon.src" :alt="icon.alt" class="icon-image" />
 							</div>
 						</div>
-						<div class="top-right-title">
-							<p class="title-line-1" v-html="data.factoryContent.tab1.titleLine1"></p>
-							<p class="title-line-2" v-html="data.factoryContent.tab1.titleLine2"></p>
-							<p class="title-line-3" v-html="data.factoryContent.tab1.titleLine3"></p>
-						</div>
+						<div class="top-right-title" v-html="data.factoryContent.tab1.topRightText"></div>
 					</div>
 					<div class="zizhi-view">
 						<div class="zizhi-text">
@@ -92,11 +84,7 @@
 								<img :src="icon.src" :alt="icon.alt" class="icon-image" />
 							</div>
 						</div>
-						<div class="top-right-title">
-							<p class="title-line-1" v-html="data.factoryContent.tab2.titleLine1"></p>
-							<p class="title-line-2" v-html="data.factoryContent.tab2.titleLine2"></p>
-							<p class="title-line-3" v-html="data.factoryContent.tab2.titleLine3"></p>
-						</div>
+						<div class="top-right-title" v-html="data.factoryContent.tab2.topRightText"></div>
 					</div>
 					<div class="zizhi-view">
 						<div class="zizhi-text">
@@ -268,26 +256,20 @@
 		// 工厂介绍文字内容
 		factoryContent: {
 			tab0: {
-				mainText: '公司拥有占地200余亩的地栽无公害金佛手种植示范基地，坐落于金华城市森林公园<br>严格依照 GAP标准化进行管理。<br>从土壤养护到果实采摘的每一个环节都进行严格把控，全力确保金佛手的高品质。',
-				titleLine1: '金佛手生物医药以金佛手为媒，融合自然与科技，致力为大众带来健康福祉。',
-				titleLine2: '未来，金佛手生物医药秉持"以匠心做真品，用诚信闯天下"的经营理念，',
-				titleLine3: '个断开拍进取，为生物医约行业及健康产业页献力量',
+				mainText: '公司拥有占地200余亩的地栽无公害金佛手种植示范基地，坐落于金华城市森林公园，严格依照GAP标准化进行管理。<br>从土壤养护到果实采摘的每一个环节都进行严格把控，全力确保金佛手的高品质。',
+				topRightText: '金佛手生物医药以金佛手为媒，融合自然与科技，致力为大众带来健康福祉。<br>未来，金佛手生物医药秉持"以匠心做真品，用诚信闯天下"的经营理念，<br>个断开拍进取，为生物医约行业及健康产业页献力量',
 				zizhiTitle: '公司资质',
 				zizhiSubtitle: 'COMPANY QULIFICATION'
 			},
 			tab1: {
-				mainText: '公司不仅有优质种植基地，还配备全国领先的生产加工设备。<br>厂房面积近 3.5万平方米，完善配套设施与完整质量检测体系确保产品品质卓越。<br>从原材料精心挑选到生产过程严格把控，金佛手生物医药以高标准要求自己，总投资超一亿元，只为提供最优质产品。',
-				titleLine1: '华大康成种植基地以现代化农业技术为支撑，融合传统种植智慧与现代科技，致力为消费者提供优质农产品。',
-				titleLine2: '未来，华大康成种植基地秉持"绿色种植，品质为先"的发展理念，',
-				titleLine3: '持续创新种植技术，为农业现代化和食品安全贡献重要力量',
+				mainText: '公司不仅有优质种植基地，还配备全国领先的生产加工设备，厂房面积近3.5万平方米。<br>完善配套设施与完整质量检测体系确保产品品质卓越，从原材料精心挑选到生产过程严格把控，金佛手生物医药以高标准要求自己，总投资超一亿元，只为提供最优质产品。',
+				topRightText: '华大康成种植基地以现代化农业技术为支撑，融合传统种植智慧与现代科技，致力为消费者提供优质农产品。<br>未来，华大康成种植基地秉持"绿色种植，品质为先"的发展理念，<br>持续创新种植技术，为农业现代化和食品安全贡献重要力量',
 				zizhiTitle: '公司资质',
 				zizhiSubtitle: 'COMPANY QULIFICATION'
 			},
 			tab2: {
-				mainText: '金佛手生物医药以"诚信为本，品质至上"为核心价值观，践行原材料选取和生产细节中。<br>深知诚信待客户、以高品质产品回报社会赢得认可与信赖<br>"创新进取，追求卓越"。专业研发团队与知名科研机构和高校合作，<br>挖掘金佛手食用及药用价值，从普通食品、功能食品、保健食品、日化品及化妆品,凝聚着对健康的执着追求与创新努力。',
-				titleLine1: '金佛手生物医药以金佛手为媒，融合自然与科技，致力为大众带来健康福祉。',
-				titleLine2: '未来，金佛手生物医药秉持"以匠心做真品，用诚信闯天下"的经营理念，',
-				titleLine3: '个断开拍进取，为生物医约行业及健康产业页献力量',
+				mainText: '金佛手生物医药以"诚信为本，品质至上"为核心价值观，践行在原材料选取和生产细节中，深知诚信待客户、以高品质产品回报社会赢得认可与信赖。<br>"创新进取，追求卓越"，专业研发团队与知名科研机构和高校合作，挖掘金佛手食用及药用价值，从普通食品、功能食品、保健食品、日化品及化妆品，凝聚着对健康的执着追求与创新努力。',
+				topRightText: '金佛手生物医药以金佛手为媒，融合自然与科技，致力为大众带来健康福祉。<br>未来，金佛手生物医药秉持"以匠心做真品，用诚信闯天下"的经营理念，<br>个断开拍进取，为生物医约行业及健康产业页献力量',
 				zizhiTitle: '公司资质',
 				zizhiSubtitle: 'COMPANY QULIFICATION'
 			}
@@ -343,7 +325,7 @@
 	}
 
 	.factory-title {
-		font-size: 1rem;
+		font-size: 1.1rem;
 		font-weight: bold;
 		color: #333;
 		margin: 0 0 5px 0;
@@ -351,7 +333,7 @@
 	}
 
 	.factory-subtitle {
-		font-size: 0.6rem;
+		font-size: 0.8rem;
 		color: #999;
 		margin: 0;
 	}
@@ -390,7 +372,7 @@
 	.tab-item {
 		padding: 1rem 2rem;
 		cursor: pointer;
-		font-size: 1rem;
+		font-size: 0.8rem;
 		color: #666;
 		border-bottom: 3px solid transparent;
 		transition: all 0.3s ease;
@@ -439,9 +421,11 @@
 
 	.content-item p {
 		color: #666666;
-		line-height: 1.2rem;
-		font-size: 0.6rem;
+		line-height: 1.6rem;
+		font-size: 0.8rem;
 		text-align: center;
+		max-width: 800px;
+		margin: 0 auto;
 	}
 
 	.content-bg-image {
@@ -549,24 +533,10 @@
 		font-size: 0.6rem;
 		line-height: 1.2rem;
 		text-align: right;
-		max-width: 350px;
+		max-width: 450px;
 		z-index: 10;
 	}
 
-	.title-line-1 {
-		margin: 0 0 0.2rem 0;
-		text-align: right;
-	}
-
-	.title-line-2 {
-		margin: 0 0 0.2rem 2rem;
-		text-align: right;
-	}
-
-	.title-line-3 {
-		margin: 0 0 0 4rem;
-		text-align: right;
-	}
 
 	.zizhi-view {
 		height: 5rem;
@@ -582,7 +552,7 @@
 	}
 
 	.zizhi-title {
-		font-size: 1rem;
+		font-size: 1.1rem;
 		font-weight: bold;
 		color: #333;
 		margin: 0 0 5px 0;
@@ -590,7 +560,7 @@
 	}
 
 	.zizhi-subtitle {
-		font-size: 0.6rem;
+		font-size: 1.1rem;
 		color: #999;
 		margin: 0;
 	}
@@ -648,7 +618,7 @@
 
 	.zizhi-picture .zizhi-image-item .zizhi-text {
 		text-align: center;
-		font-size: 0.6rem;
+		font-size: 1.1rem;
 		color: #333;
 		margin: 0.5rem 0 0 0;
 		line-height: 1.2;
@@ -725,7 +695,7 @@
 		}
 
 		.content-item p {
-			font-size: 0.5rem;
+			font-size: 0.6rem;
 			line-height: 1.4;
 			padding: 0 1rem;
 		}
@@ -764,7 +734,7 @@
 			top: 6rem;
 			right: 2rem;
 			font-size: 0.5rem;
-			max-width: 250px;
+			max-width: 300px;
 		}
 
 		.zizhi-picture {
@@ -836,7 +806,7 @@
 		}
 
 		.content-item p {
-			font-size: 0.45rem;
+			font-size: 0.55rem;
 		}
 
 		.content-bg-image {
@@ -855,7 +825,7 @@
 
 		.top-right-title {
 			font-size: 0.45rem;
-			max-width: 200px;
+			max-width: 250px;
 		}
 
 		.zizhi-picture {

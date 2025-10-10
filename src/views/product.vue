@@ -7,7 +7,7 @@
         </div>
         <div class="product-video-player">
           <div class="video-container" :class="{ 'fullscreen': data.isFullscreen }">
-            <div class="video-content" @click="togglePlay" @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
+            <div class="video-content" @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
               <video 
                 ref="videoPlayer"
                 :src="data.currentVideo"
@@ -16,12 +16,12 @@
                 @ended="onVideoEnded"
                 :poster="product1"
                 class="video-element"
+                autoplay
+                muted
+                playsinline
+                webkit-playsinline
+                loop
               ></video>
-              <div v-if="!data.isPlaying" class="video-overlay">
-                <div class="play-button">
-                  <!-- 移除播放图标，点击即可播放 -->
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -40,14 +40,14 @@
         </div>
         <div class="tab-content">
            <div v-if="data.activeTab === 0" class="content-item">
-             <p style="font-size: 0.5rem; margin-top: 0.5rem; line-height: 2;" v-html="data.productContent.tab0.paragraph1"></p>
+             <p style="margin-top: 0.5rem; line-height: 2;" v-html="data.productContent.tab0.paragraph1"></p>
 			 <img :src="product2" alt="产品图片" class="content-bg-image" />
-             <p style="font-size: 0.5rem; margin-top: 2rem; line-height: 2; color:#666666" v-html="data.productContent.tab0.paragraph2"></p>
+             <p style="margin-top: 2rem; line-height: 2; color:#666666" v-html="data.productContent.tab0.paragraph2"></p>
            </div>
           <div v-if="data.activeTab === 1" class="content-item">
-            <p style="font-size: 0.5rem; margin-top: 0.5rem; line-height: 2;" v-html="data.productContent.tab1.paragraph1"></p>
+            <p style="margin-top: 0.5rem; line-height: 2;" v-html="data.productContent.tab1.paragraph1"></p>
 			 <img :src="product3" alt="产品图片" class="content-bg-image" />
-            <p style="font-size: 0.5rem; margin-top: 2rem; line-height: 2; color:#666666" v-html="data.productContent.tab1.paragraph2"></p>
+            <p style="margin-top: 2rem; line-height: 2; color:#666666" v-html="data.productContent.tab1.paragraph2"></p>
           </div>
         </div>
       </div>
@@ -66,6 +66,7 @@ import dachengVideo from '@/static/dachengVideo.mp4'
 import paotengpianVideo from '@/static/paotengpian.mp4'
 import backVideo from '@/static/backVideo.png'
 import pause from '@/static/pause.png'
+import playVideo from '@/static/playVideo.png'
 import frontVideo from '@/static/frontVideo.png'
 import smallScreen from '@/static/smallScreen.png'
 import fullScreen from '@/static/fullScreen.png'
@@ -143,7 +144,14 @@ const togglePlay = () => {
     if (data.isPlaying) {
       videoPlayer.value.pause()
     } else {
-      videoPlayer.value.play()
+      // 确保在所有平台上都能播放
+      const playPromise = videoPlayer.value.play()
+      if (playPromise !== undefined) {
+        playPromise.catch(error => {
+          console.log('视频播放失败:', error)
+          // 如果自动播放失败，可以显示播放按钮
+        })
+      }
     }
     data.isPlaying = !data.isPlaying
   }
@@ -262,11 +270,25 @@ onMounted(() => {
   document.addEventListener('mozfullscreenchange', handleFullscreenChange)
   document.addEventListener('MSFullscreenChange', handleFullscreenChange)
   
+  // 检测是否为移动设备
+  const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
+  
   // 页面加载完成后自动播放视频
   setTimeout(() => {
     if (videoPlayer.value) {
-      videoPlayer.value.play()
-      isPlaying.value = true
+      // 移动设备自动播放
+      if (isMobile) {
+        videoPlayer.value.muted = true
+        videoPlayer.value.play().then(() => {
+          data.isPlaying = true
+        }).catch(error => {
+          console.log('移动端自动播放失败:', error)
+        })
+      } else {
+        // 桌面端保持原有逻辑
+        videoPlayer.value.play()
+        data.isPlaying = true
+      }
     }
   }, 500) // 延迟500ms确保视频元素已加载
 })
@@ -316,19 +338,19 @@ onUnmounted(() => {
 
   // 手机端文字位置调整
   @media (max-width: 768px) {
-    .product-text {
-      top: 2rem;
-    }
+  .product-text {
+    top: 3rem;
+  }
   }
 
   @media (max-width: 480px) {
-    .product-text {
-      top: 15px;
-    }
+  .product-text {
+    top: 25px;
+  }
   }
 
 .product-title {
-  font-size: 1rem;
+  font-size: 1.1rem;
   font-weight: bold;
   color: #333;
   margin: 0 0 5px 0;
@@ -722,6 +744,14 @@ onUnmounted(() => {
 	width: 100%;
   }
 
+  .video-overlay {
+    display: none !important;
+  }
+
+  .video-element {
+    object-fit: cover;
+  }
+
   .product-bg {
     height: 40vh;
   }
@@ -736,8 +766,10 @@ onUnmounted(() => {
   }
 
   .product-table {
-    margin: 0rem auto 2rem auto;
-    padding: 0 1rem;
+    margin: 0rem 0 2rem 0;
+    padding: 0;
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
     position: relative;
     z-index: 10;
   }
@@ -751,13 +783,14 @@ onUnmounted(() => {
 
   .tab-item {
     padding: 0.6rem 0.8rem;
-    font-size: 0.7rem;
+    font-size: 1.1rem;
     text-align: center;
     min-width: 120px;
+	background-color: orange;
   }
 
   .content-item p {
-    font-size: 0.5rem;
+    font-size: 0.7rem;
     line-height: 1.4;
     padding: 0 1rem;
   }
@@ -793,7 +826,9 @@ onUnmounted(() => {
 
 
   .product-table {
-    margin: 8rem auto 1rem auto;
+    margin: 8rem 0 1rem 0;
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
   }
 
   .tab-container {
@@ -803,7 +838,7 @@ onUnmounted(() => {
 
   .tab-item {
     padding: 0.5rem 0.6rem;
-    font-size: 0.6rem;
+    font-size: 0.7rem;
     min-width: auto;
   }
 
@@ -813,7 +848,7 @@ onUnmounted(() => {
   }
 
   .content-item p {
-    font-size: 0.45rem;
+    font-size: 0.65rem;
     line-height: 1.4;
     padding: 0 1rem;
   }
@@ -853,7 +888,7 @@ onUnmounted(() => {
 .tab-item {
   padding: 1rem 2rem;
   cursor: pointer;
-  font-size: 0.6rem;
+  font-size: 0.8rem;
   color: #666;
   border-bottom: 3px solid transparent;
   transition: all 0.3s ease;
@@ -890,8 +925,8 @@ onUnmounted(() => {
 }
 .content-item p {
   color:#666666;
-  line-height: 1.2rem;
-  font-size: 0.6rem;
+  line-height: 1.4rem;
+  font-size: 0.8rem;
   text-align: center;
 }
 
@@ -899,26 +934,26 @@ onUnmounted(() => {
 @media (min-width: 992px) {
   .content-item p {
     font-size: 0.8rem;
-    line-height: 1.6rem;
-  }
-  
-  // 覆盖内联样式的文字大小
-  .content-item p[style*="font-size: 0.4rem"] {
-    font-size: 0.8rem !important;
-    line-height: 1.6rem !important;
-  }
-}
-
-@media (min-width: 1200px) {
-  .content-item p {
-    font-size: 1rem;
     line-height: 1.8rem;
   }
   
   // 覆盖内联样式的文字大小
   .content-item p[style*="font-size: 0.4rem"] {
-    font-size: 1rem !important;
+    font-size: 0.8rem !important;
     line-height: 1.8rem !important;
+  }
+}
+
+@media (min-width: 1200px) {
+  .content-item p {
+    font-size: 0.8rem;
+    line-height: 2rem;
+  }
+  
+  // 覆盖内联样式的文字大小
+  .content-item p[style*="font-size: 0.4rem"] {
+    font-size: 0.8rem !important;
+    line-height: 2rem !important;
   }
 }
 

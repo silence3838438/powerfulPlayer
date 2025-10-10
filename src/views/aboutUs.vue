@@ -85,18 +85,20 @@
 
 	.aboutUs-text {
 		width: 100vw;
-		height: 5.6875rem; // 267px
+		height: 7rem; // 增加高度
 		background-color: #f5f5f5;
 		display: flex;
 		align-items: center;
 		justify-content: center;
 		text-align: center;
 		box-sizing: border-box;
-		font-size: 0.5rem;
+		font-size: 0.8rem;
 		line-height: 2;
 		color: #666666;
 		margin-left: calc(-50vw + 50%);
 		margin-right: calc(-50vw + 50%);
+		margin-top: 1rem;
+		padding: 1rem 2rem; // 增加内边距
 	}
 	.aboutUs-tech{
 		background-color: white;
@@ -116,24 +118,27 @@
 	.leadHealthy-introduce{
 		margin-top: 2rem;
 		color: #666666;
-		font-size: 0.5rem;
+		font-size: 0.8rem;
 		text-align: left;
 		line-height: 2;
+		padding: 1rem 2rem; // 增加内边距
+		max-width: 800px; // 限制最大宽度
 	}
 	.tech-introduce{
 		margin-top: 1.5rem;
 		width: 100vw;
-		height: 1.6875rem; // 267px
+		height: 3rem; // 增加高度
 		display: flex;
 		align-items: center;
 		justify-content: center;
 		text-align: center;
 		box-sizing: border-box;
-		font-size: 0.5rem;
+		font-size: 0.8rem;
 		line-height: 1.6;
 		color: #666666;
 		margin-left: calc(-50vw + 50%);
 		margin-right: calc(-50vw + 50%);
+		padding: 1rem 2rem; // 增加内边距
 	}
 
 	.home-footer {
@@ -167,9 +172,9 @@
 
 		.aboutUs-text {
 			height: 6rem;
-			font-size: 0.4rem;
+			font-size: 0.6rem;
 			padding: 1.5rem;
-			margin-top: 0.5rem;
+			margin-top: 1rem;
 		}
 
 		.aboutUs-tech {
@@ -216,9 +221,9 @@
 
 		.aboutUs-text {
 			height: 5rem;
-			font-size: 0.35rem;
+			font-size: 0.55rem;
 			padding: 3rem 3rem;
-			margin-top: 0.5rem;
+			margin-top: 1rem;
 		}
 
 		.leadHealthy {

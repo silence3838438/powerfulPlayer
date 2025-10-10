@@ -10,8 +10,7 @@
 			<div v-for="(picture, index) in data.sciencePictures" :key="picture.id" 
 				class="science-picture-item" 
 				:class="{ 'selected': data.selectedVideoIndex === index, 'unselected': data.selectedVideoIndex !== index }">
-				<img :src="picture.src" :alt="picture.alt" class="science-picture" 
-					@click="() => data.videoList[index] && switchVideo(data.videoList[index])" />
+				<img :src="picture.src" :alt="picture.alt" class="science-picture" />
 				<!-- 当当前视频索引对应这个图片时，显示video-category-section -->
 				<div v-if="data.currentVideoIndex === index" class="video-category-section">
 					<div class="category-content">
@@ -19,7 +18,7 @@
 							<h2 class="category-title">{{ data.currentVideoTitleDisplay.substring(0, 4) }}</h2>
 							<p class="category-subtitle">{{ data.currentVideoTitleEn.substring(0, 4) }}</p>
 						</div>
-						<button @click="togglePlay" class="category-play-btn">
+						<button class="category-play-btn" @click.stop>
 							<img :src="data.isPlaying ? pause : playVideo" alt="播放" class="category-play-icon" />
 						</button>
 					</div>
@@ -506,7 +505,6 @@
 	.category-play-btn {
 		background: transparent;
 		border: none;
-		cursor: pointer;
 		padding: 0.5rem;
 		border-radius: 50%;
 		transition: all 0.3s ease;
@@ -514,10 +512,6 @@
 		margin-left: 0.5rem;
 	}
 
-	.category-play-btn:hover {
-		background: rgba(255, 255, 255, 0.1);
-		transform: scale(1.1);
-	}
 
 	.category-play-icon {
 		width: 14px;
@@ -555,22 +549,8 @@
 		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 		transition: all 0.3s ease;
 		transform-style: preserve-3d;
-		cursor: pointer;
 	}
 
-	.science-picture-item:hover {
-		transform: translateY(-10px) rotateX(5deg) rotateY(5deg);
-	}
-
-	.science-picture-item:hover .science-picture {
-		box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-		transform: scale(1.05);
-	}
-
-	.science-picture:active {
-		transform: scale(0.6);
-		box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
-	}
 
 
 	.video-description {
@@ -579,11 +559,11 @@
 	}
 
 	.description-text {
-		font-size: 0.6rem;
-		line-height: 2.2;
-		color: #A1A1A1;
+		font-size: 0.7rem;
+		line-height: 1.2rem;
+		color: #666666;
 		margin: 0 0 1.2rem 0;
-		text-align: justify;
+		text-align: center;
 	}
 
 	.description-text:last-child {
@@ -1229,7 +1209,7 @@
 
 		.video-category-section {
 			position: absolute;
-			top: 55%;
+			top: 50%;
 			left: 50%;
 			transform: translate(-50%, -50%);
 			width: 180px;
@@ -1283,8 +1263,8 @@
 		}
 
 		.description-text {
-			font-size: 0.5rem;
-			line-height: 2.0;
+			font-size: 0.6rem;
+			line-height: 1.4;
 		}
 
 		.divider-line {
@@ -1467,11 +1447,11 @@
 
 		.video-category-section {
 			position: absolute;
-			top: 60%;
+			top: 50%;
 			left: 50%;
 			transform: translate(-50%, -50%);
 			width: 170px;
-			height: 38px;
+			height: 40px;
 			z-index: 10;
 		}
 
@@ -1523,8 +1503,8 @@
 		}
 
 		.description-text {
-			font-size: 0.4rem;
-			line-height: 2;
+			font-size: 0.55rem;
+			line-height: 1.4;
 		}
 
 		.divider-line {
