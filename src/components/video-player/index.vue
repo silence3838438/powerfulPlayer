@@ -588,13 +588,13 @@ defineExpose({
   }
 
   .control-icon {
-    width: 15px;
-    height: 15px;
+    width: 20px;
+    height: 20px;
   }
 
   .play-icon {
-    width: 25px;
-    height: 25px;
+    width: 35px;
+    height: 35px;
   }
 
   .play-button {
@@ -662,13 +662,13 @@ defineExpose({
   }
 
   .control-icon {
-    width: 12px;
-    height: 12px;
+    width: 18px;
+    height: 18px;
   }
 
   .play-icon {
-    width: 20px;
-    height: 20px;
+    width: 30px;
+    height: 30px;
   }
 
   .play-button {

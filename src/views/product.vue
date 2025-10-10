@@ -653,7 +653,7 @@ onUnmounted(() => {
   // 手机端视频位置调整
   @media (max-width: 768px) {
     .product-video-player {
-      margin-top: 3rem;
+      margin-top: 4rem;
       width: 85%;
     }
 
@@ -715,7 +715,7 @@ onUnmounted(() => {
 
   @media (max-width: 480px) {
     .product-video-player {
-      margin-top: 100px;
+      margin-top: 120px;
       width: 90%;
     }
 
@@ -814,7 +814,7 @@ onUnmounted(() => {
 
 
   .product-title {
-    font-size: 0.8rem;
+    font-size: 0.9rem;
   }
 
   .product-subtitle {
@@ -822,7 +822,7 @@ onUnmounted(() => {
   }
 
   .product-table {
-    margin: 0rem 0 2rem 0;
+    margin: 2rem 0 2rem 0;
     padding: 0;
     width: 100vw;
     margin-left: calc(-50vw + 50%);
@@ -846,8 +846,11 @@ onUnmounted(() => {
 
   .content-item p {
     font-size: 0.7rem;
-    line-height: 1.4;
-    padding: 0 1rem;
+    line-height: 1.6;
+    padding: 0 0.5rem;
+    text-align: justify;
+    word-break: keep-all;
+    text-justify: inter-ideograph;
   }
 
   .content-bg-image {
@@ -880,8 +883,12 @@ onUnmounted(() => {
   }
 
 
+  .product-title {
+    font-size: 0.85rem;
+  }
+
   .product-table {
-    margin: 8rem 0 1rem 0;
+    margin: 10rem 0 1rem 0;
     width: 100vw;
     margin-left: calc(-50vw + 50%);
   }
@@ -904,8 +911,11 @@ onUnmounted(() => {
 
   .content-item p {
     font-size: 0.65rem;
-    line-height: 1.4;
-    padding: 0 1rem;
+    line-height: 1.6;
+    padding: 0 0.5rem;
+    text-align: justify;
+    word-break: keep-all;
+    text-justify: inter-ideograph;
   }
 
   .content-bg-image {
@@ -995,7 +1005,7 @@ onUnmounted(() => {
 .content-item p {
   color:#666666;
   line-height: 1.4rem;
-  font-size: 0.8rem;
+  font-size: 0.7rem;
   text-align: center;
 }
 

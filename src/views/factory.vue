@@ -434,7 +434,7 @@
 	.tab-item {
 		padding: 1rem 2rem;
 		cursor: pointer;
-		font-size: 0.8rem;
+		font-size: 1rem;
 		color: #666;
 		border-bottom: 3px solid transparent;
 		transition: all 0.3s ease;
@@ -443,14 +443,14 @@
 
 	@media (min-width: 1200px) {
 		.tab-item {
-			font-size: 1rem;
+			font-size: 1.2rem;
 			padding: 1.5rem 3rem;
 		}
 	}
 
 	@media (min-width: 1600px) {
 		.tab-item {
-			font-size: 1.2rem;
+			font-size: 1.4rem;
 			padding: 2rem 4rem;
 		}
 	}
@@ -498,7 +498,7 @@
 	.content-item p {
 		color: #666666;
 		line-height: 1.6rem;
-		font-size: 0.8rem;
+		font-size: 1rem;
 		text-align: center;
 		max-width: 800px;
 		margin: 0 auto;
@@ -879,7 +879,7 @@
 
 	.zizhi-picture .zizhi-image-item .zizhi-text {
 		text-align: center;
-		font-size: 1.1rem;
+		font-size: 0.8rem;
 		color: #333;
 		margin: 0.5rem 0 0 0;
 		line-height: 1.2;
@@ -914,11 +914,17 @@
 			height: 35vh;
 		}
 
+		.factory-text {
+			top: 35px;
+		}
+
 		.factory-image {
-			width: 90%;
-			height: auto;
-			object-fit: contain;
-			margin-top: 6rem;
+			width: 98%;
+			height: 250px;
+			object-fit: cover;
+			margin-top: 5rem;
+			margin-bottom: 0.5rem;
+			border-radius: 15px;
 			transition: transform 0.6s ease;
 			cursor: pointer;
 		}
@@ -943,7 +949,7 @@
 		}
 
 		.factory-title {
-			font-size: 0.8rem;
+			font-size: 0.9rem;
 		}
 
 		.factory-subtitle {
@@ -964,15 +970,18 @@
 
 		.tab-item {
 			padding: 0.6rem 0.8rem;
-			font-size: 0.7rem;
+			font-size: 1rem;
 			text-align: center;
 			min-width: 100px;
 		}
 
 		.content-item p {
-			font-size: 0.6rem;
-			line-height: 1.4;
-			padding: 0 1rem;
+			font-size: 0.7rem;
+			line-height: 1.6;
+			padding: 0 0.5rem;
+			text-align: justify;
+			word-break: keep-all;
+			text-justify: inter-ideograph;
 		}
 
 		.company-picture {
@@ -1008,8 +1017,8 @@
 		.top-right-title {
 			top: 6rem;
 			right: 2rem;
-			font-size: 0.5rem;
-			max-width: 300px;
+			font-size: 0.8rem;
+			max-width: 400px;
 		}
 
 		.zizhi-picture {
@@ -1041,8 +1050,12 @@
 		}
 
 		.factory-image {
-			width: 95%;
-			margin-top: 80px;
+			width: 100%;
+			height: 220px;
+			object-fit: cover;
+			margin-top: 5.5rem;
+			margin-bottom: 0.8rem;
+			border-radius: 12px;
 			transition: transform 0.6s ease;
 			cursor: pointer;
 		}
@@ -1053,6 +1066,19 @@
 
 		.factory-image:active {
 			transform: scale(1.08) translateZ(0);
+		}
+
+		.factory-text {
+			top: 20px;
+		}
+
+		.factory-title {
+			font-size: 0.85rem;
+		}
+
+		.factory-table {
+			margin: 1.2rem auto;
+			padding: 1rem;
 		}
 
 		.icon-item {
@@ -1075,13 +1101,18 @@
 
 		.tab-item {
 			padding: 0.5rem 0.6rem;
-			font-size: 0.6rem;
+			font-size: 0.9rem;
 			text-align: center;
 			min-width: 80px;
 		}
 
 		.content-item p {
-			font-size: 0.55rem;
+			font-size: 0.65rem;
+			line-height: 1.6;
+			padding: 0 0.5rem;
+			text-align: justify;
+			word-break: keep-all;
+			text-justify: inter-ideograph;
 		}
 
 		.content-bg-image {
@@ -1099,8 +1130,8 @@
 		}
 
 		.top-right-title {
-			font-size: 0.45rem;
-			max-width: 250px;
+			font-size: 0.6rem;
+			max-width: 350px;
 		}
 
 		.zizhi-picture {

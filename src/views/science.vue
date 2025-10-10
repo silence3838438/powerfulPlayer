@@ -1353,7 +1353,7 @@
 		}
 
 		.science-title {
-			font-size: 0.8rem;
+			font-size: 0.9rem;
 		}
 
 		.science-subtitle {
@@ -1387,11 +1387,11 @@
 		}
 
 		.category-title {
-			font-size: 0.4rem;
+			font-size: 0.5rem;
 		}
 
 		.category-subtitle {
-			font-size: 0.35rem;
+			font-size: 0.4rem;
 		}
 
 		.category-play-icon {
@@ -1429,12 +1429,20 @@
 
 
 		.video-description {
-			margin: 1.5rem 2rem;
+			margin-top: 1.5rem;
+			margin-bottom: 0;
+			width: calc(100vw - 2rem);
+			margin-left: 1.5rem;
+			margin-right: 0.5rem;
+			text-align: center;
 		}
 
 		.description-text {
-			font-size: 0.6rem;
-			line-height: 1.4;
+			font-size: 0.7rem;
+			line-height: 1.8;
+			padding: 0 0.5rem;
+			text-align: center;
+			word-break: keep-all;
 		}
 
 		.divider-line {
@@ -1443,13 +1451,13 @@
 
 		.more-videos-btn {
 			// padding: 0.1rem 1rem;
-			height: 9px;
-			line-height: 9px;
+			height: 12px;
+			line-height: 12px;
 			text-align: center;
 		}
 
 		.more-videos-text {
-			font-size: 0.5rem;
+			font-size: 0.6rem;
 			color: rgba(255, 255, 255, 0.8);
 			text-align: center;
 			display: flex;
@@ -1511,7 +1519,7 @@
 		}
 
 		.video-title-item {
-			font-size: 0.6rem;
+			font-size: 0.7rem;
 			color: #9D9D9D;
 		}
 
@@ -1600,12 +1608,16 @@
 
 	@media (max-width: 480px) {
 		.science-bg {
-			height: 10vh;
+			height: 9vh;
 		}
 
 		.science-image {
 			width: 80%;
 			margin-top: 100px;
+		}
+
+		.science-title {
+			font-size: 0.85rem;
 		}
 
 		.science-pictures {
@@ -1635,11 +1647,11 @@
 		}
 
 		.category-title {
-			font-size: 0.4rem;
+			font-size: 0.5rem;
 		}
 
 		.category-subtitle {
-			font-size: 0.35rem;
+			font-size: 0.4rem;
 		}
 
 		.category-play-icon {
@@ -1679,12 +1691,19 @@
 
 
 		.video-description {
-			margin: 0 2rem;
+			margin: 0;
+			width: 96vw;
+			margin-left: 2.5rem;
+			margin-right: 0.5rem;
+			text-align: center;
 		}
 
 		.description-text {
-			font-size: 0.55rem;
-			line-height: 1.4;
+			font-size: 0.7rem;
+			line-height: 1.8;
+			padding: 0 0.5rem;
+			text-align: center;
+			// word-break: keep-all;
 		}
 
 		.divider-line {
@@ -1692,11 +1711,11 @@
 		}
 
 		.more-videos-btn {
-			padding: 0.2rem 0.8rem;
+			padding: 0.3rem 1rem;
 		}
 
 		.more-videos-text {
-			font-size: 0.6rem;
+			font-size: 0.7rem;
 			color: rgba(255, 255, 255, 0.8);
 			text-align: center;
 			display: flex;
@@ -1750,7 +1769,7 @@
 		}
 
 		.video-title-item {
-			font-size: 0.45rem;
+			font-size: 0.7rem;
 			color: #9D9D9D;
 		}
 

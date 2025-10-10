@@ -21,8 +21,8 @@
 		<div class="applicable-population">
 			<div class="top-people">
 				<div style="display: flex;flex-direction: column;">
-					<span style="font-size: 1.1rem;font-weight: bold;">适用人群</span>
-					<span style="font-size: 0.6rem;color:gray;margin-top: 5px;">口感消新、居冢必苗，老人孩子都发喝</span>
+					<span style="font-size: 0.9rem;font-weight: bold;">适用人群</span>
+					<span style="font-size: 0.5rem;color:gray;margin-top: 5px;">口感消新、居冢必苗，老人孩子都发喝</span>
 				</div>
 				<div class="people-button">
 					<span class="people-detail-text">查看详情</span>
@@ -41,8 +41,8 @@
 			<div class="healthy-view">
 				<div class="healthy-top-people">
 					<div style="display: flex;flex-direction: column;">
-						<span style="font-size:1.1rem;font-weight: bold;">随时随D健康加D</span>
-						<span style="font-size:0.6rem;color:gray;margin-top: 5px;">每天喝一杯，补充维生素D，变得超享受</span>
+						<span style="font-size:0.9rem;font-weight: bold;">随时随D健康加D</span>
+						<span style="font-size:0.5rem;color:gray;margin-top: 5px;">每天喝一杯，补充维生素D，变得超享受</span>
 					</div>
 					<div class="arrow-buttons">
 						<img :src="homeLeftArrow" alt="左箭头" class="arrow-left" />
@@ -782,8 +782,8 @@
 
 		.home-part {
 			height: 20vh;
-			padding-top: 5rem;
-			margin-top: -3rem;
+			padding-top: 2rem;
+			margin-top: -1rem;
 			width: 100vw;
 			position: relative;
 			z-index: 5;
@@ -810,7 +810,7 @@
 			font-size: 0.3rem;
 			padding: 4px 10px;
 			border-radius: 20px;
-			top: 25%;
+			top: 35%;
 		}
 
 		.detail-text {
@@ -902,7 +902,7 @@
 		.beach-view {
 			height: 15rem;
 			margin: 1rem 0 1rem 0;
-			width: 98vw;
+			width: 100vw;
 			transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 			cursor: pointer;
 		}
@@ -919,8 +919,9 @@
 			width: 85%;
 			height: 17rem;
 			margin: 6rem auto;
-			padding: 2rem 1rem;
+			padding: 2.5rem 1.5rem;
 			box-sizing: border-box;
+			position: relative;
 		}
 		.healthy-top-people{
 			display: flex;
@@ -1064,7 +1065,7 @@
 		}
 
 		.home-part {
-			height: 20vh;
+			height: 26vh;
 			padding-top: 2rem;
 			margin-top: -1rem;
 			width: 100vw;
@@ -1093,7 +1094,7 @@
 			font-size: 0.3rem;
 			padding: 4px 10px;
 			border-radius: 20px;
-			top: 25%;
+			top: 35%;
 		}
 
 		.detail-text {
@@ -1186,7 +1187,7 @@
 		.beach-view {
 			height: 15rem;
 			margin: 1rem 0 1rem 0;
-			width: 98vw;
+			width: 100vw;
 			transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 			cursor: pointer;
 		}
@@ -1203,7 +1204,7 @@
 			width: 95%;
 			height: 17rem;
 			margin: -8rem auto 2rem auto;
-			padding: 1rem 0.8rem;
+			padding: 1.5rem 1.2rem;
 			box-sizing: border-box;
 			position: relative;
 			z-index: 5;

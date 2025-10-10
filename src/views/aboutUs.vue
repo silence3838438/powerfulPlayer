@@ -42,7 +42,7 @@
 		aboutUsContent: {
 			companyIntro: '华大康成作为大成电子商务旗下专注健康领域的核心品牌，隶属大成医药科技控股有限公司，深耕医疗行业二十年，<br>始终致力于整合健康科技与优质产品，为消费者提供全方位健康生活解决方案。公司产品矩阵丰富，<br>涵盖医疗产品、保健产品、饮料食品及香水香氛等多品类，满足不同消费群体对健康与品质生活的需求。',
 			leadHealthy: '引领健康产业•打造百年品牌',
-			teamIntro: '公司拥有一支高素质的研发与学术团队，其中研发团队50余人，学术团队20余人，依托强大的科研实力和持续的创新能力<br />不断推动产品研发与技术升级。',
+			teamIntro: '公司拥有一支高素质的研发与学术团队，其中研发团队50余人，学术团队20余人，依托强大的科研实力和持续的创新能力,不断推动产品研发与技术升级。',
 			techIntro: '华大康成坚持以科技为驱动，以品质为基石，致力于成为大健康领域值得信赖的领先品牌。'
 		}
 	})
@@ -153,7 +153,7 @@
 		}
 
 		.aboutUs-lou {
-			margin-bottom: 1rem;
+			margin-bottom: 2rem;
 		}
 
 		.aboutUs-image {
@@ -172,13 +172,14 @@
 
 		.aboutUs-text {
 			height: 6rem;
-			font-size: 0.6rem;
+			font-size: 0.7rem;
 			padding: 1.5rem;
-			margin-top: 1rem;
+			margin-top: 2rem;
 		}
 
 		.aboutUs-tech {
 			padding: 1rem;
+			margin-top: 1rem;
 		}
 
 		.leadHealthy {
@@ -188,14 +189,14 @@
 		}
 
 		.leadHealthy-introduce {
-			font-size: 0.4rem;
+			font-size: 0.7rem;
 			margin-top: 1rem;
 			line-height: 1.5;
 		}
 
 		.tech-introduce {
 			height: 1.2rem;
-			font-size: 0.4rem;
+			font-size: 0.7rem;
 		}
 
 		.home-footer {
@@ -221,9 +222,9 @@
 
 		.aboutUs-text {
 			height: 5rem;
-			font-size: 0.55rem;
+			font-size: 0.7rem;
 			padding: 3rem 3rem;
-			margin-top: 1rem;
+			margin-top: 2rem;
 		}
 
 		.leadHealthy {
@@ -232,12 +233,12 @@
 		}
 
 		.leadHealthy-introduce {
-			font-size: 0.35rem;
+			font-size: 0.7rem;
 		}
 
 		.tech-introduce {
 			height: 1rem;
-			font-size: 0.35rem;
+			font-size: 0.7rem;
 		}
 
 		.home-footer {
