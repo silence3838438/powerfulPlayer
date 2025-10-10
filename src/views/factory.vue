@@ -707,14 +707,16 @@
 	}
 
 
-	.zizhi-view {
-		height: 5rem;
-		display: flex;
-		justify-content: center;
-		align-items: center;
-	    background-color: #f5f5f5;
-		padding-top: 2rem;
-	}
+		.zizhi-view {
+			height: 5rem;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+		    background-color: transparent;
+			padding-top: 2rem;
+			width: 100vw;
+			margin-left: calc(-50vw + 50%);
+		}
 
 	@media (min-width: 1200px) {
 		.zizhi-view {
@@ -776,7 +778,7 @@
 		justify-content: flex-start;
 		gap: 20px;
 		padding:  0.6rem  3rem  0rem 7rem;
-	    background-color: #f5f5f5;
+	    background-color: transparent;
 	}
 
 	@media (min-width: 1200px) {
@@ -1021,12 +1023,19 @@
 			max-width: 400px;
 		}
 
+		.zizhi-view {
+			width: 100vw;
+			margin-left: calc(-50vw + 50%);
+			background-color: transparent;
+		}
+
 		.zizhi-picture {
 			flex-direction: row;
 			flex-wrap: wrap;
 			justify-content: space-between;
 			padding: 1rem;
 			gap: 10px;
+			margin-top: -0.5rem;
 		}
 
 		.zizhi-image-item {
@@ -1134,11 +1143,18 @@
 			max-width: 350px;
 		}
 
+		.zizhi-view {
+			width: 100vw;
+			margin-left: calc(-50vw + 50%);
+			background-color: transparent;
+		}
+
 		.zizhi-picture {
 			display: grid;
 			grid-template-columns: 1fr 1fr;
 			gap: 8px;
 			padding: 1rem;
+			margin-top: -0.5rem;
 		}
 
 		.zizhi-image-item {
