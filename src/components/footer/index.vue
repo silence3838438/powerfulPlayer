@@ -243,8 +243,12 @@ const bottomIcons = ref([
 		bottom: 10px;
 		left: 0;
 		right: 0;
-		width: 100%;
+		width: 100vw;
 		margin-top: 0;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
 	}
 
 	.footer-bottomIcons {
@@ -268,6 +272,7 @@ const bottomIcons = ref([
 		gap: 5px;
 		flex-wrap: wrap;
 		justify-content: center;
+		text-align: center;
 	}
 
 	.copyright-text span {
@@ -320,8 +325,12 @@ const bottomIcons = ref([
 		bottom: 10px;
 		left: 0;
 		right: 0;
-		width: 100%;
+		width: 100vw;
 		margin-top: 0;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
 	}
 
 	.footer-bottomIcons {
@@ -342,6 +351,7 @@ const bottomIcons = ref([
 	.copyright-text {
 		font-size: 9px;
 		gap: 3px;
+		text-align: center;
 	}
 
 	.icp-icon {

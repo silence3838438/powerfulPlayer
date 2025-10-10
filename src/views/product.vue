@@ -853,6 +853,14 @@ onUnmounted(() => {
     text-justify: inter-ideograph;
   }
 
+  .content-item p[style*="margin-top: 0.5rem"] {
+    margin-top: 0.2rem !important;
+  }
+
+  .content-item p[style*="margin-top: 2rem"] {
+    margin-top: 1rem !important;
+  }
+
   .content-bg-image {
     width: 100%;
     height: auto;
@@ -916,6 +924,14 @@ onUnmounted(() => {
     text-align: justify;
     word-break: keep-all;
     text-justify: inter-ideograph;
+  }
+
+  .content-item p[style*="margin-top: 0.5rem"] {
+    margin-top: 0.1rem !important;
+  }
+
+  .content-item p[style*="margin-top: 2rem"] {
+    margin-top: 0.8rem !important;
   }
 
   .content-bg-image {
