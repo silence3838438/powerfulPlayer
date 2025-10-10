@@ -10,7 +10,13 @@
 			<div v-for="(picture, index) in data.sciencePictures" :key="picture.id" 
 				class="science-picture-item" 
 				:class="{ 'selected': data.selectedVideoIndex === index, 'unselected': data.selectedVideoIndex !== index }">
-				<img :src="picture.src" :alt="picture.alt" class="science-picture" />
+				<div class="science-picture-wrapper">
+					<img :src="picture.src" :alt="picture.alt" class="science-picture" />
+					<!-- PC端播放暂停按钮 -->
+					<div v-if="data.currentVideoIndex === index" class="pc-play-button">
+						<img :src="data.isPlaying ? pause : playVideo" alt="播放" class="pc-play-icon" />
+					</div>
+				</div>
 				<!-- 当当前视频索引对应这个图片时，显示video-category-section -->
 				<div v-if="data.currentVideoIndex === index" class="video-category-section">
 					<div class="category-content">
@@ -444,6 +450,7 @@
 		width: 100%;
 		max-width: 1000px;
 		flex-shrink: 0;
+		background: transparent;
 	}
 	
 	.video-grid {
@@ -525,7 +532,14 @@
 		flex: 1;
 		height: 6rem;
 		position: relative;
+		background: transparent;
 		// background-color: orange;
+	}
+
+	.science-picture-wrapper {
+		position: relative;
+		width: 100%;
+		height: 100%;
 	}
 
 	// 选中状态的图片样式
@@ -546,7 +560,6 @@
 		height: 100%;
 		object-fit: cover;
 		border-radius: 15px;
-		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 		transition: all 0.3s ease;
 		transform-style: preserve-3d;
 	}
@@ -742,7 +755,7 @@
 		border-radius: 15px;
 		overflow: hidden;
 		position: relative;
-		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+		box-shadow: none;
 		transition: all 0.3s ease;
 	}
 
@@ -1026,6 +1039,17 @@
 			min-height: 120px;
 		}
 		
+		.science-text {
+			position: absolute;
+			top: 60px;
+			text-align: center;
+			z-index: 2;
+		}
+		
+		.science-title {
+			font-size: 1.1rem;
+		}
+		
 		.science-image {
 			width: 60%;
 			max-width: 600px;
@@ -1036,47 +1060,99 @@
 		.science-pictures {
 			margin: 2rem auto;
 			max-width: 1200px;
-			width: 90%;
+			width: 95%;
 		}
 		
 		.science-picture-item {
-			height: 7rem;
-			min-height: 100px;
+			height: 8rem;
+			min-height: 120px;
+			background: transparent;
 		}
 		
 		.science-picture-item.selected {
 			flex: 0 0 25rem;
-			height: 9rem;
+			height: 10rem;
 		}
 		
 		.science-picture-item.unselected {
 			flex: 0.8;
-			height: 8rem;
+			height: 9rem;
+		}
+		
+		.science-picture {
+			object-fit: contain;
 		}
 		
 		.video-category-section {
 			width: 17rem;
 			height: 5rem;
+			display: none;
+		}
+		
+		.pc-play-button {
+			position: absolute;
+			top: 50%;
+			right: 70px;
+			transform: translateY(-50%);
+			width: 60px;
+			height: 60px;
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			cursor: pointer;
+			transition: all 0.3s ease;
+			z-index: 10;
+		}
+		
+		.pc-play-button:hover {
+			transform: translateY(-50%) scale(1.1);
+		}
+		
+		.pc-play-icon {
+			width: 30px;
+			height: 30px;
+			object-fit: contain;
 		}
 		
 		.video-player {
 			margin: 2rem auto;
-			max-width: 1000px;
-			width: 85%;
+			max-width: 1200px;
+			width: 95%;
+			background: transparent;
 		}
 		
 		.video-container {
 			margin: 0 1rem;
+			background: #fff;
 		}
 		
 		.video-content {
-			height: 500px;
+			height: 800px;
+		}
+		
+		.video-description {
+			margin: 2rem auto;
+			max-width: 1200px;
+			width: 95%;
+		}
+		
+		.description-text {
+			display: -webkit-box;
+			-webkit-line-clamp: 3;
+			-webkit-box-orient: vertical;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			margin: 0 auto;
+			max-width: 1200px;
+			width: 95%;
 		}
 		
 		.video-grid {
 			margin: 3rem auto 0;
-			max-width: 1000px;
-			width: 85%;
+			max-width: 1200px;
+			width: 95%;
+			gap: 0.5rem;
 		}
 		
 		.video-item {
@@ -1087,20 +1163,30 @@
 			height: 9rem;
 		}
 		
+		.cover-image {
+			object-fit: contain;
+		}
+		
 		.video-title-item {
 			font-size: 0.8rem;
 		}
 		
 		.divider-line {
 			margin: 3rem auto 0;
-			max-width: 1000px;
-			width: 85%;
+			max-width: 1200px;
+			width: 95%;
 		}
 		
 		.more-videos-btn {
 			width: 120px;
 			height: 35px;
 			font-size: 0.8rem;
+		}
+		
+		.video-index-indicator {
+			margin: 2rem auto;
+			max-width: 1200px;
+			width: 95%;
 		}
 	}
 	
@@ -1114,6 +1200,17 @@
 			min-height: 150px;
 		}
 		
+		.science-text {
+			position: absolute;
+			top: 80px;
+			text-align: center;
+			z-index: 2;
+		}
+		
+		.science-title {
+			font-size: 1.1rem;
+		}
+		
 		.science-image {
 			width: 50%;
 			max-width: 800px;
@@ -1123,53 +1220,116 @@
 		
 		.science-pictures {
 			max-width: 1400px;
-			width: 80%;
+			width: 90%;
 		}
 		
 		.science-picture-item {
-			height: 8rem;
-			min-height: 120px;
+			height: 9rem;
+			min-height: 140px;
+			background: transparent;
 		}
 		
 		.science-picture-item.selected {
 			flex: 0 0 30rem;
-			height: 11rem;
+			height: 12rem;
 		}
 		
 		.science-picture-item.unselected {
-			height: 9rem;
+			height: 10rem;
+		}
+		
+		.science-picture {
+			object-fit: contain;
 		}
 		
 		.video-category-section {
 			width: 17rem;
 			height: 5rem;
+			display: none;
+		}
+		
+		.pc-play-button {
+			position: absolute;
+			top: 50%;
+			right: 70px;
+			transform: translateY(-50%);
+			width: 60px;
+			height: 60px;
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			cursor: pointer;
+			transition: all 0.3s ease;
+			z-index: 10;
+		}
+		
+		.pc-play-button:hover {
+			transform: translateY(-50%) scale(1.1);
+		}
+		
+		.pc-play-icon {
+			width: 30px;
+			height: 30px;
+			object-fit: contain;
 		}
 		
 		.video-player {
-			max-width: 1200px;
-			width: 75%;
+			max-width: 1400px;
+			width: 90%;
+			background: transparent;
 		}
 		
 		.video-container {
 			margin: 0 1rem;
+			background: #fff;
 		}
 		
 		.video-content {
-			height: 600px;
+			height: 900px;
+		}
+		
+		.video-description {
+			margin: 2rem auto;
+			max-width: 1400px;
+			width: 90%;
+		}
+		
+		.description-text {
+			display: -webkit-box;
+			-webkit-line-clamp: 3;
+			-webkit-box-orient: vertical;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			margin: 0 auto;
+			max-width: 1400px;
+			width: 90%;
 		}
 		
 		.video-grid {
-			max-width: 1200px;
-			width: 75%;
+			margin: 3rem auto 0;
+			max-width: 1400px;
+			width: 90%;
+			gap: 0.5rem;
 		}
 		
 		.video-cover {
 			height: 140px;
 		}
 		
+		.cover-image {
+			object-fit: contain;
+		}
+		
 		.divider-line {
-			max-width: 1200px;
-			width: 75%;
+			max-width: 1400px;
+			width: 90%;
+		}
+		
+		.video-index-indicator {
+			margin: 2rem auto;
+			max-width: 1400px;
+			width: 90%;
 		}
 	}
 
@@ -1216,6 +1376,10 @@
 			height: 45px;
 			z-index: 10;
 		}
+		
+		.pc-play-button {
+			display: none;
+		}
 
 		.category-text {
 			align-items: flex-start;
@@ -1238,6 +1402,12 @@
 		.science-picture-item {
 			width: 130px;
 			height: 35px;
+		}
+
+		.science-picture-wrapper {
+			position: relative;
+			width: 100%;
+			height: 100%;
 		}
 
 		// 选中状态的图片样式
@@ -1454,6 +1624,10 @@
 			height: 40px;
 			z-index: 10;
 		}
+		
+		.pc-play-button {
+			display: none;
+		}
 
 		.category-text {
 			align-items: flex-start;
@@ -1476,6 +1650,12 @@
 		.science-picture-item {
 			width: 140px;
 			height: 35px;
+		}
+
+		.science-picture-wrapper {
+			position: relative;
+			width: 100%;
+			height: 100%;
 		}
 
 		// 选中状态的图片样式

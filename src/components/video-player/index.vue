@@ -389,7 +389,7 @@ defineExpose({
 .video-content {
   position: relative;
   width: 100%;
-  height: 500px;
+  height: 40rem;
   cursor: pointer;
 }
 
@@ -444,15 +444,16 @@ defineExpose({
 
 .video-controls-bottom {
   position: absolute;
-  bottom: 0;
+  bottom: 0rem;
   left: 0;
   right: 0;
   background: linear-gradient(transparent, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.3));
-  padding: 1.5rem 1.2rem 0rem 1.2rem;
+  padding: 1.5rem 1.2rem 1rem 1.2rem;
   display: flex;
   align-items: center;
   gap: 0.5rem;
   z-index: 10;
+
 }
 
 .control-btn {

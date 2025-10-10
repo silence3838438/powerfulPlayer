@@ -984,6 +984,22 @@ onUnmounted(() => {
   transform: scale(1.08) translateZ(0);
 }
 
+@media (min-width: 1200px) {
+  .content-bg-image {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    margin-right: calc(-50vw + 50%);
+  }
+}
+
+@media (min-width: 1600px) {
+  .content-bg-image {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    margin-right: calc(-50vw + 50%);
+  }
+}
+
 .home-footer {
   width: 100%;
   margin-top: 2rem;
