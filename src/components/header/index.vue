@@ -79,7 +79,7 @@ const handleSelect = (key, keyPath) => {
 }
 
 .bg-fff {
-    background-color: #fff;
+    background-color: #928F8E;
 }
 
 

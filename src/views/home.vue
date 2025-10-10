@@ -411,6 +411,18 @@
 		}
 	}
 
+	@media (min-width: 1200px) {
+		.top-people {
+			margin: 0px 3rem;
+		}
+	}
+
+	@media (min-width: 1600px) {
+		.top-people {
+			margin: 0px 3rem;
+		}
+	}
+
 	.people-category {
 		display: flex;
 		flex-direction: row;
@@ -422,6 +434,18 @@
 		transform: translateZ(0);
 		-webkit-backface-visibility: hidden;
 		backface-visibility: hidden;
+	}
+
+	@media (min-width: 1200px) {
+		.people-category {
+			margin: 20px 3rem 0px 3rem;
+		}
+	}
+
+	@media (min-width: 1600px) {
+		.people-category {
+			margin: 20px 3rem 0px 3rem;
+		}
 	}
 
 	.category-item {
@@ -475,6 +499,20 @@
 		}
 	}
 
+	@media (min-width: 1200px) {
+		.category-item {
+			height: 25rem;
+			min-height: 300px;
+		}
+	}
+
+	@media (min-width: 1600px) {
+		.category-item {
+			height: 30rem;
+			min-height: 350px;
+		}
+	}
+
 	.category-item-clicked {
 		transform: scale(1.1) translateZ(0) !important;
 		z-index: 10;
@@ -500,6 +538,20 @@
 		cursor: pointer;
 	}
 
+	@media (min-width: 1200px) {
+		.beach-view {
+			height: 65rem;
+			margin-top: 4rem;
+		}
+	}
+
+	@media (min-width: 1600px) {
+		.beach-view {
+			height: 75rem;
+			margin-top: 5rem;
+		}
+	}
+
 	.beach-view:hover {
 		transform: scale(1.03) translateZ(0);
 	}
@@ -521,6 +573,24 @@
 		z-index: 10;
 		padding: 2rem 1rem;
 		box-sizing: border-box;
+	}
+
+	@media (min-width: 1200px) {
+		.healthy-view {
+			top: calc(59% + 1rem);
+			left: 50%;
+			transform: translateX(-50%);
+			width: 80%;
+		}
+	}
+
+	@media (min-width: 1600px) {
+		.healthy-view {
+			top: calc(59% + 1rem);
+			left: 50%;
+			transform: translateX(-50%);
+			width: 75%;
+		}
 	}
 
 	.healthy-top-people {

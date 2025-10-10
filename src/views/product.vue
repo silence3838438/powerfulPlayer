@@ -329,6 +329,18 @@ onUnmounted(() => {
   position: relative;
 }
 
+@media (min-width: 1200px) {
+  .product-bg {
+    height: 60vh;
+  }
+}
+
+@media (min-width: 1600px) {
+  .product-bg {
+    height: 70vh;
+  }
+}
+
   .product-text {
     position: absolute;
     top: 50px;
@@ -378,6 +390,22 @@ onUnmounted(() => {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
     transition: all 0.3s ease;
 	margin-top: 1rem;
+  }
+
+  @media (min-width: 1200px) {
+    .video-container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 2rem auto;
+    }
+  }
+
+  @media (min-width: 1600px) {
+    .video-container {
+      width: 100%;
+      max-width: 1400px;
+      margin: 2rem auto;
+    }
   }
 
   .video-container.fullscreen {
@@ -480,6 +508,22 @@ onUnmounted(() => {
     width: 100%;
     height: 600px;
     cursor: pointer;
+  }
+
+  @media (min-width: 1200px) {
+    .video-content {
+      height: 80vh;
+      min-height: 600px;
+      max-height: 900px;
+    }
+  }
+
+  @media (min-width: 1600px) {
+    .video-content {
+      height: 85vh;
+      min-height: 700px;
+      max-height: 1200px;
+    }
   }
 
   .video-element {
@@ -737,6 +781,18 @@ onUnmounted(() => {
   width: 100%;
 }
 
+@media (min-width: 1200px) {
+  .product-table {
+    margin: 20rem auto 100px auto;
+  }
+}
+
+@media (min-width: 1600px) {
+  .product-table {
+    margin: 24rem auto 100px auto;
+  }
+}
+
 // 手机端适配
 @media (max-width: 720px) {
   .product-container {
@@ -786,7 +842,6 @@ onUnmounted(() => {
     font-size: 1.1rem;
     text-align: center;
     min-width: 120px;
-	background-color: orange;
   }
 
   .content-item p {
@@ -895,6 +950,20 @@ onUnmounted(() => {
   position: relative;
 }
 
+@media (min-width: 1200px) {
+  .tab-item {
+    padding: 1.5rem 3rem;
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 1600px) {
+  .tab-item {
+    padding: 2rem 4rem;
+    font-size: 1.2rem;
+  }
+}
+
 .tab-item::after {
   content: '';
   position: absolute;
@@ -954,6 +1023,29 @@ onUnmounted(() => {
   .content-item p[style*="font-size: 0.4rem"] {
     font-size: 0.8rem !important;
     line-height: 2rem !important;
+  }
+  
+  // 增加第二个p元素的顶部间距
+  .content-item p[style*="margin-top: 2rem"] {
+    margin-top: 3rem !important;
+  }
+}
+
+@media (min-width: 1600px) {
+  .content-item p {
+    font-size: 0.8rem;
+    line-height: 2rem;
+  }
+  
+  // 覆盖内联样式的文字大小
+  .content-item p[style*="font-size: 0.4rem"] {
+    font-size: 0.8rem !important;
+    line-height: 2rem !important;
+  }
+  
+  // 增加第二个p元素的顶部间距
+  .content-item p[style*="margin-top: 2rem"] {
+    margin-top: 3.5rem !important;
   }
 }
 
