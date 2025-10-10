@@ -194,7 +194,7 @@ const handleSelect = (key, keyPath) => {
 
 @media (max-width: 720px) {
     .el-menu--horizontal .el-menu-item {
-        padding: 0 0.7rem;
+        padding: 0 0.6rem;
     }
     
     .el-menu--horizontal .el-menu-item.is-active {
@@ -202,7 +202,7 @@ const handleSelect = (key, keyPath) => {
     }
     
     .el-menu--horizontal .el-sub-menu .el-sub-menu__title {
-        padding: 0 0.3rem;
+        padding: 0 0.4rem;
     }
     
     .el-menu--horizontal .el-sub-menu .el-sub-menu__title.is-active {
@@ -214,13 +214,13 @@ const handleSelect = (key, keyPath) => {
     }
     
     .logo-menu-item {
-        margin-left: 1rem !important;
+        margin-left: 0.3rem !important;
     }
 }
 
 @media (max-width: 480px) {
     .el-menu--horizontal .el-menu-item {
-        padding: 0 0.2rem;
+        padding: 0 0.3rem;
     }
     
     .el-menu--horizontal .el-menu-item.is-active {
@@ -228,7 +228,7 @@ const handleSelect = (key, keyPath) => {
     }
     
     .el-menu--horizontal .el-sub-menu .el-sub-menu__title {
-        padding: 0 0.2rem;
+        padding: 0 0.25rem;
     }
     
     .el-menu--horizontal .el-sub-menu .el-sub-menu__title.is-active {
@@ -240,7 +240,7 @@ const handleSelect = (key, keyPath) => {
     }
     
     .logo-menu-item {
-        margin-left: 0.6rem;
+        margin-left: 0.2rem;
     }
 }
 </style>

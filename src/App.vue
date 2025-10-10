@@ -47,6 +47,10 @@ body, html {
   background-color: transparent;
 }
 
+#app {
+  background-color: transparent;
+}
+
 
 @media only screen and (max-width: 1200px) {
   .header {

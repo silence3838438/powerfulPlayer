@@ -977,11 +977,11 @@
 
 		.content-item p {
 			font-size: 0.7rem;
-			line-height: 1.6;
-			padding: 0 0.5rem;
-			text-align: justify;
-			word-break: keep-all;
-			text-justify: inter-ideograph;
+			text-align: center;
+			// line-height: 1.6;
+			// padding: 0 0.5rem;
+			// text-align: justify;
+			// word-break: keep-all;
 		}
 
 		.company-picture {
@@ -1108,11 +1108,11 @@
 
 		.content-item p {
 			font-size: 0.65rem;
-			line-height: 1.6;
-			padding: 0 0.5rem;
-			text-align: justify;
-			word-break: keep-all;
-			text-justify: inter-ideograph;
+			text-align: center;
+			// line-height: 1.6;
+			// padding: 0 0.5rem;
+			// text-align: justify;
+			// word-break: keep-all;
 		}
 
 		.content-bg-image {

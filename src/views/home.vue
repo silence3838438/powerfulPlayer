@@ -810,7 +810,7 @@
 			font-size: 0.3rem;
 			padding: 4px 10px;
 			border-radius: 20px;
-			top: 35%;
+			top: 34%;
 		}
 
 		.detail-text {
@@ -1094,7 +1094,7 @@
 			font-size: 0.3rem;
 			padding: 4px 10px;
 			border-radius: 20px;
-			top: 35%;
+			top: 33%;
 		}
 
 		.detail-text {
