@@ -866,14 +866,18 @@ onUnmounted(() => {
     flex-direction: row;
     gap: 5px;
     justify-content: center;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .tab-item {
     padding: 0.6rem 0.8rem;
     font-size: 1.1rem;
     text-align: center;
-    min-width: 120px;
+    min-width: max-content;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .content-item p {
@@ -934,14 +938,20 @@ onUnmounted(() => {
   }
 
   .tab-container {
-    flex-direction: column;
-    gap: 8px;
+    flex-direction: row;
+    gap: 5px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    justify-content: center;
   }
 
   .tab-item {
     padding: 0.5rem 0.6rem;
     font-size: 0.7rem;
-    min-width: auto;
+    min-width: max-content;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .tab-content {
@@ -995,7 +1005,10 @@ onUnmounted(() => {
   border-bottom: 1px solid #e0e0e0;
   margin-bottom: 1.5rem;
   flex-direction: row;
-  justify-content: center
+  justify-content: center;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .tab-item {
@@ -1006,6 +1019,9 @@ onUnmounted(() => {
   border-bottom: 3px solid transparent;
   transition: all 0.3s ease;
   position: relative;
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-width: max-content;
 }
 
 @media (min-width: 1200px) {

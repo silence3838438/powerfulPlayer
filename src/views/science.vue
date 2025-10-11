@@ -29,7 +29,7 @@
 							<h2 class="category-title">{{ data.sciencePictures[data.selectedVideoIndex]?.title || '' }}</h2>
 							<p class="category-subtitle">{{ data.sciencePictures[data.selectedVideoIndex]?.titleEn || '' }}</p>
 						</div>
-						<button class="category-play-btn" @click.stop="togglePlayPause">
+						<button class="category-play-btn">
 							<img :src="data.isPlaying ? pause : playVideo" alt="播放" class="category-play-icon" />
 						</button>
 					</div>
@@ -1993,6 +1993,10 @@
 		.pc-play-button {
 			display: none;
 		}
+		
+		.category-play-btn {
+			display: block;
+		}
 
 		.category-text {
 			align-items: flex-start;
@@ -2371,6 +2375,10 @@
 		
 		.pc-play-button {
 			display: none;
+		}
+		
+		.category-play-btn {
+			display: block;
 		}
 
 		.category-text {

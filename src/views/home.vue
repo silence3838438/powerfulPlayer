@@ -899,7 +899,7 @@
 			flex-direction: row;
 			justify-content: space-between;
 			align-items: center;
-			margin-top:1rem;
+			margin: 1rem 23px 0 23px;
 			gap: 5px;
 			-webkit-transform: translateZ(0);
 			transform: translateZ(0);
@@ -912,10 +912,11 @@
 			flex-direction: column;
 			cursor: pointer;
 			transition: all 0.6s ease;
-			flex: 1;
+			flex: 0 0 25%;
 			height: 8rem;
 			min-width: 0;
 			min-height: 128px;
+			max-width: 25%;
 			-webkit-transform: translateZ(0);
 			transform: translateZ(0);
 			-webkit-backface-visibility: hidden;
@@ -1183,7 +1184,7 @@
 			flex-direction: row;
 			justify-content: space-between;
 			align-items: center;
-			margin-top:1rem;
+			margin: 1rem 23px 0 23px;
 			gap: 5px;
 			-webkit-transform: translateZ(0);
 			transform: translateZ(0);
@@ -1196,10 +1197,11 @@
 			flex-direction: column;
 			cursor: pointer;
 			transition: all 0.6s ease;
-			flex: 1;
+			flex: 0 0 25%;
 			height: 8rem;
 			min-width: 0;
 			min-height: 128px;
+			max-width: 25%;
 			-webkit-transform: translateZ(0);
 			transform: translateZ(0);
 			-webkit-backface-visibility: hidden;
