@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory } from 'vue-router'
 import HomeView from '@/views/home.vue' // 首页
 import ProductView from '@/views/product.vue' // 产品页面
 import ScienceView from '@/views/science.vue' // 大成科普页面
@@ -8,7 +8,7 @@ import FooterView from '@/components/footer/index.vue' // 页脚组件
 import ApiDemoView from '@/views/ApiDemo.vue' // API演示页面
 
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  history: createWebHashHistory(import.meta.env.BASE_URL),
   routes: [
     {
       path: '/',

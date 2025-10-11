@@ -26,10 +26,11 @@
 </template>
 
 <script setup>
-import { reactive, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { reactive, ref, watch, onMounted } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
 
 const router = useRouter()
+const route = useRoute()
 
 const data = reactive({
     menu: [
@@ -41,6 +42,45 @@ const data = reactive({
     ]
 })
 const activeIndex = ref('1')
+
+// 根据当前路由设置activeIndex
+const setActiveIndexFromRoute = () => {
+    const path = route.path
+    console.log('当前路由路径:', path)
+    
+    switch(path) {
+        case '/':
+            activeIndex.value = '1'
+            break
+        case '/product':
+            activeIndex.value = '2'
+            break
+        case '/factory':
+            activeIndex.value = '3'
+            break
+        case '/science':
+            activeIndex.value = '4'
+            break
+        case '/about':
+            activeIndex.value = '5'
+            break
+        default:
+            // 如果是其他路径，保持当前activeIndex
+            break
+    }
+    
+    console.log('设置activeIndex为:', activeIndex.value)
+}
+
+// 监听路由变化
+watch(() => route.path, () => {
+    setActiveIndexFromRoute()
+}, { immediate: true })
+
+// 组件挂载时设置activeIndex
+onMounted(() => {
+    setActiveIndexFromRoute()
+})
 
 const handleSelect = (key, keyPath) => {
     if (key !== '0') {

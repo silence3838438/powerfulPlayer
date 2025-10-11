@@ -13,10 +13,6 @@
 			</el-carousel>
 		</div>
 		<div class="home-part">
-			<div class="detail-button">
-				<span class="detail-text">查看详情</span>
-				<img style="width:9px;height:9px;" :src="homeRightArrow" />
-			</div>
 		</div>
 		<div class="applicable-population">
 			<div class="top-people">
@@ -24,16 +20,17 @@
 					<span style="font-size: 0.9rem;font-weight: bold;">适用人群</span>
 					<span style="font-size: 0.5rem;color:gray;margin-top: 5px;">口感消新、居冢必苗，老人孩子都发喝</span>
 				</div>
-				<div class="people-button">
-					<span class="people-detail-text">查看详情</span>
-					<img style="width:9px;height:9px;" :src="homeRightArrow" />
-				</div>
 			</div>
 			<div class="people-category">
 				<div v-for="(category, index) in data.peopleCategories" :key="index" class="category-item"
 					:class="{ 'category-item-clicked': data.clickedIndex === index }"
 					:style="{ backgroundImage: `url(${category.image})` }"
 					@click="handleCategoryClick(index)">
+					<!-- 分类标题覆盖层 -->
+					<div class="category-title-overlay">
+						<div class="category-title-chinese">{{ category.title }}</div>
+						<div class="category-title-english">{{ category.titleEn }}</div>
+					</div>
 				</div>
 			</div>
 			<div class="beach-view">
@@ -126,16 +123,24 @@
 		clickedIndex: -1, // 当前点击的图片索引
 		// 人群分类数据
 		peopleCategories: [{
-				image: homePeople1
+				image: homePeople1,
+				title: '儿童',
+				titleEn: 'Children'
 			},
 			{
-				image: homePeople2
+				image: homePeople2,
+				title: '成年人',
+				titleEn: 'Adult'
 			},
 			{
-				image: homePeople3
+				image: homePeople3,
+				title: '老年人',
+				titleEn: 'Old People'
 			},
 			{
-				image: homePeople4
+				image: homePeople4,
+				title: '孕妇',
+				titleEn: 'Pregnant'
 			}
 		],
 		// 健康分类数据
@@ -313,41 +318,8 @@
 		}
 	}
 
-	.detail-button {
-		background-color: #72B84A;
-		border-radius: 25px;
-		padding: 2px 5px;
-		display: flex;
-		align-items: center;
-		gap: 3px;
-		cursor: pointer;
-		transition: all 0.6s ease;
-		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-		position: absolute;
-		top: 30%;
-		left: 50%;
-		transform: translate(-50%, -50%);
 
-		&:hover {
-			background-color: #72B84A;
-			transform: translate(-50%, -50%) translateY(-2px);
-			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-		}
-	}
 
-	.detail-text {
-		color: rgba(255, 255, 255, 0.7);
-		font-size: 10px;
-		font-weight: 500;
-		white-space: nowrap;
-	}
-
-	.arrow-icon {
-		width: 12px;
-		height: 12px;
-		transition: transform 0.3s ease;
-		filter: brightness(0) invert(1);
-	}
 
 	.applicable-population {
 		display: flex;
@@ -372,54 +344,33 @@
 		text-align: left;
 		margin: 0px 20px;
 
-		.people-button {
-			background-color: #72B84A;
-			border-radius: 12px;
-			padding: 1px 6px;
-			height: 15px;
-			margin: auto 20px;
-			display: flex;
-			align-items: center;
-			gap: 3px;
-			cursor: pointer;
-			transition: all 0.6s ease;
-			box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-
-			&:hover {
-				background-color: #72B84A;
-				transform: translateY(-2px);
-				box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-			}
-
-			.people-detail-text {
-				font-size: 10px;
-				font-weight: 500;
-				white-space: nowrap;
-				color: rgba(255, 255, 255, 0.7);
-			}
-
-			img {
-				width: 6px;
-				height: 6px;
-				filter: brightness(0) invert(1);
-				transition: transform 0.3s ease;
-			}
-
-			&:hover img {
-				transform: translateX(3px);
-			}
-		}
 	}
 
 	@media (min-width: 1200px) {
 		.top-people {
 			margin: 0px 3rem;
+			
+			span:first-child {
+				font-size: 1.2rem !important;
+			}
+			
+			span:last-child {
+				font-size: 0.7rem !important;
+			}
 		}
 	}
 
 	@media (min-width: 1600px) {
 		.top-people {
 			margin: 0px 3rem;
+			
+			span:first-child {
+				font-size: 1.4rem !important;
+			}
+			
+			span:last-child {
+				font-size: 0.8rem !important;
+			}
 		}
 	}
 
@@ -438,13 +389,19 @@
 
 	@media (min-width: 1200px) {
 		.people-category {
-			margin: 20px 3rem 0px 3rem;
+			margin: 20px auto 0px auto;
+			gap: 1.5rem;
+			max-width: 1000px;
+			justify-content: center;
 		}
 	}
 
 	@media (min-width: 1600px) {
 		.people-category {
-			margin: 20px 3rem 0px 3rem;
+			margin: 20px auto 0px auto;
+			gap: 2rem;
+			max-width: 1200px;
+			justify-content: center;
 		}
 	}
 
@@ -466,13 +423,14 @@
 		background-repeat: no-repeat;
 		border-radius: 8px;
 		overflow: hidden;
+		position: relative;
 		
 		&:hover {
-			transform: scale(1.05) translateZ(0);
+			transform: scale(1.08) translateZ(0);
 		}
 		
 		&:active {
-			transform: scale(1.08) translateZ(0);
+			transform: scale(1.12) translateZ(0);
 		}
 
 		&:nth-child(1) {
@@ -503,6 +461,31 @@
 		.category-item {
 			height: 25rem;
 			min-height: 300px;
+			flex: 0 0 300px;
+			max-width: 300px;
+			
+			&:hover {
+				transform: scale(1.1) translateZ(0);
+			}
+			
+			&:active {
+				transform: scale(1.15) translateZ(0);
+			}
+		}
+
+		.category-title-overlay {
+			bottom: 2.5rem;
+		}
+
+		.category-title-chinese {
+			font-size: 1.4rem;
+			margin-bottom: 0.3rem;
+			color: rgba(255, 255, 255, 0.9);
+		}
+
+		.category-title-english {
+			font-size: 0.9rem;
+			color: rgba(255, 255, 255, 0.8);
 		}
 	}
 
@@ -510,12 +493,64 @@
 		.category-item {
 			height: 30rem;
 			min-height: 350px;
+			flex: 0 0 320px;
+			max-width: 320px;
+			
+			&:hover {
+				transform: scale(1.12) translateZ(0);
+			}
+			
+			&:active {
+				transform: scale(1.18) translateZ(0);
+			}
+		}
+
+		.category-title-overlay {
+			bottom: 3rem;
+		}
+
+		.category-title-chinese {
+			font-size: 1.6rem;
+			margin-bottom: 0.4rem;
+			color: rgba(255, 255, 255, 0.9);
+		}
+
+		.category-title-english {
+			font-size: 1rem;
+			color: rgba(255, 255, 255, 0.8);
 		}
 	}
 
 	.category-item-clicked {
 		transform: scale(1.1) translateZ(0) !important;
 		z-index: 10;
+	}
+
+	.category-title-overlay {
+		position: absolute;
+		bottom: 2rem;
+		left: 50%;
+		transform: translateX(-50%);
+		text-align: center;
+		z-index: 2;
+		pointer-events: none;
+	}
+
+	.category-title-chinese {
+		color: rgba(255, 255, 255, 0.9);
+		font-size: 1.2rem;
+		font-weight: bold;
+		text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+		margin-bottom: 0.2rem;
+		line-height: 1.2;
+	}
+
+	.category-title-english {
+		color: rgba(255, 255, 255, 0.8);
+		font-size: 0.8rem;
+		font-weight: normal;
+		text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+		line-height: 1.2;
 	}
 
 	.beach-view {
@@ -601,6 +636,30 @@
 		margin: 0px 0px;
 	}
 
+	@media (min-width: 1200px) {
+		.healthy-top-people {
+			span:first-child {
+				font-size: 1.2rem !important;
+			}
+			
+			span:last-child {
+				font-size: 0.7rem !important;
+			}
+		}
+	}
+
+	@media (min-width: 1600px) {
+		.healthy-top-people {
+			span:first-child {
+				font-size: 1.4rem !important;
+			}
+			
+			span:last-child {
+				font-size: 0.8rem !important;
+			}
+		}
+	}
+
 	.healthy-category {
 		display: flex;
 		justify-content: space-between;
@@ -666,6 +725,26 @@
 		display: block;
 	}
 
+	@media (min-width: 1200px) {
+		.healthy-title {
+			font-size: 1.1rem !important;
+		}
+		
+		.healthy-subtitle {
+			font-size: 0.8rem !important;
+		}
+	}
+
+	@media (min-width: 1600px) {
+		.healthy-title {
+			font-size: 1.3rem !important;
+		}
+		
+		.healthy-subtitle {
+			font-size: 0.9rem !important;
+		}
+	}
+
 	.arrow-buttons {
 		display: flex;
 		gap: 10px;
@@ -718,9 +797,6 @@
 		text-align: center;
 	}
 
-	.detail-button:hover .arrow-icon {
-		transform: translateX(3px);
-	}
 
 	.home-footer {
 		width: 100%;
@@ -804,23 +880,6 @@
 			}
 		}
 
-		.detail-button {
-			width: 40px;
-			height: 10px;
-			font-size: 0.3rem;
-			padding: 4px 10px;
-			border-radius: 20px;
-			top: 34%;
-		}
-
-		.detail-text {
-			font-size: 7.55rem;
-		}
-
-		.detail-button img {
-			width: 4px;
-			height: 4px;
-		}
 
 		.applicable-population {
 			margin: 1rem 0 2rem 0;
@@ -866,6 +925,7 @@
 			background-repeat: no-repeat;
 			border-radius: 8px;
 			overflow: hidden;
+			position: relative;
 			
 			&:hover {
 				transform: scale(1.05) translateZ(0);
@@ -897,6 +957,21 @@
 				-webkit-transform: translateZ(0) scale(1);
 				transform: translateZ(0) scale(1);
 			}
+		}
+
+		.category-title-overlay {
+			bottom: 1rem;
+		}
+
+		.category-title-chinese {
+			font-size: 0.8rem;
+			margin-bottom: 0.1rem;
+			color: rgba(255, 255, 255, 0.9);
+		}
+
+		.category-title-english {
+			font-size: 0.5rem;
+			color: rgba(255, 255, 255, 0.8);
 		}
 
 		.beach-view {
@@ -1088,23 +1163,6 @@
 			}
 		}
 
-		.detail-button {
-			width: 40px;
-			height: 10px;
-			font-size: 0.3rem;
-			padding: 4px 10px;
-			border-radius: 20px;
-			top: 33%;
-		}
-
-		.detail-text {
-			font-size: 0.55rem;
-		}
-
-		.detail-button img {
-			width: 4px;
-			height: 4px;
-		}
 
 		.applicable-population {
 			margin: 1rem 0 2rem 0;
@@ -1151,6 +1209,7 @@
 			background-repeat: no-repeat;
 			border-radius: 8px;
 			overflow: hidden;
+			position: relative;
 			
 			&:hover {
 				transform: scale(1.05) translateZ(0);
@@ -1182,6 +1241,21 @@
 				-webkit-transform: translateZ(0) scale(1);
 				transform: translateZ(0) scale(1);
 			}
+		}
+
+		.category-title-overlay {
+			bottom: 0.8rem;
+		}
+
+		.category-title-chinese {
+			font-size: 0.7rem;
+			margin-bottom: 0.05rem;
+			color: rgba(255, 255, 255, 0.9);
+		}
+
+		.category-title-english {
+			font-size: 0.4rem;
+			color: rgba(255, 255, 255, 0.8);
 		}
 
 		.beach-view {

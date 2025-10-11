@@ -37,7 +37,7 @@
 						</div>
 					</div>
 					<div class="zizhi-picture">
-						<div v-for="(picture, index) in data.ziZhiPictures" :key="picture.id" class="zizhi-image-item">
+						<div v-for="(picture, index) in data.ziZhiPictures" :key="picture.id" class="zizhi-image-item" :class="{ 'mobile-hidden': index === 2 }">
 							<img :src="picture.src" :alt="picture.alt" class="zizhi-image" />
 							<p v-if="index !== 2" class="zizhi-text">{{ getZizhiText(index) }}</p>
 						</div>
@@ -65,7 +65,7 @@
 						</div>
 					</div>
 					<div class="zizhi-picture">
-						<div v-for="(picture, index) in data.ziZhiPictures" :key="picture.id" class="zizhi-image-item">
+						<div v-for="(picture, index) in data.ziZhiPictures" :key="picture.id" class="zizhi-image-item" :class="{ 'mobile-hidden': index === 2 }">
 							<img :src="picture.src" :alt="picture.alt" class="zizhi-image" />
 							<p v-if="index !== 2" class="zizhi-text">{{ getZizhiText(index) }}</p>
 						</div>
@@ -93,7 +93,7 @@
 						</div>
 					</div>
 					<div class="zizhi-picture">
-						<div v-for="(picture, index) in data.ziZhiPictures" :key="picture.id" class="zizhi-image-item">
+						<div v-for="(picture, index) in data.ziZhiPictures" :key="picture.id" class="zizhi-image-item" :class="{ 'mobile-hidden': index === 2 }">
 							<img :src="picture.src" :alt="picture.alt" class="zizhi-image" />
 							<p v-if="index !== 2" class="zizhi-text">{{ getZizhiText(index) }}</p>
 						</div>
@@ -350,6 +350,26 @@
 		margin: 0;
 	}
 
+	@media (min-width: 1200px) {
+		.factory-title {
+			font-size: 1.4rem !important;
+		}
+		
+		.factory-subtitle {
+			font-size: 1rem !important;
+		}
+	}
+
+	@media (min-width: 1600px) {
+		.factory-title {
+			font-size: 1.6rem !important;
+		}
+		
+		.factory-subtitle {
+			font-size: 1.1rem !important;
+		}
+	}
+
 	.factory-image {
 		max-width: calc(100% - 9rem);
 		max-height: 100%;
@@ -361,14 +381,14 @@
 
 	@media (min-width: 1200px) {
 		.factory-image {
-			margin-top: 280px;
+			margin-top: 300px;
 			max-width: calc(100% - 12rem);
 		}
 	}
 
 	@media (min-width: 1600px) {
 		.factory-image {
-			margin-top: 320px;
+			margin-top: 340px;
 			max-width: calc(100% - 15rem);
 		}
 	}
@@ -524,7 +544,7 @@
 		background-size: contain;
 		background-size: 100%;
 		width: 100vw;
-		height: 33rem;
+		height: 40rem;
 		margin-top: -4rem;
 		margin-left: calc(-50vw + 50%);
 		margin-right: calc(-50vw + 50%);
@@ -535,12 +555,14 @@
 
 	@media (min-width: 1200px) {
 		.content-bg-image {
+			height: 45rem;
 			margin-top: -2rem;
 		}
 	}
 
 	@media (min-width: 1600px) {
 		.content-bg-image {
+			height: 50rem;
 			margin-top: 0rem;
 		}
 	}
@@ -570,11 +592,11 @@
 	@media (min-width: 1200px) {
 		.company-picture {
 			flex-wrap: nowrap;
-			gap: 90px;
+			gap: 50px;
 			justify-content: center;
 			overflow-x: auto;
-			margin: 3rem 6rem;
-			width: calc(100% - 12rem);
+			margin: 3rem 4rem;
+			width: calc(100% - 8rem);
 			padding: 20px 0;
 		}
 	}
@@ -582,11 +604,11 @@
 	@media (min-width: 1600px) {
 		.company-picture {
 			flex-wrap: nowrap;
-			gap: 120px;
+			gap: 70px;
 			justify-content: center;
 			overflow-x: auto;
-			margin: 3rem 6rem;
-			width: calc(100% - 12rem);
+			margin: 3rem 4rem;
+			width: calc(100% - 8rem);
 			padding: 25px 0;
 		}
 	}
@@ -706,6 +728,20 @@
 		z-index: 10;
 	}
 
+	@media (min-width: 1200px) {
+		.top-right-title {
+			font-size: 0.8rem !important;
+			line-height: 1.4rem !important;
+		}
+	}
+
+	@media (min-width: 1600px) {
+		.top-right-title {
+			font-size: 1rem !important;
+			line-height: 1.6rem !important;
+		}
+	}
+
 
 		.zizhi-view {
 			height: 5rem;
@@ -720,13 +756,13 @@
 
 	@media (min-width: 1200px) {
 		.zizhi-view {
-			padding-top: 4rem;
+			padding-top: 6rem;
 		}
 	}
 
 	@media (min-width: 1600px) {
 		.zizhi-view {
-			padding-top: 3.5rem;
+			padding-top: 7rem;
 		}
 	}
 
@@ -784,20 +820,122 @@
 	@media (min-width: 1200px) {
 		.zizhi-picture {
 			display: grid;
-			grid-template-columns: 1fr 1fr 0.5fr;
-			gap: 15px;
+			grid-template-columns: 1fr 1fr 1fr 1fr;
+			grid-template-rows: auto auto;
+			gap: 40px;
+			row-gap: 20px;
 			padding: 2rem 8rem;
 			justify-content: center;
+		}
+		
+		.zizhi-image-item:nth-child(1) {
+			grid-column: 1;
+			grid-row: 1;
+			margin-top: 2rem;
+		}
+		
+		.zizhi-image-item:nth-child(2) {
+			grid-column: 2;
+			grid-row: 1;
+			margin-top: 2rem;
+		}
+		
+		.zizhi-image-item:nth-child(3) {
+			grid-column: 3;
+			grid-row: 1;
+		}
+		
+		.zizhi-image-item:nth-child(3) .zizhi-image {
+			width: 41rem;
+			height: 450px;
+			object-fit: cover;
+			margin-left: auto;
+			margin-right: 0;
+			margin-top: -12rem;
+		}
+		
+		.zizhi-image-item:nth-child(4),
+		.zizhi-image-item:nth-child(5),
+		.zizhi-image-item:nth-child(6),
+		.zizhi-image-item:nth-child(7) {
+			grid-row: 2;
+		}
+		
+		.zizhi-image-item:nth-child(4) {
+			grid-column: 1;
+		}
+		
+		.zizhi-image-item:nth-child(5) {
+			grid-column: 2;
+		}
+		
+		.zizhi-image-item:nth-child(6) {
+			grid-column: 3;
+		}
+		
+		.zizhi-image-item:nth-child(7) {
+			grid-column: 4;
 		}
 	}
 
 	@media (min-width: 1600px) {
 		.zizhi-picture {
 			display: grid;
-			grid-template-columns: 1fr 1fr 0.5fr;
-			gap: 20px;
+			grid-template-columns: 1fr 1fr 1fr 1fr;
+			grid-template-rows: auto auto;
+			gap: 25px;
+			row-gap: 80px;
 			padding: 2rem 10rem;
 			justify-content: center;
+		}
+		
+		.zizhi-image-item:nth-child(1) {
+			grid-column: 1;
+			grid-row: 1;
+			margin-top: 2rem;
+		}
+		
+		.zizhi-image-item:nth-child(2) {
+			grid-column: 2;
+			grid-row: 1;
+			margin-top: 2rem;
+		}
+		
+		.zizhi-image-item:nth-child(3) {
+			grid-column: 3;
+			grid-row: 1;
+		}
+		
+		.zizhi-image-item:nth-child(3) .zizhi-image {
+			width: 41rem;
+			height: 450px;
+			object-fit: cover;
+			margin-left: auto;
+			margin-right: 0;
+			margin-top: -12rem;
+		}
+		
+		.zizhi-image-item:nth-child(4),
+		.zizhi-image-item:nth-child(5),
+		.zizhi-image-item:nth-child(6),
+		.zizhi-image-item:nth-child(7) {
+			grid-row: 2;
+		}
+		
+		.zizhi-image-item:nth-child(4) {
+			grid-column: 1;
+		}
+		
+		.zizhi-image-item:nth-child(5) {
+			grid-column: 2;
+		}
+		
+		.zizhi-image-item:nth-child(6) {
+			grid-column: 3;
+		}
+		
+		.zizhi-image-item:nth-child(7) {
+			grid-column: 4;
 		}
 	}
 
@@ -899,6 +1037,13 @@
 		.zizhi-picture .zizhi-image-item .zizhi-text {
 			font-size: 0.8rem;
 			color: #666666;
+		}
+	}
+
+	// 手机端隐藏zizhi3图片
+	@media (max-width: 720px) {
+		.mobile-hidden {
+			display: none !important;
 		}
 	}
 

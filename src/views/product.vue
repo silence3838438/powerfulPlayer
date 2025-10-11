@@ -375,11 +375,43 @@ onUnmounted(() => {
   margin: 0;
 }
 
+@media (min-width: 1200px) {
+  .product-title {
+    font-size: 1.4rem !important;
+  }
+  
+  .product-subtitle {
+    font-size: 0.9rem !important;
+  }
+}
+
+@media (min-width: 1600px) {
+  .product-title {
+    font-size: 1.6rem !important;
+  }
+  
+  .product-subtitle {
+    font-size: 1rem !important;
+  }
+}
+
   .product-video-player {
     margin-top: 200px;
     width: 80%;
     max-width: 100%;
     max-height: 100%;
+  }
+
+  @media (min-width: 1200px) {
+    .product-video-player {
+      margin-top: 220px !important;
+    }
+  }
+
+  @media (min-width: 1600px) {
+    .product-video-player {
+      margin-top: 240px !important;
+    }
   }
 
   .video-container {

@@ -17,7 +17,7 @@
 					<span style="font-size:0.7rem;">© 2024 南京大成电子商务有限公司 版权所有</span>
 					<span style="font-size:0.7rem;" class="icp-info">
 						<img :src="homeBeianIcon" alt="ICP备案图标" class="icp-icon" />
-						京ICP备2024000000号-1
+						苏ICP备2024119915号-2
 					</span>
 				</div>
 			</div>

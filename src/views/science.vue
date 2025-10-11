@@ -10,21 +10,26 @@
 			<div v-for="(picture, index) in data.sciencePictures" :key="picture.id" 
 				class="science-picture-item" 
 				:class="{ 'selected': data.selectedVideoIndex === index, 'unselected': data.selectedVideoIndex !== index }">
-				<div class="science-picture-wrapper">
+				<div class="science-picture-wrapper" @click="selectCategory(index)">
 					<img :src="picture.src" :alt="picture.alt" class="science-picture" />
+					<!-- 分类名称和英文 -->
+					<div class="category-title-overlay">
+						<div class="category-title-chinese">{{ picture.title }}</div>
+						<div class="category-title-english">{{ picture.titleEn }}</div>
+					</div>
 					<!-- PC端播放暂停按钮 -->
-					<div v-if="data.currentVideoIndex === index" class="pc-play-button">
+					<div v-if="data.selectedVideoIndex === index" class="pc-play-button">
 						<img :src="data.isPlaying ? pause : playVideo" alt="播放" class="pc-play-icon" />
 					</div>
 				</div>
-				<!-- 当当前视频索引对应这个图片时，显示video-category-section -->
-				<div v-if="data.currentVideoIndex === index" class="video-category-section">
+				<!-- 当当前选中的分类索引对应这个图片时，显示video-category-section -->
+				<div v-if="data.selectedVideoIndex === index" class="video-category-section">
 					<div class="category-content">
 						<div class="category-text">
-							<h2 class="category-title">{{ data.currentVideoTitleDisplay.substring(0, 4) }}</h2>
-							<p class="category-subtitle">{{ data.currentVideoTitleEn.substring(0, 4) }}</p>
+							<h2 class="category-title">{{ data.sciencePictures[data.selectedVideoIndex]?.title || '' }}</h2>
+							<p class="category-subtitle">{{ data.sciencePictures[data.selectedVideoIndex]?.titleEn || '' }}</p>
 						</div>
-						<button class="category-play-btn" @click.stop>
+						<button class="category-play-btn" @click.stop="togglePlayPause">
 							<img :src="data.isPlaying ? pause : playVideo" alt="播放" class="category-play-icon" />
 						</button>
 					</div>
@@ -50,7 +55,7 @@
 			</div>
 		</div>
 		<div class="video-grid">
-			<div v-for="(video, index) in data.videoList.slice(0, 9)" :key="video.id" class="video-item" @click="switchVideo(video)">
+			<div v-for="(video, index) in data.filteredVideoList.slice(0, 9)" :key="video.id" class="video-item" @click="selectVideo(video)">
 				<div class="video-cover">
 					<img :src="video.cover" :alt="video.title" class="cover-image" />
 					<div class="play-overlay">
@@ -70,16 +75,39 @@
 			<div class="index-dot"></div>
 			<div class="index-items">
 				<div 
-					v-for="(video, index) in data.videoList.slice(0, 9)" 
+					v-for="(video, index) in data.filteredVideoList.slice(0, 9)" 
 					:key="`index-${video.id}`" 
 					class="index-item"
 					:class="{ 'active': data.currentVideoIndex === index }"
-					@click="switchVideo(video)"
+					@click="selectVideo(video)"
 				>
 					{{ String(index + 1).padStart(2, '0') }}
 				</div>
 			</div>
 			<div class="index-dot"></div>
+		</div>
+		
+		<!-- 二维码显示区域 -->
+		<div v-if="data.showQRCode" class="qr-code-section">
+			<div class="qr-code-container">
+				<div class="qr-code-wrapper">
+					<div class="qr-code-image-container">
+						<img 
+							:src="data.qrCodeImage" 
+							alt="二维码" 
+							class="qr-code-image"
+							@longpress="saveQRCode"
+							@contextmenu.prevent="saveQRCode"
+						/>
+					</div>
+					<div class="qr-code-tip">
+						<div class="qr-code-tip-text">
+							<div class="qr-code-tip-line1">扫一扫</div>
+							<div class="qr-code-tip-line2">观看更多分类视频</div>
+						</div>
+					</div>
+				</div>
+			</div>
 		</div>
 		
 		<div class="home-footer">
@@ -110,160 +138,372 @@
 			{
 				id: 1,
 				src: kepu1,
-				alt: '科普图片1'
+				alt: '科普图片1',
+				category: '儿童',
+				categoryEn: 'Children',
+				title: '儿童',
+				titleEn: 'Children'
 			},
 			{
 				id: 2,
 				src: kepu2,
-				alt: '科普图片2'
+				alt: '科普图片2',
+				category: '孕妇',
+				categoryEn: 'Pregnant Women',
+				title: '孕妇',
+				titleEn: 'Pregnant Woman'
 			},
 			{
 				id: 3,
 				src: kepu3,
-				alt: '科普图片3'
+				alt: '科普图片3',
+				category: '女性',
+				categoryEn: 'Women',
+				title: '女性',
+				titleEn: 'Woman'
 			},
 			{
 				id: 4,
 				src: kepu4,
-				alt: '科普图片4'
+				alt: '科普图片4',
+				category: '老年',
+				categoryEn: 'Old Age',
+				title: '老年',
+				titleEn: 'Old Age'
 			}
 		],
 		// 视频列表数据
 		videoList: [
+			// 儿童分类 - 9个视频
 			{
 				id: 1,
+				title: '儿童维生素D补充',
+				titleEn: 'Children Vitamin D Supplementation',
+				cover: kepu1,
+				src: dachengVideo,
+				category: '儿童',
+				categoryEn: 'Children'
+			},
+			{
+				id: 2,
+				title: '儿童生长发育',
+				titleEn: 'Children Growth and Development',
+				cover: kepu2,
+				src: dachengVideo,
+				category: '儿童',
+				categoryEn: 'Children'
+			},
+			{
+				id: 3,
+				title: '儿童营养需求',
+				titleEn: 'Children Nutritional Needs',
+				cover: kepu3,
+				src: dachengVideo,
+				category: '儿童',
+				categoryEn: 'Children'
+			},
+			{
+				id: 4,
+				title: '儿童免疫力提升',
+				titleEn: 'Children Immunity Enhancement',
+				cover: kepu4,
+				src: dachengVideo,
+				category: '儿童',
+				categoryEn: 'Children'
+			},
+			{
+				id: 5,
+				title: '儿童骨骼发育',
+				titleEn: 'Children Bone Development',
+				cover: kepu1,
+				src: dachengVideo,
+				category: '儿童',
+				categoryEn: 'Children'
+			},
+			{
+				id: 6,
+				title: '儿童视力保护',
+				titleEn: 'Children Vision Protection',
+				cover: kepu2,
+				src: dachengVideo,
+				category: '儿童',
+				categoryEn: 'Children'
+			},
+			{
+				id: 7,
+				title: '儿童心理健康',
+				titleEn: 'Children Mental Health',
+				cover: kepu3,
+				src: dachengVideo,
+				category: '儿童',
+				categoryEn: 'Children'
+			},
+			{
+				id: 8,
+				title: '儿童运动发育',
+				titleEn: 'Children Motor Development',
+				cover: kepu4,
+				src: dachengVideo,
+				category: '儿童',
+				categoryEn: 'Children'
+			},
+			{
+				id: 9,
+				title: '儿童睡眠管理',
+				titleEn: 'Children Sleep Management',
+				cover: kepu1,
+				src: dachengVideo,
+				category: '儿童',
+				categoryEn: 'Children'
+			},
+			
+			// 孕妇分类 - 9个视频
+			{
+				id: 10,
 				title: '维生素D与孕期健康',
 				titleEn: 'Vitamin D and Pregnancy Health',
+				cover: kepu2,
+				src: dachengVideo,
+				category: '孕妇',
+				categoryEn: 'Pregnant Women'
+			},
+			{
+				id: 11,
+				title: '孕期体重管理',
+				titleEn: 'Pregnancy Weight Management',
+				cover: kepu3,
+				src: dachengVideo,
+				category: '孕妇',
+				categoryEn: 'Pregnant Women'
+			},
+			{
+				id: 12,
+				title: '孕期运动指导',
+				titleEn: 'Pregnancy Exercise Guidance',
+				cover: kepu4,
+				src: dachengVideo,
+				category: '孕妇',
+				categoryEn: 'Pregnant Women'
+			},
+			{
+				id: 13,
+				title: '孕期心理调节',
+				titleEn: 'Pregnancy Psychological Adjustment',
 				cover: kepu1,
 				src: dachengVideo,
 				category: '孕妇',
 				categoryEn: 'Pregnant Women'
 			},
 			{
-				id: 2,
-				title: '妊娠期糖尿病管理',
-				titleEn: 'Gestational Diabetes Management',
-				cover: kepu2,
-				src: dachengVideo,
-				category: '糖尿病',
-				categoryEn: 'Diabetes'
-			},
-			{
-				id: 3,
-				title: '孕期营养指导',
-				titleEn: 'Pregnancy Nutrition Guide',
-				cover: kepu3,
-				src: dachengVideo,
-				category: '营养',
-				categoryEn: 'Nutrition'
-			},
-			{
-				id: 4,
-				title: '胎儿发育监测',
-				titleEn: 'Fetal Development Monitoring',
-				cover: kepu4,
-				src: dachengVideo,
-				category: '胎儿',
-				categoryEn: 'Fetus'
-			},
-			{
-				id: 5,
-				title: '孕期运动建议',
-				titleEn: 'Pregnancy Exercise Recommendations',
-				cover: kepu1,
-				src: dachengVideo,
-				category: '运动',
-				categoryEn: 'Exercise'
-			},
-			{
-				id: 6,
-				title: '产前检查指南',
-				titleEn: 'Prenatal Examination Guide',
-				cover: kepu2,
-				src: dachengVideo,
-				category: '检查',
-				categoryEn: 'Examination'
-			},
-			{
-				id: 7,
-				title: '孕期心理调节',
-				titleEn: 'Pregnancy Psychological Adjustment',
-				cover: kepu3,
-				src: dachengVideo,
-				category: '心理',
-				categoryEn: 'Psychology'
-			},
-			{
-				id: 8,
-				title: '分娩准备事项',
-				titleEn: 'Delivery Preparation Items',
-				cover: kepu4,
-				src: dachengVideo,
-				category: '分娩',
-				categoryEn: 'Delivery'
-			},
-			{
-				id: 9,
-				title: '产后护理要点',
-				titleEn: 'Postpartum Care Essentials',
-				cover: kepu1,
-				src: dachengVideo,
-				category: '产后',
-				categoryEn: 'Postpartum'
-			},
-			{
-				id: 10,
+				id: 14,
 				title: '孕期睡眠管理',
 				titleEn: 'Pregnancy Sleep Management',
 				cover: kepu2,
 				src: dachengVideo,
-				category: '睡眠',
-				categoryEn: 'Sleep'
+				category: '孕妇',
+				categoryEn: 'Pregnant Women'
 			},
 			{
-				id: 11,
+				id: 15,
 				title: '孕期用药安全',
 				titleEn: 'Pregnancy Medication Safety',
 				cover: kepu3,
 				src: dachengVideo,
-				category: '用药',
-				categoryEn: 'Medication'
+				category: '孕妇',
+				categoryEn: 'Pregnant Women'
 			},
 			{
-				id: 12,
-				title: '孕期体重控制',
-				titleEn: 'Pregnancy Weight Control',
-				cover: kepu4,
-				src: dachengVideo,
-				category: '体重',
-				categoryEn: 'Weight'
-			},
-			{
-				id: 13,
+				id: 16,
 				title: '孕期口腔保健',
 				titleEn: 'Pregnancy Oral Health Care',
-				cover: kepu1,
+				cover: kepu4,
 				src: dachengVideo,
-				category: '口腔',
-				categoryEn: 'Oral Health'
+				category: '孕妇',
+				categoryEn: 'Pregnant Women'
 			},
 			{
-				id: 14,
+				id: 17,
 				title: '孕期皮肤护理',
 				titleEn: 'Pregnancy Skin Care',
-				cover: kepu2,
+				cover: kepu1,
 				src: dachengVideo,
-				category: '皮肤',
-				categoryEn: 'Skin Care'
+				category: '孕妇',
+				categoryEn: 'Pregnant Women'
 			},
 			{
-				id: 15,
+				id: 18,
 				title: '孕期环境安全',
 				titleEn: 'Pregnancy Environmental Safety',
+				cover: kepu2,
+				src: dachengVideo,
+				category: '孕妇',
+				categoryEn: 'Pregnant Women'
+			},
+			
+			// 女性分类 - 9个视频
+			{
+				id: 19,
+				title: '女性维生素D需求',
+				titleEn: 'Women Vitamin D Requirements',
 				cover: kepu3,
 				src: dachengVideo,
-				category: '环境',
-				categoryEn: 'Environment'
+				category: '女性',
+				categoryEn: 'Women'
+			},
+			{
+				id: 20,
+				title: '女性骨骼健康',
+				titleEn: 'Women Bone Health',
+				cover: kepu4,
+				src: dachengVideo,
+				category: '女性',
+				categoryEn: 'Women'
+			},
+			{
+				id: 21,
+				title: '女性内分泌调节',
+				titleEn: 'Women Endocrine Regulation',
+				cover: kepu1,
+				src: dachengVideo,
+				category: '女性',
+				categoryEn: 'Women'
+			},
+			{
+				id: 22,
+				title: '女性免疫力提升',
+				titleEn: 'Women Immunity Enhancement',
+				cover: kepu2,
+				src: dachengVideo,
+				category: '女性',
+				categoryEn: 'Women'
+			},
+			{
+				id: 23,
+				title: '女性心血管健康',
+				titleEn: 'Women Cardiovascular Health',
+				cover: kepu3,
+				src: dachengVideo,
+				category: '女性',
+				categoryEn: 'Women'
+			},
+			{
+				id: 24,
+				title: '女性皮肤护理',
+				titleEn: 'Women Skin Care',
+				cover: kepu4,
+				src: dachengVideo,
+				category: '女性',
+				categoryEn: 'Women'
+			},
+			{
+				id: 25,
+				title: '女性心理健康',
+				titleEn: 'Women Mental Health',
+				cover: kepu1,
+				src: dachengVideo,
+				category: '女性',
+				categoryEn: 'Women'
+			},
+			{
+				id: 26,
+				title: '女性运动指导',
+				titleEn: 'Women Exercise Guidance',
+				cover: kepu2,
+				src: dachengVideo,
+				category: '女性',
+				categoryEn: 'Women'
+			},
+			{
+				id: 27,
+				title: '女性营养补充',
+				titleEn: 'Women Nutritional Supplementation',
+				cover: kepu3,
+				src: dachengVideo,
+				category: '女性',
+				categoryEn: 'Women'
+			},
+			
+			// 老年分类 - 9个视频
+			{
+				id: 28,
+				title: '老年维生素D补充',
+				titleEn: 'Elderly Vitamin D Supplementation',
+				cover: kepu4,
+				src: dachengVideo,
+				category: '老年',
+				categoryEn: 'Old Age'
+			},
+			{
+				id: 29,
+				title: '老年骨骼健康',
+				titleEn: 'Elderly Bone Health',
+				cover: kepu1,
+				src: dachengVideo,
+				category: '老年',
+				categoryEn: 'Old Age'
+			},
+			{
+				id: 30,
+				title: '老年心血管保健',
+				titleEn: 'Elderly Cardiovascular Care',
+				cover: kepu2,
+				src: dachengVideo,
+				category: '老年',
+				categoryEn: 'Old Age'
+			},
+			{
+				id: 31,
+				title: '老年认知功能',
+				titleEn: 'Elderly Cognitive Function',
+				cover: kepu3,
+				src: dachengVideo,
+				category: '老年',
+				categoryEn: 'Old Age'
+			},
+			{
+				id: 32,
+				title: '老年免疫力维护',
+				titleEn: 'Elderly Immunity Maintenance',
+				cover: kepu4,
+				src: dachengVideo,
+				category: '老年',
+				categoryEn: 'Old Age'
+			},
+			{
+				id: 33,
+				title: '老年营养需求',
+				titleEn: 'Elderly Nutritional Needs',
+				cover: kepu1,
+				src: dachengVideo,
+				category: '老年',
+				categoryEn: 'Old Age'
+			},
+			{
+				id: 34,
+				title: '老年运动康复',
+				titleEn: 'Elderly Exercise Rehabilitation',
+				cover: kepu2,
+				src: dachengVideo,
+				category: '老年',
+				categoryEn: 'Old Age'
+			},
+			{
+				id: 35,
+				title: '老年睡眠质量',
+				titleEn: 'Elderly Sleep Quality',
+				cover: kepu3,
+				src: dachengVideo,
+				category: '老年',
+				categoryEn: 'Old Age'
+			},
+			{
+				id: 36,
+				title: '老年心理健康',
+				titleEn: 'Elderly Mental Health',
+				cover: kepu4,
+				src: dachengVideo,
+				category: '老年',
+				categoryEn: 'Old Age'
 			}
 		],
 		// 视频播放相关数据
@@ -280,6 +520,16 @@
 		currentVideoIndex: 0,
 		// 当前选中的视频索引（用于science-pictures显示）
 		selectedVideoIndex: 0,
+		// 当前选中的分类索引
+		currentCategoryIndex: 0,
+		// 过滤后的视频列表
+		filteredVideoList: [],
+	// 二维码相关数据
+	showQRCode: false,
+	qrCodeImage: '', // 动态生成，初始为空
+	qrCodeUrl: '',
+	// 当前页面的基础URL
+	baseUrl: window.location.origin,
 		// 大成科普文字内容
 		scienceContent: {
 			title: '大成科普',
@@ -323,6 +573,133 @@
 		}
 	}
 
+	// 生成分类对应的二维码URL
+	const generateQRCodeForCategory = (category, categoryIndex) => {
+		// 构建跳转到大成科普页面并自动选择分类的URL
+		// 使用hash路由格式
+		let targetUrl
+		if (data.baseUrl.includes('localhost') || data.baseUrl.includes('127.0.0.1')) {
+			// 本地开发环境
+			targetUrl = `${data.baseUrl}/#/science?category=${categoryIndex}`
+		} else {
+			// 生产环境，确保使用正确的域名
+			targetUrl = `${data.baseUrl}/#/science?category=${categoryIndex}`
+		}
+		
+		console.log('生成二维码URL:', targetUrl)
+		console.log('当前baseUrl:', data.baseUrl)
+		
+		// 使用在线二维码生成API动态生成二维码图片
+		// 使用qrserver.com API生成二维码，支持不同尺寸
+		const qrCodeApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(targetUrl)}&format=png&ecc=M&margin=10&color=000000&bgcolor=FFFFFF`
+		
+		data.qrCodeUrl = targetUrl
+		data.qrCodeImage = qrCodeApiUrl
+		
+		console.log('生成的二维码图片URL:', qrCodeApiUrl)
+		console.log('二维码包含的URL:', targetUrl)
+	}
+
+	// 选择分类
+	const selectCategory = (categoryIndex) => {
+		console.log('选择分类:', categoryIndex)
+		const selectedPicture = data.sciencePictures[categoryIndex]
+		if (!selectedPicture) {
+			console.error('选中的图片不存在')
+			return
+		}
+		
+		// 停止当前播放的视频
+		if (videoPlayerRef.value) {
+			videoPlayerRef.value.pause()
+		}
+		data.isPlaying = false
+		
+		// 更新当前选中的分类索引
+		data.currentCategoryIndex = categoryIndex
+		data.selectedVideoIndex = categoryIndex
+		
+		// 根据分类筛选视频
+		data.filteredVideoList = data.videoList.filter(video => 
+			video.category === selectedPicture.category
+		)
+		
+		console.log('筛选后的视频列表:', data.filteredVideoList)
+		console.log('当前分类:', selectedPicture.category, selectedPicture.categoryEn)
+		
+		// 生成分类对应的二维码URL
+		generateQRCodeForCategory(selectedPicture.category, categoryIndex)
+		
+		// 显示二维码
+		data.showQRCode = true
+		
+		// 默认选中第一个视频，但不自动播放
+		if (data.filteredVideoList.length > 0) {
+			const firstVideo = data.filteredVideoList[0]
+			data.currentVideo = firstVideo.src
+			data.currentVideoTitle = firstVideo.title
+			data.currentCategory = firstVideo.category
+			data.currentCategoryEn = firstVideo.categoryEn
+			data.currentVideoTitleDisplay = firstVideo.title
+			data.currentVideoTitleEn = firstVideo.titleEn
+			data.currentVideoIndex = 0
+		} else {
+			// 如果没有视频，清空当前视频
+			data.currentVideo = ''
+			data.currentVideoTitle = ''
+			data.currentVideoIndex = -1
+		}
+	}
+
+	// 播放第一个视频
+	const playFirstVideo = () => {
+		if (data.filteredVideoList.length > 0) {
+			const firstVideo = data.filteredVideoList[0]
+			switchVideo(firstVideo)
+			// 播放视频
+			if (videoPlayerRef.value) {
+				videoPlayerRef.value.play()
+				data.isPlaying = true
+			}
+		}
+	}
+
+	// 播放当前视频
+	const playCurrentVideo = () => {
+		if (videoPlayerRef.value && data.currentVideo) {
+			videoPlayerRef.value.play()
+			data.isPlaying = true
+		}
+	}
+
+	// 选择视频（不自动播放）
+	const selectVideo = (video) => {
+		console.log('选择视频:', video.title)
+		switchVideo(video)
+	}
+
+	// 切换播放/暂停状态
+	const togglePlayPause = () => {
+		if (data.currentVideo) {
+			if (data.isPlaying) {
+				// 当前正在播放，暂停
+				if (videoPlayerRef.value) {
+					videoPlayerRef.value.pause()
+					data.isPlaying = false
+				}
+			} else {
+				// 当前暂停，开始播放
+				if (videoPlayerRef.value) {
+					videoPlayerRef.value.play()
+					data.isPlaying = true
+				}
+			}
+		} else if (data.filteredVideoList.length > 0) {
+			// 如果没有当前视频，播放第一个视频
+			playFirstVideo()
+		}
+	}
+
 	// 切换视频
 	const switchVideo = (video) => {
 		console.log('切换视频被调用:', video)
@@ -332,8 +709,8 @@
 		}
 		console.log('切换视频:', video.title, '分类:', video.category, video.categoryEn)
 		
-		// 检查是否是同一个视频
-		const videoIndex = data.videoList.findIndex(v => v.id === video.id)
+		// 检查是否是同一个视频（基于filteredVideoList中的索引）
+		const videoIndex = data.filteredVideoList.findIndex(v => v.id === video.id)
 		const isSameVideo = data.currentVideoIndex === videoIndex
 		
 		data.currentVideo = video.src
@@ -345,14 +722,12 @@
 		data.currentVideoTitleDisplay = video.title
 		data.currentVideoTitleEn = video.titleEn
 		
-		// 更新当前视频索引（基于videoList中的索引）
+		// 更新当前视频索引（基于filteredVideoList中的索引）
 		data.currentVideoIndex = videoIndex
-		data.selectedVideoIndex = videoIndex
 		
 		console.log('当前分类已更新:', data.currentCategory, data.currentCategoryEn)
 		console.log('当前视频标题已更新:', data.currentVideoTitleDisplay, data.currentVideoTitleEn)
 		console.log('当前视频索引:', data.currentVideoIndex)
-		console.log('选中视频索引:', data.selectedVideoIndex)
 		
 		// 使用VideoPlayer组件的方法
 		if (videoPlayerRef.value) {
@@ -368,14 +743,89 @@
 					data.isPlaying = true
 				}
 			} else {
-				// 如果是不同视频，开始播放
-				setTimeout(() => {
-					videoPlayerRef.value.play()
-					data.isPlaying = true
-				}, 100)
+				// 如果是不同视频，只加载不自动播放
+				data.isPlaying = false
 			}
 		}
 	}
+
+	// 检查URL参数并自动选择分类
+	const checkUrlParams = () => {
+		console.log('当前URL:', window.location.href)
+		console.log('当前hash:', window.location.hash)
+		
+		// 解析hash中的参数，格式为 #/science?category=0
+		const hashParts = window.location.hash.split('?')
+		if (hashParts.length > 1) {
+			const urlParams = new URLSearchParams(hashParts[1])
+			const categoryParam = urlParams.get('category')
+			console.log('解析到的category参数:', categoryParam)
+			
+			if (categoryParam !== null) {
+				const categoryIndex = parseInt(categoryParam)
+				console.log('解析到的categoryIndex:', categoryIndex)
+				if (categoryIndex >= 0 && categoryIndex < data.sciencePictures.length) {
+					console.log('从URL参数选择分类:', categoryIndex)
+					selectCategory(categoryIndex)
+					return
+				}
+			}
+		}
+		
+		// 如果没有有效的URL参数，默认选择第一个分类
+		console.log('没有有效的URL参数，默认选择第一个分类')
+		selectCategory(0)
+	}
+	
+	// 保存二维码到手机
+	const saveQRCode = () => {
+		if (!data.qrCodeImage) return
+		
+		// 创建临时链接下载
+		const link = document.createElement('a')
+		link.href = data.qrCodeImage
+		link.download = `华大康成二维码_${data.sciencePictures[data.selectedCategoryIndex]?.category || '科普'}.png`
+		document.body.appendChild(link)
+		link.click()
+		document.body.removeChild(link)
+		
+		// 显示提示信息
+		showSaveTip()
+	}
+	
+	// 显示保存提示
+	const showSaveTip = () => {
+		// 创建提示元素
+		const tip = document.createElement('div')
+		tip.textContent = '二维码已保存到手机相册'
+		tip.style.cssText = `
+			position: fixed;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			background: rgba(0, 0, 0, 0.8);
+			color: white;
+			padding: 12px 24px;
+			border-radius: 8px;
+			z-index: 9999;
+			font-size: 14px;
+			pointer-events: none;
+		`
+		document.body.appendChild(tip)
+		
+		// 2秒后移除提示
+		setTimeout(() => {
+			if (document.body.contains(tip)) {
+				document.body.removeChild(tip)
+			}
+		}, 2000)
+	}
+
+	// 初始化
+	onMounted(() => {
+		// 检查URL参数并选择对应分类
+		checkUrlParams()
+	})
 </script>
 
 <style lang="scss" scoped>
@@ -421,6 +871,34 @@
 		font-size: 0.6rem;
 		color: #999;
 		margin: 0;
+	}
+
+	@media (min-width: 1200px) {
+		.science-title {
+			font-size: 1.4rem !important;
+		}
+		
+		.science-subtitle {
+			font-size: 0.9rem !important;
+		}
+
+		.science-image {
+			margin-top: 270px !important;
+		}
+	}
+
+	@media (min-width: 1600px) {
+		.science-title {
+			font-size: 1.6rem !important;
+		}
+		
+		.science-subtitle {
+			font-size: 1rem !important;
+		}
+
+		.science-image {
+			margin-top: 290px !important;
+		}
 	}
 
 	.science-image {
@@ -497,16 +975,18 @@
 
 	.category-title {
 		color: #fff;
-		font-size: 0.6rem;
-		font-weight: 600;
+		font-size: 1.2rem;
+		font-weight: bold;
 		margin: 0;
+		text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
 	}
 
 	.category-subtitle {
 		color: #fff;
-		font-size: 0.4rem;
+		font-size: 0.8rem;
+		font-weight: normal;
 		margin: 0;
-		opacity: 0.8;
+		text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
 	}
 
 	.category-play-btn {
@@ -540,6 +1020,44 @@
 		position: relative;
 		width: 100%;
 		height: 100%;
+		cursor: pointer;
+		transition: transform 0.3s ease;
+		
+		&:hover {
+			transform: scale(1.05);
+		}
+		
+		&:active {
+			transform: scale(0.95);
+		}
+	}
+
+	// 分类名称覆盖层样式
+	.category-title-overlay {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		text-align: center;
+		z-index: 2;
+		pointer-events: none;
+	}
+
+	.category-title-chinese {
+		color: white;
+		font-size: 1.2rem;
+		font-weight: bold;
+		text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+		margin-bottom: 0.2rem;
+		line-height: 1.2;
+	}
+
+	.category-title-english {
+		color: white;
+		font-size: 0.8rem;
+		font-weight: normal;
+		text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+		line-height: 1.2;
 	}
 
 	// 选中状态的图片样式
@@ -1331,6 +1849,101 @@
 			max-width: 1400px;
 			width: 90%;
 		}
+		
+		// 二维码区域样式 - PC端
+		.qr-code-section {
+			margin: 3rem auto 5rem auto;
+			max-width: 1400px;
+			width: 90%;
+			display: flex;
+			justify-content: center;
+		}
+		
+		.qr-code-container {
+			background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+			border-radius: 20px;
+			padding: 2rem;
+			text-align: center;
+			box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1), 0 5px 15px rgba(0, 0, 0, 0.07);
+			border: 3px solid #6EBA44;
+			position: relative;
+			overflow: hidden;
+		}
+		
+		.qr-code-container::before {
+			content: '';
+			position: absolute;
+			top: -50%;
+			left: -50%;
+			width: 200%;
+			height: 200%;
+			background: linear-gradient(45deg, transparent, rgba(110, 186, 68, 0.1), transparent);
+			animation: shimmer 3s infinite;
+		}
+		
+		@keyframes shimmer {
+			0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+			100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+		}
+		
+		.qr-code-wrapper {
+			background: white;
+			border-radius: 15px;
+			padding: 1.5rem;
+			box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+			position: relative;
+			z-index: 1;
+			display: inline-block;
+		}
+		
+		.qr-code-image-container {
+			position: relative;
+			display: inline-block;
+		}
+		
+		.qr-code-image {
+			width: 140px;
+			height: 140px;
+			object-fit: contain;
+			border-radius: 10px;
+			transition: transform 0.3s ease;
+			cursor: pointer;
+			user-select: none;
+		}
+		
+		.qr-code-image:hover {
+			transform: scale(1.05);
+		}
+		
+		.qr-code-image:active {
+			transform: scale(0.98);
+		}
+		
+		.qr-code-tip {
+			margin-top: 1rem;
+			text-align: center;
+		}
+		
+		.qr-code-tip-text {
+			text-align: center;
+			line-height: 1.2;
+		}
+		
+		.qr-code-tip-line1 {
+			font-size: 0.9rem;
+			color: #6EBA44;
+			font-weight: 500;
+			letter-spacing: 0.5px;
+			margin-bottom: 0.2rem;
+		}
+		
+		.qr-code-tip-line2 {
+			font-size: 0.8rem;
+			color: #6f6f6f;
+			font-weight: 400;
+			letter-spacing: 0.3px;
+		}
+		
 	}
 
 	@media (max-width: 720px) {
@@ -1387,11 +2000,15 @@
 		}
 
 		.category-title {
-			font-size: 0.5rem;
+			font-size: 0.6rem;
+			font-weight: bold;
+			text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
 		}
 
 		.category-subtitle {
-			font-size: 0.4rem;
+			font-size: 0.35rem;
+			font-weight: normal;
+			text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
 		}
 
 		.category-play-icon {
@@ -1408,6 +2025,34 @@
 			position: relative;
 			width: 100%;
 			height: 100%;
+		}
+
+		// 分类名称覆盖层样式 - 720px
+		.category-title-overlay {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			text-align: center;
+			z-index: 2;
+			pointer-events: none;
+		}
+
+		.category-title-chinese {
+			color: white;
+			font-size: 0.6rem;
+			font-weight: bold;
+			text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+			margin-bottom: 0.05rem;
+			line-height: 1.0;
+		}
+
+		.category-title-english {
+			color: white;
+			font-size: 0.35rem;
+			font-weight: normal;
+			text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+			line-height: 1.0;
 		}
 
 		// 选中状态的图片样式
@@ -1604,6 +2249,93 @@
 			font-size: 0.6rem;
 		}
 
+		// 二维码区域样式 - 720px
+		.qr-code-section {
+			margin: 2rem 1rem 3rem 1rem;
+			display: flex;
+			justify-content: center;
+		}
+		
+		.qr-code-container {
+			background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+			border-radius: 16px;
+			padding: 1.5rem;
+			text-align: center;
+			box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1), 0 4px 12px rgba(0, 0, 0, 0.07);
+			border: 2px solid #6EBA44;
+			position: relative;
+			overflow: hidden;
+		}
+		
+		.qr-code-container::before {
+			content: '';
+			position: absolute;
+			top: -50%;
+			left: -50%;
+			width: 200%;
+			height: 200%;
+			background: linear-gradient(45deg, transparent, rgba(110, 186, 68, 0.08), transparent);
+			animation: shimmer 3s infinite;
+		}
+		
+		.qr-code-wrapper {
+			background: white;
+			border-radius: 12px;
+			padding: 1rem;
+			box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+			position: relative;
+			z-index: 1;
+			display: inline-block;
+		}
+		
+		.qr-code-image-container {
+			position: relative;
+			display: inline-block;
+		}
+		
+		.qr-code-image {
+			width: 120px;
+			height: 120px;
+			object-fit: contain;
+			border-radius: 8px;
+			transition: transform 0.3s ease;
+			cursor: pointer;
+			user-select: none;
+		}
+		
+		.qr-code-image:hover {
+			transform: scale(1.05);
+		}
+		
+		.qr-code-image:active {
+			transform: scale(0.98);
+		}
+		
+		.qr-code-tip {
+			margin-top: 0.8rem;
+			text-align: center;
+		}
+		
+		.qr-code-tip-text {
+			text-align: center;
+			line-height: 1.2;
+		}
+		
+		.qr-code-tip-line1 {
+			font-size: 0.8rem;
+			color: #6EBA44;
+			font-weight: 500;
+			letter-spacing: 0.3px;
+			margin-bottom: 0.15rem;
+		}
+		
+		.qr-code-tip-line2 {
+			font-size: 0.7rem;
+			color: #6f6f6f;
+			font-weight: 400;
+			letter-spacing: 0.2px;
+		}
+
 	}
 
 	@media (max-width: 480px) {
@@ -1648,10 +2380,14 @@
 
 		.category-title {
 			font-size: 0.5rem;
+			font-weight: bold;
+			text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
 		}
 
 		.category-subtitle {
-			font-size: 0.4rem;
+			font-size: 0.3rem;
+			font-weight: normal;
+			text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
 		}
 
 		.category-play-icon {
@@ -1668,6 +2404,34 @@
 			position: relative;
 			width: 100%;
 			height: 100%;
+		}
+
+		// 分类名称覆盖层样式 - 480px
+		.category-title-overlay {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			text-align: center;
+			z-index: 2;
+			pointer-events: none;
+		}
+
+		.category-title-chinese {
+			color: white;
+			font-size: 0.5rem;
+			font-weight: bold;
+			text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+			margin-bottom: 0.05rem;
+			line-height: 1.0;
+		}
+
+		.category-title-english {
+			color: white;
+			font-size: 0.3rem;
+			font-weight: normal;
+			text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+			line-height: 1.0;
 		}
 
 		// 选中状态的图片样式
@@ -1865,5 +2629,93 @@
 			width: 100%;
 			margin-top: 2rem;
 		}
+
+		// 二维码区域样式 - 480px
+		.qr-code-section {
+			margin: 1.5rem 0.5rem 2.5rem 0.5rem;
+			display: flex;
+			justify-content: center;
+		}
+		
+		.qr-code-container {
+			background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+			border-radius: 14px;
+			padding: 1.2rem;
+			text-align: center;
+			box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1), 0 3px 10px rgba(0, 0, 0, 0.07);
+			border: 2px solid #6EBA44;
+			position: relative;
+			overflow: hidden;
+		}
+		
+		.qr-code-container::before {
+			content: '';
+			position: absolute;
+			top: -50%;
+			left: -50%;
+			width: 200%;
+			height: 200%;
+			background: linear-gradient(45deg, transparent, rgba(110, 186, 68, 0.06), transparent);
+			animation: shimmer 3s infinite;
+		}
+		
+		.qr-code-wrapper {
+			background: white;
+			border-radius: 10px;
+			padding: 0.8rem;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+			position: relative;
+			z-index: 1;
+			display: inline-block;
+		}
+		
+		.qr-code-image-container {
+			position: relative;
+			display: inline-block;
+		}
+		
+		.qr-code-image {
+			width: 100px;
+			height: 100px;
+			object-fit: contain;
+			border-radius: 6px;
+			transition: transform 0.3s ease;
+			cursor: pointer;
+			user-select: none;
+		}
+		
+		.qr-code-image:hover {
+			transform: scale(1.05);
+		}
+		
+		.qr-code-image:active {
+			transform: scale(0.98);
+		}
+		
+		.qr-code-tip {
+			margin-top: 0.6rem;
+			text-align: center;
+		}
+		
+		.qr-code-tip-text {
+			text-align: center;
+			line-height: 1.2;
+		}
+		
+		.qr-code-tip-line1 {
+			font-size: 0.75rem;
+			color: #6EBA44;
+			font-weight: 500;
+			letter-spacing: 0.2px;
+			margin-bottom: 0.1rem;
+		}
+		
+		.qr-code-tip-line2 {
+			font-size: 0.65rem;
+			color: #6f6f6f;
+			font-weight: 400;
+			letter-spacing: 0.1px;
+		}
+		
 	}
 </style>
