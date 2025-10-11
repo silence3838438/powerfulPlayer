@@ -33,7 +33,7 @@ const headerBackgroundColor = computed(() => {
   if (route.path === '/about') {
     return 'rgba(111, 186, 69, 0.8)'
   }
-  return 'rgba(115, 118, 119, 0.6)'
+  return 'rgba(0,0,0, 0.36)'
 })
 </script>
 
