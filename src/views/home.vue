@@ -61,7 +61,7 @@
 			</div>
 		</div>
 		<div class="home-footer">
-			<Footer></Footer>
+			<Footer :isFixed="false"></Footer>
 		</div>
 	</main>
 </template>
@@ -229,12 +229,18 @@
 		-webkit-backface-visibility: hidden;
 		backface-visibility: hidden;
 		overflow-x: hidden;
-		padding-bottom: 15vh; /* 为固定footer留出更多空间 */
+		padding-bottom: 0;
+	}
+
+	@media (max-width: 1024px) {
+		.home-container {
+			min-height: 90vh;
+		}
 	}
 
 	@media (max-width: 480px) {
 		.home-container {
-			min-height: 140vh;
+			min-height: 190vh;
 		}
 	}
 
@@ -800,7 +806,7 @@
 
 	.home-footer {
 		width: 100%;
-		margin-top: 10rem;
+		margin-top: 0;
 	}
 
 	// 手机端适配
@@ -808,7 +814,6 @@
 		.home-container {
 			overflow-x: hidden;
 			width: 100%;
-			padding-bottom: 1rem;
 		}
 
 		.carousel-view {
@@ -889,9 +894,8 @@
 		}
 
 		.home-footer {
-			width: 100%;
-			margin-top: 10rem;
-			background-color: orange;
+			width: 100vw;
+			margin-top: 2rem;
 		}
 
 		.people-category {
@@ -992,9 +996,9 @@
 		}
 
 		.healthy-view {
-			width: 85%;
-			height: 17rem;
-			margin: 6rem auto;
+			width: 94%;
+			height: 21rem;
+			margin: -6rem auto 2rem auto;
 			padding: 2.5rem 1.5rem;
 			box-sizing: border-box;
 			position: relative;
@@ -1173,8 +1177,8 @@
 		}
 
 		.home-footer {
-			width: 100%;
-			margin-top: 10rem;
+			width: 100vw;
+			margin-top: 2rem;
 			position: relative;
 			z-index: 1;
 		}

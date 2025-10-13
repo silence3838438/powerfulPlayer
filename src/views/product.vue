@@ -47,7 +47,11 @@
           <div v-if="data.activeTab === 1" class="content-item">
             <p style="margin-top: 0.5rem; line-height: 2;" v-html="data.productContent.tab1.paragraph1"></p>
 			 <img :src="product3" alt="产品图片" class="content-bg-image" />
-            <p style="margin-top: 2rem; line-height: 2; color:#666666" v-html="data.productContent.tab1.paragraph2"></p>
+          </div>
+          <div v-if="data.activeTab === 2" class="content-item">
+            <p style="margin-top: 0.5rem; line-height: 2;" v-html="data.productContent.tab2.paragraph1"></p>
+			 <img :src="product3" alt="产品图片" class="content-bg-image" />
+            <p style="margin-top: 2rem; line-height: 2; color:#666666" v-html="data.productContent.tab2.paragraph2"></p>
           </div>
         </div>
       </div>
@@ -89,7 +93,8 @@ import Footer from '@/components/footer/index.vue'
 		],
 		// Tab标签数据
 		tabs: [
-			{ title: '维生素D2对生命的重要性' },
+			{ title: '维生素D2' },
+			{ title: '产品介绍' },
 			{ title: '适应人群与使用方法' }
 		],
 		// 当前激活的tab
@@ -109,6 +114,10 @@ import Footer from '@/components/footer/index.vue'
 				paragraph2: '金手宝维生素D2泡腾片充分考虑了不同年龄段人群的需求，采用科学配方和工艺设计，确保产品适合各年龄段人群食用。<br>无论是儿童、青少年、成年人还是老年人，都能通过这款产品获得充足的维生素D2，满足身体健康的需求。'
 			},
 			tab1: {
+				paragraph1: '【主要原料】维生素D2<br>【辅料】乳糖、碳酸氢钠、柠檬酸、聚乙二醇、佛手粉等<br>【功效成分及含量】每片含维生素D210‌μg<br>【适宜人群】需要补充维生素D的1-17岁人群及成人、孕妇、乳母<br>【不适宜人群】1岁以下人群<br>【食用方法及食用量】每日1次，每次1片，食用方法：每片月50ml温开水或凉开水泡腾溶解后饮用<br>【执行标准】Q/JFS0013S<br>【备案号】食健备G202433000165',
+				paragraph2: ''
+			},
+			tab2: {
 				paragraph1: '维生素D2泡腾片适宜各年龄段人群食用，特别是需要补充维生素D2的儿童、孕妇、老年人以及骨质疏松患者等。<br>食用方法简单，只需将泡腾片放入适量温水中，待其完全溶解后即可饮用。<br>建议每日一片，以满足身体对维生素D2的需求。',
 				paragraph2: '金手宝维生素D2泡腾片充分考虑了不同年龄段人群的需求，采用科学配方和工艺设计，确保产品适合各年龄段人群食用。<br>无论是儿童、青少年、成年人还是老年人，都能通过这款产品获得充足的维生素D2，满足身体健康的需求。'
 			}
@@ -685,7 +694,7 @@ onUnmounted(() => {
   // 手机端视频位置调整
   @media (max-width: 768px) {
     .product-video-player {
-      margin-top: 4rem;
+      margin-top: 6rem;
       width: 85%;
     }
 
@@ -743,11 +752,25 @@ onUnmounted(() => {
     .time-display {
       font-size: 0.6rem;
     }
+
+    .tab-container {
+      padding: 0 1rem;
+      gap: 3px;
+    }
+
+    .tab-item {
+      padding: 0.6rem 0.8rem;
+      font-size: 0.9rem;
+      text-align: center;
+      min-width: 100px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
   }
 
   @media (max-width: 480px) {
     .product-video-player {
-      margin-top: 120px;
+      margin-top: 140px;
       width: 90%;
     }
 
@@ -809,19 +832,19 @@ onUnmounted(() => {
 
 .product-table {
   max-width: 1200px;
-  margin: 22rem auto 100px auto;
+  margin: 25rem auto 100px auto;
   width: 100%;
 }
 
 @media (min-width: 1200px) {
   .product-table {
-    margin: 20rem auto 100px auto;
+    margin: 23rem auto 100px auto;
   }
 }
 
 @media (min-width: 1600px) {
   .product-table {
-    margin: 24rem auto 100px auto;
+    margin: 26rem auto 100px auto;
   }
 }
 
@@ -864,26 +887,27 @@ onUnmounted(() => {
 
   .tab-container {
     flex-direction: row;
-    gap: 5px;
+    gap: 3px;
     justify-content: center;
     flex-wrap: nowrap;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+    padding: 0 1rem;
   }
 
-  .tab-item {
-    padding: 0.6rem 0.8rem;
-    font-size: 1.1rem;
-    text-align: center;
-    min-width: max-content;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
+    .tab-item {
+      padding: 0.6rem 0.8rem;
+      font-size: 0.9rem;
+      text-align: center;
+      min-width: 100px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
 
   .content-item p {
     font-size: 0.7rem;
     line-height: 1.6;
-    padding: 0 0.5rem;
+    padding: 0 1rem;
     text-align: justify;
     word-break: keep-all;
     text-justify: inter-ideograph;
@@ -939,17 +963,18 @@ onUnmounted(() => {
 
   .tab-container {
     flex-direction: row;
-    gap: 5px;
+    gap: 3px;
     flex-wrap: nowrap;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     justify-content: center;
+    padding: 0 1rem;
   }
 
   .tab-item {
     padding: 0.5rem 0.6rem;
-    font-size: 0.7rem;
-    min-width: max-content;
+    font-size: 0.65rem;
+    min-width: 80px;
     white-space: nowrap;
     flex-shrink: 0;
   }
@@ -962,7 +987,7 @@ onUnmounted(() => {
   .content-item p {
     font-size: 0.65rem;
     line-height: 1.6;
-    padding: 0 0.5rem;
+    padding: 0 1rem;
     text-align: justify;
     word-break: keep-all;
     text-justify: inter-ideograph;
@@ -1012,9 +1037,9 @@ onUnmounted(() => {
 }
 
 .tab-item {
-  padding: 1rem 2rem;
+  padding: 1rem 1.5rem;
   cursor: pointer;
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   color: #666;
   border-bottom: 3px solid transparent;
   transition: all 0.3s ease;
@@ -1026,15 +1051,14 @@ onUnmounted(() => {
 
 @media (min-width: 1200px) {
   .tab-item {
-    padding: 1.5rem 3rem;
-    font-size: 1rem;
+    font-size: 1.1rem;
   }
 }
 
 @media (min-width: 1600px) {
   .tab-item {
-    padding: 2rem 4rem;
-    font-size: 1.2rem;
+    padding: 2rem 4.5rem;
+    font-size: 1.3rem;
   }
 }
 
@@ -1064,20 +1088,22 @@ onUnmounted(() => {
 }
 
 .tab-content {
-  min-height: 200px;
+  min-height: 300px;
 }
 .content-item p {
   color:#666666;
   line-height: 1.4rem;
   font-size: 0.7rem;
   text-align: center;
+  margin-bottom: 1rem;
 }
+
 
 // PC端文字大小适配
 @media (min-width: 992px) {
   .content-item p {
     font-size: 0.8rem;
-    line-height: 1.8rem;
+    line-height: 1.6rem;
   }
   
   // 覆盖内联样式的文字大小
@@ -1089,14 +1115,14 @@ onUnmounted(() => {
 
 @media (min-width: 1200px) {
   .content-item p {
-    font-size: 0.8rem;
-    line-height: 2rem;
+    font-size: 0.9rem;
+    line-height: 1.8rem;
   }
   
   // 覆盖内联样式的文字大小
   .content-item p[style*="font-size: 0.4rem"] {
-    font-size: 0.8rem !important;
-    line-height: 2rem !important;
+    font-size: 0.9rem !important;
+    line-height: 1.8rem !important;
   }
   
   // 增加第二个p元素的顶部间距
@@ -1107,13 +1133,13 @@ onUnmounted(() => {
 
 @media (min-width: 1600px) {
   .content-item p {
-    font-size: 0.8rem;
+    font-size: 1rem;
     line-height: 2rem;
   }
   
   // 覆盖内联样式的文字大小
   .content-item p[style*="font-size: 0.4rem"] {
-    font-size: 0.8rem !important;
+    font-size: 1rem !important;
     line-height: 2rem !important;
   }
   

@@ -1664,6 +1664,8 @@
 			margin: 0 auto;
 			max-width: 1200px;
 			width: 95%;
+			font-size: 0.9rem;
+			line-height: 1.6rem;
 		}
 		
 		.video-grid {
@@ -1822,6 +1824,8 @@
 			margin: 0 auto;
 			max-width: 1400px;
 			width: 90%;
+			font-size: 1rem;
+			line-height: 1.8rem;
 		}
 		
 		.video-grid {
@@ -2124,22 +2128,22 @@
 		// 视频索引指示器 - 768px
 		.video-index-indicator {
 			margin: 1.5rem 0;
-			gap: 0.8rem;
+			gap: 1rem;
 		}
 
 		.index-dot {
-			width: 6px;
-			height: 6px;
+			width: 8px;
+			height: 8px;
 			background-color: #6EBA44;
 		}
 
 		.index-items {
-			gap: 0.4rem;
+			gap: 0.6rem;
 		}
 
 		.index-item {
-			width: 10px;
-			height: 10px;
+			width: 14px;
+			height: 14px;
 			background-color: #6EBA44;
 			font-size: 4px;
 		}
@@ -2505,22 +2509,22 @@
 		// 视频索引指示器 - 480px
 		.video-index-indicator {
 			margin: 1rem 0;
-			gap: 0.6rem;
+			gap: 0.8rem;
 		}
 
 		.index-dot {
-			width: 5px;
-			height: 5px;
+			width: 7px;
+			height: 7px;
 			background-color: #6EBA44;
 		}
 
 		.index-items {
-			gap: 0.3rem;
+			gap: 0.5rem;
 		}
 
 		.index-item {
-			width: 12px;
-			height: 12px;
+			width: 16px;
+			height: 16px;
 			background-color: #6EBA44;
 			font-size: 5px;
 		}

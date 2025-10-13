@@ -2,8 +2,8 @@
 	<div class="factory-container">
 		<div class="factory-bg">
 			<div class="factory-text">
-				<h1 class="factory-title">了解公司</h1>
-				<p class="factory-subtitle">UNDERSTAND THE COMPANY</p>
+				<h1 class="factory-title">了解工厂</h1>
+				<p class="factory-subtitle">UNDERSTAND THE FACTORY</p>
 			</div>
 			<img :src="factory1" alt="工厂图片" class="factory-image" />
 		</div>
@@ -242,7 +242,7 @@
 		],
 		// Tab标签数据
 		tabs: [{
-				title: '公司介绍'
+				title: '工厂介绍'
 			},
 			{
 				title: '种植基地'
@@ -256,7 +256,7 @@
 		// 工厂介绍文字内容
 		factoryContent: {
 			tab0: {
-				mainText: '公司拥有占地200余亩的地栽无公害金佛手种植示范基地，坐落于金华城市森林公园，严格依照GAP标准化进行管理。<br>从土壤养护到果实采摘的每一个环节都进行严格把控，全力确保金佛手的高品质。',
+				mainText: '华大康成与浙江金佛手生物医药科技有限公司达成长期生产合作协议，工厂坐落于金华，是国内种植面积最大的地栽无公害金佛手种植示范基地，基地环境得天独厚，空气清新，水源纯净，为金佛手的生长营造了理想的环境。200余亩的种植面积，彰显了公司的规模与实力。基地完全依照GAP标准化管理，从土壤养护到果实采摘，每一个环节都严格把控，确保了金佛手的绿色、无污染品质。',
 				topRightText: '金佛手生物医药以金佛手为媒，融合自然与科技，致力为大众带来健康福祉。<br>未来，金佛手生物医药秉持"以匠心做真品，用诚信闯天下"的经营理念，<br>个断开拍进取，为生物医约行业及健康产业页献力量',
 				zizhiTitle: '公司资质',
 				zizhiSubtitle: 'COMPANY QULIFICATION'
@@ -454,7 +454,7 @@
 	.tab-item {
 		padding: 1rem 2rem;
 		cursor: pointer;
-		font-size: 1rem;
+		font-size: 1.1rem;
 		color: #666;
 		border-bottom: 3px solid transparent;
 		transition: all 0.3s ease;
@@ -463,14 +463,14 @@
 
 	@media (min-width: 1200px) {
 		.tab-item {
-			font-size: 1.2rem;
+			font-size: 1.3rem;
 			padding: 1.5rem 3rem;
 		}
 	}
 
 	@media (min-width: 1600px) {
 		.tab-item {
-			font-size: 1.4rem;
+			font-size: 1.5rem;
 			padding: 2rem 4rem;
 		}
 	}
@@ -518,7 +518,7 @@
 	.content-item p {
 		color: #666666;
 		line-height: 1.6rem;
-		font-size: 1rem;
+		font-size: 0.9rem;
 		text-align: center;
 		max-width: 800px;
 		margin: 0 auto;
@@ -526,6 +526,7 @@
 
 	@media (min-width: 1200px) {
 		.content-item p {
+			font-size: 1rem;
 			margin: 2rem auto;
 			padding: 0 2rem;
 		}
@@ -533,6 +534,7 @@
 
 	@media (min-width: 1600px) {
 		.content-item p {
+			font-size: 1.1rem;
 			margin: 3rem auto;
 			padding: 0 3rem;
 		}
@@ -1164,7 +1166,7 @@
 		.top-right-title {
 			top: 6rem;
 			right: 2rem;
-			font-size: 0.8rem;
+			font-size: 0.7rem;
 			max-width: 400px;
 		}
 
@@ -1284,7 +1286,7 @@
 		}
 
 		.top-right-title {
-			font-size: 0.6rem;
+			font-size: 0.5rem;
 			max-width: 350px;
 		}
 
