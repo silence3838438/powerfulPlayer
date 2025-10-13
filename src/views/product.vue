@@ -1051,6 +1051,7 @@ onUnmounted(() => {
 
 @media (min-width: 1200px) {
   .tab-item {
+    padding: 1.5rem 4rem;
     font-size: 1.1rem;
   }
 }
