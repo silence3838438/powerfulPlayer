@@ -1708,6 +1708,11 @@
 			max-width: 1200px;
 			width: 95%;
 		}
+		
+		.description-text {
+			font-size: 0.8rem;
+			line-height: 1.4rem;
+		}
 	}
 	
 	@media (min-width: 1600px) {
@@ -1824,7 +1829,7 @@
 			margin: 0 auto;
 			max-width: 1400px;
 			width: 90%;
-			font-size: 1rem;
+			font-size: 1.1rem;
 			line-height: 1.8rem;
 		}
 		
