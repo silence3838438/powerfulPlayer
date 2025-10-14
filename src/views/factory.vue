@@ -746,25 +746,27 @@
 
 
 		.zizhi-view {
-			height: 5rem;
+			height: 6rem;
 			display: flex;
 			justify-content: center;
 			align-items: center;
 		    background-color: transparent;
-			padding-top: 2rem;
+			padding-top: 2.5rem;
 			width: 100vw;
 			margin-left: calc(-50vw + 50%);
 		}
 
 	@media (min-width: 1200px) {
 		.zizhi-view {
-			padding-top: 6rem;
+			height: 7rem;
+			padding-top: 6.5rem;
 		}
 	}
 
 	@media (min-width: 1600px) {
 		.zizhi-view {
-			padding-top: 7rem;
+			height: 8rem;
+			padding-top: 7.5rem;
 		}
 	}
 
@@ -773,7 +775,7 @@
 	}
 
 	.zizhi-title {
-		font-size: 1.1rem;
+		font-size: 1.3rem;
 		font-weight: bold;
 		color: #333;
 		margin: 0 0 5px 0;
@@ -782,12 +784,14 @@
 
 	@media (min-width: 1200px) {
 		.zizhi-title {
+			font-size: 1.5rem;
 			margin: 0 0 0px 0;
 		}
 	}
 
 	@media (min-width: 1600px) {
 		.zizhi-title {
+			font-size: 1.7rem;
 			margin: 0 0 0px 0;
 		}
 	}

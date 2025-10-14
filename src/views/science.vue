@@ -891,6 +891,15 @@
 		margin: 0;
 	}
 
+	// 默认二维码区域样式 - 适用于所有PC端
+	.qr-code-section {
+		margin: 3rem auto 6rem auto !important;
+		max-width: 1200px;
+		width: 95%;
+		display: flex;
+		justify-content: center;
+	}
+
 	@media (min-width: 1200px) {
 		.science-title {
 			font-size: 1.4rem !important;
@@ -1727,6 +1736,14 @@
 			width: 95%;
 		}
 		
+		.qr-code-section {
+			margin: 3rem auto 6rem auto !important;
+			max-width: 1200px;
+			width: 95%;
+			display: flex;
+			justify-content: center;
+		}
+		
 		.description-text {
 			font-size: 1.0rem;
 			line-height: 1.6rem;
@@ -1879,7 +1896,7 @@
 		
 		// 二维码区域样式 - PC端
 		.qr-code-section {
-			margin: 3rem auto 5rem auto;
+			margin: 3rem auto 6rem auto !important;
 			max-width: 1400px;
 			width: 90%;
 			display: flex;
