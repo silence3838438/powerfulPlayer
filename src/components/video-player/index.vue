@@ -597,6 +597,15 @@ defineExpose({
     height: 35px;
   }
 
+  .control-btn {
+    background: none !important;
+    border-radius: 0;
+  }
+
+  .control-btn:hover {
+    background-color: transparent !important;
+  }
+
   .play-button {
     width: 60px;
     height: 60px;
@@ -669,6 +678,15 @@ defineExpose({
   .play-icon {
     width: 30px;
     height: 30px;
+  }
+
+  .control-btn {
+    background: none !important;
+    border-radius: 0;
+  }
+
+  .control-btn:hover {
+    background-color: transparent !important;
   }
 
   .play-button {

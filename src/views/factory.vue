@@ -1098,11 +1098,11 @@
 		}
 
 		.factory-title {
-			font-size: 0.9rem;
+			font-size: 1.2rem;
 		}
 
 		.factory-subtitle {
-			font-size: 0.5rem;
+			font-size: 0.7rem;
 		}
 
 		.factory-table {
@@ -1125,7 +1125,7 @@
 		}
 
 		.content-item p {
-			font-size: 0.7rem;
+			font-size: 0.8rem !important;
 			text-align: center;
 			// line-height: 1.6;
 			// padding: 0 0.5rem;
@@ -1229,7 +1229,7 @@
 		}
 
 		.factory-title {
-			font-size: 0.85rem;
+			font-size: 1.1rem;
 		}
 
 		.factory-table {
@@ -1263,7 +1263,7 @@
 		}
 
 		.content-item p {
-			font-size: 0.65rem;
+			font-size: 0.8rem !important;
 			text-align: center;
 			// line-height: 1.6;
 			// padding: 0 0.5rem;
@@ -1286,7 +1286,7 @@
 		}
 
 		.top-right-title {
-			font-size: 0.5rem;
+			font-size: 0.6rem;
 			max-width: 350px;
 		}
 

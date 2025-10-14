@@ -95,7 +95,7 @@ import Footer from '@/components/footer/index.vue'
 		tabs: [
 			{ title: '维生素D2' },
 			{ title: '产品介绍' },
-			{ title: '适应人群与使用方法' }
+			{ title: '适应人群' }
 		],
 		// 当前激活的tab
 		activeTab: 0,
@@ -869,11 +869,11 @@ onUnmounted(() => {
 
 
   .product-title {
-    font-size: 0.9rem;
+    font-size: 1.2rem;
   }
 
   .product-subtitle {
-    font-size: 0.5rem;
+    font-size: 0.7rem;
   }
 
   .product-table {
@@ -905,7 +905,7 @@ onUnmounted(() => {
     }
 
   .content-item p {
-    font-size: 0.7rem;
+    font-size: 0.8rem !important;
     line-height: 1.6;
     padding: 0 1rem;
     text-align: justify;
@@ -952,7 +952,7 @@ onUnmounted(() => {
 
 
   .product-title {
-    font-size: 0.85rem;
+    font-size: 1.1rem;
   }
 
   .product-table {
@@ -985,7 +985,7 @@ onUnmounted(() => {
   }
 
   .content-item p {
-    font-size: 0.65rem;
+    font-size: 0.8rem !important;
     line-height: 1.6;
     padding: 0 1rem;
     text-align: justify;

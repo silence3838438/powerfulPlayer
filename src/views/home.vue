@@ -1,13 +1,13 @@
 <template>
 	<main class="home-container">
-		<div class="carousel-view" :class="{ 'carousel-switch-animation': data.isCarouselSwitching }">
+		<div class="carousel-view">
 			<el-carousel height="auto" indicator-position="inside" arrow="never" @change="handleCarouselChange">
-				<el-carousel-item style="width: 100vw; height:80vh;">
-					<el-image style="width: 100vw; height:80vh; "
+				<el-carousel-item style="width: 100vw; height:100vh;">
+					<el-image style="width: 100vw; height:100vh; "
 						:src="homeBanner1" fit="cover" />
 				</el-carousel-item>
-				<el-carousel-item style="width: 100vw; height:80vh">
-					<el-image style="width: 100vw; height: 80vh;"
+				<el-carousel-item style="width: 100vw; height:100vh">
+					<el-image style="width: 100vw; height: 100vh;"
 						:src="homeBanner2" fit="cover" />
 				</el-carousel-item>
 			</el-carousel>
@@ -17,8 +17,8 @@
 		<div class="applicable-population">
 			<div class="top-people">
 				<div style="display: flex;flex-direction: column;">
-					<span style="font-size: 0.9rem;font-weight: bold;">适用人群</span>
-					<span style="font-size: 0.5rem;color:gray;margin-top: 5px;">口感消新、居冢必苗，老人孩子都发喝</span>
+					<span style="font-size: 1.1rem;font-weight: bold;">适用人群</span>
+					<span style="font-size: 0.8rem;color:gray;margin-top: 5px;">口感消新、居冢必苗，老人孩子都发喝</span>
 				</div>
 			</div>
 			<div class="people-category">
@@ -39,7 +39,7 @@
 				<div class="healthy-top-people">
 					<div style="display: flex;flex-direction: column;">
 						<span style="font-size:0.9rem;font-weight: bold;">随时随D健康加D</span>
-						<span style="font-size:0.5rem;color:gray;margin-top: 5px;">每天喝一杯，补充维生素D，变得超享受</span>
+						<span style="font-size:0.7rem;color:gray;margin-top: 5px;">每天喝一杯，补充维生素D，变得超享受</span>
 					</div>
 					<div class="arrow-buttons">
 						<img :src="homeLeftArrow" alt="左箭头" class="arrow-left" />
@@ -119,7 +119,6 @@
 		activeIndex: '1',
 		selectedCategory: 1,
 		selectedHealthyIndex: 0, // 当前选中的健康分类索引
-		isCarouselSwitching: false, // 控制轮播图切换动画
 		clickedIndex: -1, // 当前点击的图片索引
 		// 人群分类数据
 		peopleCategories: [{
@@ -199,11 +198,7 @@
 	
 	// 轮播图切换处理
 	const handleCarouselChange = (index) => {
-		data.isCarouselSwitching = true
-		// 1.5秒后重置动画状态
-		setTimeout(() => {
-			data.isCarouselSwitching = false
-		}, 1500)
+		// 轮播图切换，无需动画效果
 	}
 
 
@@ -236,6 +231,20 @@
 		.home-container {
 			min-height: 90vh;
 		}
+		
+		.healthy-title {
+			font-size: 0.8rem;
+		}
+
+		.healthy-subtitle {
+			font-size: 0.6rem;
+		}
+		
+		/* 调整内联样式文字大小 */
+		.top-people span:last-child,
+		.healthy-top-people span:last-child {
+			font-size: 0.7rem !important;
+		}
 	}
 
 	@media (max-width: 480px) {
@@ -262,36 +271,9 @@
 		&:hover {
 			transform: scale(1.02) translateZ(0);
 		}
-		
-		&:active {
-			transform: scale(1.05) translateZ(0);
-		}
-		
-		&.carousel-switch-animation {
-			animation: carouselSwitchScale 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-		}
 	}
 	
-	@keyframes carouselSwitchScale {
-		0% {
-			transform: scale(1) translateZ(0);
-		}
-		20% {
-			transform: scale(1.02) translateZ(0);
-		}
-		40% {
-			transform: scale(1.06) translateZ(0);
-		}
-		60% {
-			transform: scale(1.08) translateZ(0);
-		}
-		80% {
-			transform: scale(1.04) translateZ(0);
-		}
-		100% {
-			transform: scale(1) translateZ(0);
-		}
-	}
+	
 	
 	.home-part {
 		width: 100vw;
@@ -708,7 +690,7 @@
 	}
 
 	.healthy-title {
-		font-size: 0.9rem;
+		font-size: 1.1rem;
 		color: #333;
 		text-align: center;
 		width: 100%;
@@ -720,7 +702,7 @@
 	}
 
 	.healthy-subtitle {
-		font-size: 0.6rem;
+		font-size: 0.8rem;
 		color: #666;
 		text-align: center;
 		margin-top: 2px;
@@ -833,10 +815,6 @@
 			&:active {
 				transform: scale(1.08) translateZ(0);
 			}
-			
-			&.carousel-switch-animation {
-				animation: carouselSwitchScale 1s ease-in-out;
-			}
 		}
 
 		:deep(.el-carousel) {
@@ -851,7 +829,7 @@
 
 		:deep(.el-carousel-item) {
 			width: 100vw !important;
-			height: 68vh !important;
+			height: 35vh !important;
 			position: relative !important;
 		}
 
@@ -969,13 +947,13 @@
 		}
 
 		.category-title-chinese {
-			font-size: 0.8rem;
+			font-size: 0.9rem;
 			margin-bottom: 0.1rem;
 			color: rgba(255, 255, 255, 0.9);
 		}
 
 		.category-title-english {
-			font-size: 0.5rem;
+			font-size: 0.7rem;
 			color: rgba(255, 255, 255, 0.8);
 		}
 
@@ -1037,11 +1015,11 @@
 		}
 
 		.healthy-title {
-			font-size: 0.6rem;
+			font-size: 0.8rem;
 		}
 
 		.healthy-subtitle {
-			font-size: 0.4rem;
+			font-size: 0.6rem;
 		}
 
 		// 轮播图指示器手机端适配
@@ -1116,10 +1094,6 @@
 			&:active {
 				transform: scale(1.08) translateZ(0);
 			}
-			
-			&.carousel-switch-animation {
-				animation: carouselSwitchScale 1s ease-in-out;
-			}
 		}
 
 		:deep(.el-carousel) {
@@ -1134,7 +1108,7 @@
 
 		:deep(.el-carousel-item) {
 			width: 100vw !important;
-			height: 68vh !important;
+			height: 35vh !important;
 			position: relative !important;
 		}
 
@@ -1254,13 +1228,13 @@
 		}
 
 		.category-title-chinese {
-			font-size: 0.7rem;
+			font-size: 0.9rem;
 			margin-bottom: 0.05rem;
 			color: rgba(255, 255, 255, 0.9);
 		}
 
 		.category-title-english {
-			font-size: 0.4rem;
+			font-size: 0.7rem;
 			color: rgba(255, 255, 255, 0.8);
 		}
 
@@ -1323,11 +1297,11 @@
 		}
 
 		.healthy-title {
-			font-size: 0.6rem;
+			font-size: 0.8rem;
 		}
 
 		.healthy-subtitle {
-			font-size: 0.4rem;
+			font-size: 0.6rem;
 		}
 
 		// 轮播图指示器手机端适配

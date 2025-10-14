@@ -45,6 +45,7 @@
 			@pause="onPause"
 			@time-update="onTimeUpdate"
 			ref="videoPlayerRef"
+			id="video-player-section"
 		/>
 		<div class="video-description">
 			<p class="description-text" v-html="data.scienceContent.videoDescription"></p>
@@ -676,6 +677,17 @@
 	const selectVideo = (video) => {
 		console.log('选择视频:', video.title)
 		switchVideo(video)
+		
+		// 滚动到视频播放区域
+		setTimeout(() => {
+			const videoPlayerElement = document.getElementById('video-player-section')
+			if (videoPlayerElement) {
+				videoPlayerElement.scrollIntoView({ 
+					behavior: 'smooth', 
+					block: 'start' 
+				})
+			}
+		}, 200) // 延迟200ms确保视频切换完成
 	}
 
 	// 切换播放/暂停状态
@@ -743,8 +755,14 @@
 					data.isPlaying = true
 				}
 			} else {
-				// 如果是不同视频，只加载不自动播放
-				data.isPlaying = false
+				// 如果是不同视频，加载并自动播放
+				data.isPlaying = true
+				// 延迟一点时间确保视频加载完成后再播放
+				setTimeout(() => {
+					if (videoPlayerRef.value) {
+						videoPlayerRef.value.play()
+					}
+				}, 100)
 			}
 		}
 	}
@@ -1090,8 +1108,8 @@
 	}
 
 	.description-text {
-		font-size: 0.7rem;
-		line-height: 1.2rem;
+		font-size: 0.9rem;
+		line-height: 1.4rem;
 		color: #666666;
 		margin: 0 0 1.2rem 0;
 		text-align: center;
@@ -1710,8 +1728,8 @@
 		}
 		
 		.description-text {
-			font-size: 0.8rem;
-			line-height: 1.4rem;
+			font-size: 1.0rem;
+			line-height: 1.6rem;
 		}
 	}
 	
@@ -1829,8 +1847,8 @@
 			margin: 0 auto;
 			max-width: 1400px;
 			width: 90%;
-			font-size: 1.1rem;
-			line-height: 1.8rem;
+			font-size: 1.3rem;
+			line-height: 2.0rem;
 		}
 		
 		.video-grid {
@@ -1975,11 +1993,11 @@
 		}
 
 		.science-title {
-			font-size: 0.9rem;
+			font-size: 1.2rem;
 		}
 
 		.science-subtitle {
-			font-size: 0.5rem;
+			font-size: 0.7rem;
 		}
 
 		.science-pictures {
@@ -2086,25 +2104,25 @@
 		}
 
 
-		.video-description {
-			margin-top: 1.5rem;
-			margin-bottom: 0;
-			width: calc(100vw - 2rem);
-			margin-left: 1.5rem;
-			margin-right: 0.5rem;
-			text-align: center;
-		}
+	.video-description {
+		margin-top: 1rem;
+		margin-bottom: 0;
+		width: calc(100vw - 2rem);
+		margin-left: 1rem;
+		margin-right: 1rem;
+		text-align: center;
+	}
 
 		.description-text {
-			font-size: 0.7rem;
+			font-size: 0.9rem;
 			line-height: 1.8;
-			padding: 0 0.5rem;
+			padding: 0;
 			text-align: center;
 			word-break: keep-all;
 		}
 
 		.divider-line {
-			margin: 2rem 2rem 0 2rem;
+			width: 100vw;
 		}
 
 		.more-videos-btn {
@@ -2112,6 +2130,7 @@
 			height: 12px;
 			line-height: 12px;
 			text-align: center;
+			transform: translate(-62%, -50%);
 		}
 
 		.more-videos-text {
@@ -2362,7 +2381,7 @@
 		}
 
 		.science-title {
-			font-size: 0.85rem;
+			font-size: 1.1rem;
 		}
 
 		.science-pictures {
@@ -2471,28 +2490,27 @@
 		}
 
 
-		.video-description {
-			margin: 0;
-			width: 96vw;
-			margin-left: 2.5rem;
-			margin-right: 0.5rem;
-			text-align: center;
-		}
+	.video-description {
+		margin: 0.5rem 1rem;
+		max-width: calc(100vw - 2rem);
+		text-align: center;
+	}
 
 		.description-text {
-			font-size: 0.7rem;
+			font-size: 0.8rem;
 			line-height: 1.8;
-			padding: 0 0.5rem;
+			padding: 0;
 			text-align: center;
 			// word-break: keep-all;
 		}
 
 		.divider-line {
-			margin: 2rem 1.5rem 0 1.5rem;
+			width: 100vw;
 		}
 
 		.more-videos-btn {
 			padding: 0.3rem 1rem;
+			transform: translate(-62%, -50%);
 		}
 
 		.more-videos-text {

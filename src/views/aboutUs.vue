@@ -40,10 +40,10 @@
 		],
 		// 关于华大康成文字内容
 		aboutUsContent: {
-			companyIntro: '华大康成是南京大成电子商务有限公司旗下品牌，该品牌致力于打造大健康生态圈。品牌聚焦于健康领域，旨在帮助用户实现健康目标的使命与愿景。 华大康成 APP 是品牌的重要载体，依托南京大成医药科技发展有限公司的雄厚背景，为用户带来多元化的大健康产品和良好的使用体验。<br>华大康成APP是一款致力于打造大健康生态圈的网络专业化私域平台，由南京大成电子商务有限公司的专业团队自主研发，集商城、用户服务与管理等功能于一体，将用户、代理商与产品商业周期紧密连接，具有界面简洁明了，操作方便快捷等特点。平台拥有丰富的产品资源、优质的供应商和高效的物流服务，为用户带来多元化的大健康产品和良好的使用体验<br>华大康成团队深入调研，创新研发，使得应用具有如下优势和特点：<br>市场洞察：团队深耕消费心理学、销售心理学、利润分配体系和销售管理体系，精准把握市场动态。<br>数据运营：实现了实时监控并深入分析，为业务稳定运行、发现潜在商机、优化运营策略、提高决策效率和盈利能力提供了坚实基础和有力保障。<br>客户服务：持续了解客户需求，满足用户期望，深入分析解决问题，不断优化和进步。',
+			companyIntro: '华大康成是南京大成电子商务有限公司旗下品牌，该品牌致力于打造大健康生态圈。品牌聚焦于健康领域，旨在帮助用户实现健康目标的使命与愿景。 华大康成 APP 是品牌的重要载体，依托南京大成医药科技发展有限公司的雄厚背景，为用户带来多元化的大健康产品和良好的使用体验。',
 			leadHealthy: '引领健康产业•打造百年品牌',
-			teamIntro: '华大康成是南京大成电子商务有限公司旗下品牌，该品牌致力于打造大健康生态圈。品牌聚焦于健康领域，旨在帮助用户实现健康目标的使命与愿景。 华大康成 APP 是品牌的重要载体，依托南京大成医药科技发展有限公司的雄厚背景，为用户带来多元化的大健康产品和良好的使用体验。<br>华大康成APP是一款致力于打造大健康生态圈的网络专业化私域平台，由南京大成电子商务有限公司的专业团队自主研发，集商城、用户服务与管理等功能于一体，将用户、代理商与产品商业周期紧密连接，具有界面简洁明了，操作方便快捷等特点。平台拥有丰富的产品资源、优质的供应商和高效的物流服务，为用户带来多元化的大健康产品和良好的使用体验<br>华大康成团队深入调研，创新研发，使得应用具有如下优势和特点：<br>市场洞察：团队深耕消费心理学、销售心理学、利润分配体系和销售管理体系，精准把握市场动态。<br>数据运营：实现了实时监控并深入分析，为业务稳定运行、发现潜在商机、优化运营策略、提高决策效率和盈利能力提供了坚实基础和有力保障。<br>客户服务：持续了解客户需求，满足用户期望，深入分析解决问题，不断优化和进步。',
-			techIntro: '华大康成是南京大成电子商务有限公司旗下品牌，该品牌致力于打造大健康生态圈。品牌聚焦于健康领域，旨在帮助用户实现健康目标的使命与愿景。 华大康成 APP 是品牌的重要载体，依托南京大成医药科技发展有限公司的雄厚背景，为用户带来多元化的大健康产品和良好的使用体验。<br>华大康成APP是一款致力于打造大健康生态圈的网络专业化私域平台，由南京大成电子商务有限公司的专业团队自主研发，集商城、用户服务与管理等功能于一体，将用户、代理商与产品商业周期紧密连接，具有界面简洁明了，操作方便快捷等特点。平台拥有丰富的产品资源、优质的供应商和高效的物流服务，为用户带来多元化的大健康产品和良好的使用体验<br>华大康成团队深入调研，创新研发，使得应用具有如下优势和特点：<br>市场洞察：团队深耕消费心理学、销售心理学、利润分配体系和销售管理体系，精准把握市场动态。<br>数据运营：实现了实时监控并深入分析，为业务稳定运行、发现潜在商机、优化运营策略、提高决策效率和盈利能力提供了坚实基础和有力保障。<br>客户服务：持续了解客户需求，满足用户期望，深入分析解决问题，不断优化和进步。',
+			teamIntro: '华大康成APP是一款致力于打造大健康生态圈的网络专业化私域平台，由南京大成电子商务有限公司的专业团队自主研发，集商城、用户服务与管理等功能于一体，将用户、代理商与产品商业周期紧密连接，具有界面简洁明了，操作方便快捷等特点。平台拥有丰富的产品资源、优质的供应商和高效的物流服务，为用户带来多元化的大健康产品和良好的使用体验',
+			techIntro: '华大康成团队深入调研，创新研发，使得应用具有如下优势和特点：市场洞察：团队深耕消费心理学、销售心理学、利润分配体系和销售管理体系，精准把握市场动态。数据运营：实现了实时监控并深入分析，为业务稳定运行、发现潜在商机、优化运营策略、提高决策效率和盈利能力提供了坚实基础和有力保障。客户服务：持续了解客户需求，满足用户期望，深入分析解决问题，不断优化和进步。',
 		}
 	})
 	
@@ -93,7 +93,7 @@
 		justify-content: center;
 		text-align: center;
 		box-sizing: border-box;
-		font-size: 0.9rem;
+		font-size: 1.1rem;
 		line-height: 1.8;
 		color: #666666;
 		margin: 2rem auto;
@@ -105,10 +105,7 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		padding: 3rem 2rem;
 		width: 100vw;
-		margin-left: calc(-50vw + 50%);
-		margin-right: calc(-50vw + 50%);
 	}
 	.leadHealthy{
 		background-color: #6FBA45;
@@ -122,14 +119,14 @@
 		box-shadow: 0 4px 15px rgba(111, 186, 69, 0.3);
 	}
 	.leadHealthy-introduce{
-		margin: 2rem 0;
+		margin: 2rem 1rem;
 		color: #666666;
-		font-size: 0.9rem;
+		font-size: 1.1rem;
 		text-align: center;
 		line-height: 1.8;
 		padding: 2rem;
 		max-width: 900px;
-		width: 100%;
+		width: calc(100% - 2rem);
 	}
 	.tech-introduce{
 		margin: 2rem 0;
@@ -141,7 +138,7 @@
 		justify-content: center;
 		text-align: center;
 		box-sizing: border-box;
-		font-size: 0.9rem;
+		font-size: 1.1rem;
 		line-height: 1.8;
 		color: #666666;
 		padding: 2rem 3rem;
@@ -177,19 +174,16 @@
 		}
 
 		.aboutUs-text {
-			min-height: 6rem;
+			min-height: 4rem;
 			font-size: 0.8rem;
-			padding: 1.5rem;
+			padding: 1rem;
 			margin: 2rem 1rem;
 			max-width: calc(100% - 2rem);
 		}
 
 		.aboutUs-tech {
-			padding: 2rem 1rem;
 			margin: 0;
 			width: 100vw;
-			margin-left: calc(-50vw + 50%);
-			margin-right: calc(-50vw + 50%);
 		}
 
 		.leadHealthy {
@@ -201,17 +195,17 @@
 
 		.leadHealthy-introduce {
 			font-size: 0.8rem;
-			margin: 1.5rem 1rem;
+			margin: 1rem 1rem !important;
 			line-height: 1.6;
-			padding: 1.5rem;
 			text-align: center;
 			max-width: calc(100% - 2rem);
+			padding: 1rem;
 		}
 
 		.tech-introduce {
 			min-height: 3rem;
 			font-size: 0.8rem;
-			margin: 1.5rem 1rem;
+			margin: 2rem 1rem !important;
 			padding: 1.5rem;
 			text-align: center;
 			max-width: calc(100% - 2rem);
@@ -239,9 +233,9 @@
 		}
 
 		.aboutUs-text {
-			min-height: 5rem;
-			font-size: 0.75rem;
-			padding: 1.5rem;
+			min-height: 3rem;
+			font-size: 0.8rem;
+			padding: 1rem;
 			margin: 2rem 0.5rem;
 			max-width: calc(100% - 1rem);
 		}
@@ -254,18 +248,18 @@
 		}
 
 		.leadHealthy-introduce {
-			font-size: 0.75rem;
-			margin: 1rem 0.5rem;
-			padding: 1rem;
+			font-size: 0.8rem;
+			margin: 1rem 1rem !important;
 			text-align: center;
-			max-width: calc(100% - 1rem);
+			max-width: calc(100% - 2rem);
+			padding: 1rem;
 		}
 
 		.tech-introduce {
 			min-height: 2.5rem;
-			font-size: 0.75rem;
-			margin: 1rem 0.5rem;
-			padding: 1rem;
+			font-size: 0.8rem;
+			margin: 2rem 0.5rem !important;
+			padding: 1.5rem;
 			text-align: center;
 			max-width: calc(100% - 1rem);
 		}

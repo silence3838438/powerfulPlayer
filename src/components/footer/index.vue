@@ -49,6 +49,25 @@
                             <div class="qr-name">{{ qr.name }}</div>
                         </div>
                     </div>
+                    <!-- APP下载按钮 -->
+                    <div class="app-download-section">
+                        <div class="app-download-container">
+                            <img 
+                                :src="androidIcon" 
+                                alt="安卓下载" 
+                                class="app-download-btn android-btn" 
+                                @click="downloadAndroidApp"
+                                @touchstart="downloadAndroidApp"
+                            />
+                            <img 
+                                :src="iosIcon" 
+                                alt="苹果下载" 
+                                class="app-download-btn ios-btn" 
+                                @click="downloadIOSApp"
+                                @touchstart="downloadIOSApp"
+                            />
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -141,6 +160,8 @@ import appQrcodeIcon from '@/static/appQrcode.png'
 import redbookQrIcon from '@/static/redbookQr.png'
 import douyingIcon from '@/static/douying.png'
 import weiboIcon from '@/static/weibo.png'
+import androidIcon from '@/static/androddw.png'
+import iosIcon from '@/static/appdw.png'
 
 const footerIcons = ref([
     { src: emailIcon, alt: '邮箱图标' },
@@ -159,8 +180,7 @@ const qrCodes = ref([
     { image: gongzhonghaoIcon, name: '微信公众号' },
     { image: redbookQrIcon, name: '小红书' },
     { image: douyingIcon, name: '抖音' },
-    { image: weiboIcon, name: '微博' },
-    { image: appQrcodeIcon, name: 'APP下载' }
+    { image: weiboIcon, name: '微博' }
 ])
 
 // 合作伙伴图片数据
@@ -242,6 +262,47 @@ const saveQRCode = (name, imageSrc) => {
     // 显示保存提示
     alert(`已保存${name}二维码到手机`)
 }
+
+// 检测安卓手机品牌并跳转到对应应用商店
+const downloadAndroidApp = () => {
+    const userAgent = navigator.userAgent.toLowerCase()
+	// 检测不同品牌 - 更全面的检测
+    if (userAgent.includes('xiaomi') || userAgent.includes('mi ') || userAgent.includes('redmi') || userAgent.includes('poco') || userAgent.includes('miui') || userAgent.includes('redmi 13c') || userAgent.includes('redmi13c') || userAgent.includes('note 13') || userAgent.includes('note13') || userAgent.includes('redmi note')) {
+        // 小米应用商店
+        window.open('https://app.mi.com/details?id=com.zm.shop', '_blank')
+    } else if (userAgent.includes('huawei') || userAgent.includes('honor')) {
+        // 华为应用市场
+        window.open('https://appgallery.huawei.com/app/C111819531', '_blank')
+    }else {
+       // 非安卓设备跳转到应用宝
+       window.open('https://a.app.qq.com/o/simple.jsp?pkgname=com.zm.shop', '_blank')
+    }
+}
+
+// 跳转到App Store下载iOS应用
+const downloadIOSApp = () => {
+    // 检测是否在微信中
+    const isWeChat = /MicroMessenger/i.test(navigator.userAgent)
+    
+    if (isWeChat) {
+        // 在微信中，提示用户手动操作
+        alert('检测到您在微信中，请点击右上角"..."选择"在Safari中打开"，然后重新点击下载按钮')
+        return
+    }
+    // 不在微信中，正常跳转
+    try {
+        // 尝试使用itms-apps协议
+        window.open('itms-apps://itunes.apple.com/app/id6657961130', '_blank')
+        
+        // 如果失败，延迟使用https
+        setTimeout(() => {
+            window.open('https://apps.apple.com/app/id6657961130', '_blank')
+        }, 1000)
+    } catch (error) {
+        console.error('跳转失败:', error)
+        window.open('https://apps.apple.com/app/id6657961130', '_blank')
+    }
+}
 </script>
 
 <style lang="scss" scoped>
@@ -267,6 +328,7 @@ const saveQRCode = (name, imageSrc) => {
     display: flex;
     flex-direction: row;
     align-items: flex-start;
+    justify-content: center;
     gap: 0;
     width: 100%;
     background-color: #ffffff;
@@ -275,6 +337,8 @@ const saveQRCode = (name, imageSrc) => {
     box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
 	padding-top: 2rem;
 	padding-bottom: 2rem !important;
+	padding-left: 2rem;
+	padding-right: 2rem;
 }
 
 .footer-section {
@@ -288,26 +352,38 @@ const saveQRCode = (name, imageSrc) => {
     width: 1px;
     background-color: lightgray;
     height: 200px;
+	margin-top: 1.5rem;
     flex-shrink: 0;
-    align-self: stretch;
+    align-self: flex-start;
 }
 
 
 /* 第一部分：Logo区域 (15%) */
 .footer-logo-section {
     width: 11%;
-    align-items: flex-start;
+    align-items: center;
     justify-content: flex-start;
     min-height: 200px;
-	margin-top: 1rem;
+	margin-top: 3rem;
+	margin-right: 3rem;
 }
 
 .footer-logo {
-    width: 100px;
+    width: 200px;
     height: auto;
     object-fit: contain;
     max-width: 100%;
     display: block;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.footer-logo:hover {
+    transform: scale(1.1);
+}
+
+.footer-logo:active {
+    transform: scale(0.95);
 }
 
 /* 第二部分：联系信息 (55%) */
@@ -322,8 +398,8 @@ const saveQRCode = (name, imageSrc) => {
 .footer-left-info {
     display: flex;
     flex-direction: column;
-    gap: 15px;
-    width: 20rem;
+    gap: 25px;
+    width: 25rem;
 }
 
 
@@ -335,20 +411,20 @@ const saveQRCode = (name, imageSrc) => {
 }
 
 .info-title {
-    font-size: 14px;
+    font-size: 18px;
     font-weight: bold;
     color: #333;
     margin: 0;
 }
 
 .info-label {
-    font-size: 13px;
+    font-size: 16px;
     color: #666;
     font-weight: 500;
 }
 
 .info-value {
-    font-size: 13px;
+    font-size: 16px;
     color: #333;
     line-height: 1.4;
     font-weight: bold;
@@ -358,6 +434,13 @@ const saveQRCode = (name, imageSrc) => {
 
 .info-value:hover {
     color: #007bff;
+}
+
+/* PC端公司地址不换行 */
+.address-item .info-value {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 /* 第三部分：二维码 (30%) */
@@ -372,21 +455,21 @@ const saveQRCode = (name, imageSrc) => {
 .qr-section {
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 25px;
     align-items: flex-start;
 }
 
 .qr-title {
-    font-size: 14px;
+    font-size: 18px;
     font-weight: bold;
     color: #333;
-    margin: 0;
+    margin: -0.5rem 0 0 0;
 }
 
 .qr-container {
     display: flex;
     flex-direction: row;
-    gap: 12px;
+    gap: 30px;
     flex-wrap: wrap;
     width: 100%;
 }
@@ -399,8 +482,8 @@ const saveQRCode = (name, imageSrc) => {
 }
 
 .qr-image {
-    width: 80px;
-    height: 80px;
+    width: 100px;
+    height: 100px;
     object-fit: contain;
     cursor: pointer;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -412,12 +495,39 @@ const saveQRCode = (name, imageSrc) => {
 }
 
 .qr-name {
-    font-size: 0.7rem;
+    font-size: 0.9rem;
     color: #666;
     text-align: center;
     line-height: 1.2;
     max-width: 60px;
 	margin-top: 0.5rem;
+}
+
+/* APP下载按钮样式 */
+.app-download-section {
+    margin-top: 15px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.app-download-container {
+    display: flex;
+    gap: 5rem;
+    align-items: center;
+}
+
+.app-download-btn {
+    height: 40px;
+    width: auto;
+    cursor: pointer;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    object-fit: contain;
+}
+
+.app-download-btn:hover {
+    transform: scale(1.05);
+    opacity: 0.8;
 }
 
 .footer-bottom {
@@ -439,13 +549,20 @@ const saveQRCode = (name, imageSrc) => {
 
 .partner-images {
     display: flex;
-    gap: 30px;
+    gap: 40px;
     align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
 }
 
 .partner-item {
     cursor: pointer;
     transition: transform 0.3s ease, opacity 0.3s ease;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 60px;
 }
 
 .partner-item:hover {
@@ -469,7 +586,7 @@ const saveQRCode = (name, imageSrc) => {
 .copyright-text {
     text-align: center;
     color: #ffffff;
-    font-size: 12px;
+    font-size: 16px;
     line-height: 1.4;
     display: flex;
     justify-content: center;
@@ -607,6 +724,16 @@ const saveQRCode = (name, imageSrc) => {
 
 	.footer-logo {
 		width: 60px;
+		transition: transform 0.3s ease;
+		cursor: pointer;
+	}
+
+	.footer-logo:hover {
+		transform: scale(1.1);
+	}
+
+	.footer-logo:active {
+		transform: scale(0.95);
 	}
 
 	.footer-left-info {
@@ -615,12 +742,12 @@ const saveQRCode = (name, imageSrc) => {
 	}
 
 	.info-title {
-		font-size: 16px;
+		font-size: 1rem;
 	}
 
 	.info-label,
 	.info-value {
-		font-size: 12px !important;
+		font-size: 0.8rem !important;
 	}
 
 	.qr-container {
@@ -635,7 +762,7 @@ const saveQRCode = (name, imageSrc) => {
 	}
 
 	.qr-name {
-		font-size: 9px;
+		font-size: 0.8rem;
 		max-width: 50px;
 	}
 
@@ -683,7 +810,7 @@ const saveQRCode = (name, imageSrc) => {
 	}
 
 	.footer-bottomIcons {
-		gap: 8px;
+		gap: 25px;
 		margin-bottom: 10px;
 	}
 
@@ -758,6 +885,16 @@ const saveQRCode = (name, imageSrc) => {
 		width: 25px;
 		height: 25px;
 		object-fit: contain;
+		transition: transform 0.3s ease;
+		cursor: pointer;
+	}
+
+	.footer-logo:hover {
+		transform: scale(1.1);
+	}
+
+	.footer-logo:active {
+		transform: scale(0.95);
 	}
 
 	.footer-info-section {
@@ -780,12 +917,12 @@ const saveQRCode = (name, imageSrc) => {
 	}
 
 	.info-title {
-		font-size: 16px;
+		font-size: 1rem;
 	}
 	
 	.info-label,
 	.info-value {
-		font-size: 12px;
+		font-size: 0.8rem;
 	}
 	
 	.address-item {
@@ -820,14 +957,14 @@ const saveQRCode = (name, imageSrc) => {
 	}
 
 	.qr-title {
-		font-size: 12px;
+		font-size: 1rem;
+		margin-top: -0.5rem;
 	}
 
 	.qr-container {
-		gap: 5px;
+		gap: 25px;
 		justify-content: flex-start;
-		flex-wrap: nowrap;
-		overflow-x: auto;
+		flex-wrap: wrap;
 		width: 100%;
 	}
 	
@@ -850,9 +987,22 @@ const saveQRCode = (name, imageSrc) => {
 	}
 
 	.qr-name {
-		font-size: 0.6rem;
+		font-size: 0.8rem;
 		margin-top: 0.2rem;
 		line-height: 1.2;
+	}
+
+	/* 移动端APP下载按钮样式 */
+	.app-download-section {
+		margin-top: 10px;
+	}
+
+	.app-download-container {
+		gap: 25px;
+	}
+
+	.app-download-btn {
+		height: 30px;
 	}
 
 	.footer-bottom {
@@ -865,6 +1015,10 @@ const saveQRCode = (name, imageSrc) => {
 		flex-direction: column;
 		gap: 3px;
 		text-align: center;
+	}
+
+	.copyright-text span {
+		font-size: 0.7rem !important;
 	}
 
 	.icp-info {
@@ -905,7 +1059,7 @@ const saveQRCode = (name, imageSrc) => {
 		width: 100% !important;
 		margin: 0 !important;
 		min-height: 150px;
-		padding-top: 0rem;
+		padding: 0rem 5px 0 5px;
 	}
 
 	.footer-section {
@@ -922,7 +1076,7 @@ const saveQRCode = (name, imageSrc) => {
 		width: 80px !important;
 		align-items: flex-end;
 		justify-content: center;
-		margin: -30px 0 0 0;
+		margin: -10px 0 0 1rem;
 		
 	}
 
@@ -930,13 +1084,23 @@ const saveQRCode = (name, imageSrc) => {
 		width: 80px !important;
 		height: 80px !important;
 		object-fit: contain;
+		transition: transform 0.3s ease;
+		cursor: pointer;
+	}
+
+	.footer-logo:hover {
+		transform: scale(1.1);
+	}
+
+	.footer-logo:active {
+		transform: scale(0.95);
 	}
 
 	.footer-info-section {
 		flex: 1;
-		margin: 40px 0 0 5px;
+		margin: 40px 0 0 30px;
 		flex-direction: column;
-		gap: 15px;
+		gap: 25px;
 	}
 
 	.footer-left-info {
@@ -952,7 +1116,7 @@ const saveQRCode = (name, imageSrc) => {
 	}
 
 	.info-title {
-		font-size: 16px;
+		font-size: 1rem;
 	}
 	
 	.info-label,
@@ -965,25 +1129,31 @@ const saveQRCode = (name, imageSrc) => {
 		align-items: flex-start;
 		max-width: 280px;
 		gap: 3px;
+		justify-content: flex-start;
 	}
 	
 	.address-item .info-label {
 		white-space: nowrap;
 		flex-shrink: 0;
+		text-align: left;
 	}
 	
 	.address-item .info-value {
 		line-height: 1.2;
-		word-break: keep-all;
+		word-break: break-all;
 		flex: 1;
 		font-size: 11px;
+		white-space: normal;
+		max-width: none;
+		width: auto;
+		text-align: left;
 	}
 
 	.footer-links-section {
 		width: 100vw;
-		margin: 0px 0 0 0;
+		margin: 10px 0 0 0;
 		align-items: flex-start;
-		margin-left: 2rem;
+		margin-left: 1rem;
 	}
 
 	.qr-section {
@@ -992,14 +1162,14 @@ const saveQRCode = (name, imageSrc) => {
 	}
 
 	.qr-title {
-		font-size: 12px;
+		font-size: 1rem;
+		margin-top: -0.5rem;
 	}
 
 	.qr-container {
-		gap: 8px;
+		gap: 25px;
 		justify-content: flex-start;
-		flex-wrap: nowrap;
-		overflow-x: auto;
+		flex-wrap: wrap;
 		width: 100%;
 	}
 	
@@ -1010,9 +1180,22 @@ const saveQRCode = (name, imageSrc) => {
 	}
 
 	.qr-name {
-		font-size: 0.6rem;
+		font-size: 0.8rem;
 		margin-top: 0.2rem;
 		line-height: 1.2;
+	}
+
+	/* 移动端APP下载按钮样式 */
+	.app-download-section {
+		margin-top: 10px;
+	}
+
+	.app-download-container {
+		gap: 25px;
+	}
+
+	.app-download-btn {
+		height: 30px;
 	}
 
 	.footer-bottom {
@@ -1022,18 +1205,24 @@ const saveQRCode = (name, imageSrc) => {
 	}
 	
 	.partner-images {
-		gap: 15px;
+		gap: 25px;
+		justify-content: center;
+		flex-wrap: wrap;
 	}
 	
 	.partner-image {
-		height: 15px;
+		height: 20px;
 	}
 
 	.copyright-text {
-		font-size: 10px;
+		font-size: 12px;
 		flex-direction: column;
 		gap: 3px;
 		text-align: center;
+	}
+
+	.copyright-text span {
+		font-size: 0.7rem !important;
 	}
 
 	.icp-info {
@@ -1048,7 +1237,7 @@ const saveQRCode = (name, imageSrc) => {
 
 @media (max-width: 480px) {
 	.info-title {
-		font-size: 18px;
+		font-size: 1rem;
 	}
 	
 	.info-label,

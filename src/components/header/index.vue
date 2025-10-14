@@ -3,7 +3,7 @@
         <el-menu :default-active="activeIndex" text-color="#fff" active-text-color="#fff" mode="horizontal"
             :ellipsis="false" @select="handleSelect">
             <el-menu-item index="0" class="logo-menu-item">
-                <img style="width: 60px" src="@/static/home-top-logo.png" alt="logo" />
+                <img style="width: 80px" src="@/static/home-top-logo.png" alt="logo" />
             </el-menu-item>
             <template v-for="(menu, i) in data.menu" :key="i">
                 <el-menu-item :index="menu.index" v-if="!menu.sub?.length" :title="menu.title">
@@ -194,6 +194,7 @@ const handleSelect = (key, keyPath) => {
 
 .el-menu--horizontal .el-menu-item {
     padding: 0 1.5rem;
+    font-size: 1rem;
 }
 
 .el-menu--horizontal .el-menu-item.is-active {
@@ -202,6 +203,7 @@ const handleSelect = (key, keyPath) => {
 
 .el-menu--horizontal .el-sub-menu .el-sub-menu__title {
     padding: 0 0.5rem;
+    font-size: 1.05rem;
 }
 
 .el-menu--horizontal .el-sub-menu .el-sub-menu__title.is-active {
@@ -235,6 +237,7 @@ const handleSelect = (key, keyPath) => {
 @media (max-width: 720px) {
     .el-menu--horizontal .el-menu-item {
         padding: 0 0.6rem;
+        font-size: 0.88rem;
     }
     
     .el-menu--horizontal .el-menu-item.is-active {
@@ -243,6 +246,7 @@ const handleSelect = (key, keyPath) => {
     
     .el-menu--horizontal .el-sub-menu .el-sub-menu__title {
         padding: 0 0.4rem;
+        font-size: 0.85rem;
     }
     
     .el-menu--horizontal .el-sub-menu .el-sub-menu__title.is-active {
@@ -256,11 +260,16 @@ const handleSelect = (key, keyPath) => {
     .logo-menu-item {
         margin-left: 0.3rem !important;
     }
+    
+    .logo-menu-item img {
+        width: 60px !important;
+    }
 }
 
 @media (max-width: 480px) {
     .el-menu--horizontal .el-menu-item {
         padding: 0 0.3rem;
+        font-size: 0.88rem;
     }
     
     .el-menu--horizontal .el-menu-item.is-active {
@@ -269,6 +278,7 @@ const handleSelect = (key, keyPath) => {
     
     .el-menu--horizontal .el-sub-menu .el-sub-menu__title {
         padding: 0 0.25rem;
+        font-size: 0.85rem;
     }
     
     .el-menu--horizontal .el-sub-menu .el-sub-menu__title.is-active {
@@ -281,6 +291,10 @@ const handleSelect = (key, keyPath) => {
     
     .logo-menu-item {
         margin-left: 0.2rem;
+    }
+    
+    .logo-menu-item img {
+        width: 60px !important;
     }
 }
 </style>
