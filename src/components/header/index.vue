@@ -131,7 +131,7 @@ const handleSelect = (key, keyPath) => {
     top: 0;
     left: 0;
     z-index: 1004; /* 确保在轮播图之上 */
-    background-color: transparent;
+    background-color: rgba(0, 0, 0, 0.3); /* 添加透明背景色 */
 }
 
 /* 确保Element Plus菜单背景透明 */
