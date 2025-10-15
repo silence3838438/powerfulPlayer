@@ -1,7 +1,7 @@
 <template>
 	<main class="home-container">
 		<div class="carousel-view">
-			<el-carousel height="auto" indicator-position="inside" arrow="never" @change="handleCarouselChange">
+			<el-carousel height="100vh" indicator-position="inside" arrow="never" @change="handleCarouselChange">
 				<el-carousel-item style="width: 100vw; height:100vh;">
 					<el-image style="width: 100vw; height:100vh; "
 						:src="homeBanner1" fit="cover" />
@@ -255,15 +255,14 @@
 
 	.carousel-view {
 		width: 100vw;
-		margin-top: 60px;
+		height: 100vh;
+		margin-top: 0; /* 让轮播图从顶部开始，全屏显示 */
 		position: relative;
 		z-index: 10;
 		-webkit-transform: translateZ(0);
 		transform: translateZ(0);
 		-webkit-backface-visibility: hidden;
 		backface-visibility: hidden;
-		margin-left: calc(-50vw + 50%);
-		margin-right: calc(-50vw + 50%);
 		transition: transform 0.6s ease;
 		overflow: hidden;
 		cursor: pointer;
@@ -1361,18 +1360,22 @@
 	// 轮播图样式
 	:deep(.el-carousel) {
 		width: 100vw !important;
+		height: 100vh !important;
 	}
 
 	:deep(.el-carousel__container) {
 		width: 100vw !important;
+		height: 100vh !important;
 	}
 
 	:deep(.el-carousel-item) {
 		width: 100vw !important;
+		height: 100vh !important;
 	}
 
 	:deep(.el-image) {
 		width: 100vw !important;
+		height: 100vh !important;
 	}
 
 	// 轮播图指示器样式

@@ -126,7 +126,57 @@ const handleSelect = (key, keyPath) => {
 
 .main {
     width: 100%;
-    height: 100%;
+    height: 60px; /* 固定高度，与App.vue中的el-header高度一致 */
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1004; /* 确保在轮播图之上 */
+    background-color: transparent;
+}
+
+/* 确保Element Plus菜单背景透明 */
+.main .el-menu {
+    background-color: transparent !important;
+    border-bottom: none !important;
+    height: 60px !important; /* 确保菜单高度正确 */
+}
+
+.main .el-menu--horizontal {
+    background-color: transparent !important;
+    height: 60px !important; /* 确保水平菜单高度正确 */
+}
+
+.main .el-menu--horizontal .el-menu-item {
+    background-color: transparent !important;
+    color: #fff !important;
+}
+
+.main .el-menu--horizontal .el-sub-menu {
+    background-color: transparent !important;
+}
+
+.main .el-menu--horizontal .el-sub-menu .el-sub-menu__title {
+    background-color: transparent !important;
+    color: #fff !important;
+}
+
+/* 确保文字颜色在透明背景下可见 */
+.main .el-menu--horizontal .el-menu-item,
+.main .el-menu--horizontal .el-sub-menu .el-sub-menu__title {
+    color: #fff !important;
+    background-color: transparent !important;
+}
+
+.main .el-menu--horizontal .el-menu-item:hover,
+.main .el-menu--horizontal .el-sub-menu .el-sub-menu__title:hover {
+    color: #16af4f !important;
+    background-color: transparent !important;
+}
+
+.main .el-menu--horizontal .el-menu-item.is-active,
+.main .el-menu--horizontal .el-sub-menu .el-sub-menu__title.is-active {
+    color: #fff !important;
+    background-color: transparent !important;
 }
 
 .li18_box {

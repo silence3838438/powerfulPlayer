@@ -33,7 +33,7 @@ const headerBackgroundColor = computed(() => {
   if (route.path === '/about') {
     return 'rgba(111, 186, 69, 0.8)'
   }
-  return 'rgba(0,0,0, 0.36)'
+  return 'transparent' // 首页背景透明
 })
 </script>
 
@@ -91,10 +91,11 @@ body, html {
     width: 100%;
     color: #333;
     text-align: center;
-    z-index: 100;
+    z-index: 1003; /* 提高z-index，确保在轮播图之上 */
     margin: 0;
     padding: 0;
     transition: all .6s;
+    background: transparent; /* 确保header背景透明 */
   }
 
 </style>
