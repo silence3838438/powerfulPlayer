@@ -798,7 +798,7 @@
 		}
 
 		.carousel-view {
-			height: 42vh !important;
+			height: 45vh !important;
 			width: 100vw;
 			margin-left: calc(-50vw + 50%);
 			margin-right: calc(-50vw + 50%);
@@ -818,25 +818,25 @@
 
 		:deep(.el-carousel) {
 			width: 100vw !important;
-			height: 42vh !important;
+			height: 45vh !important;
 			position: relative !important;
 		}
 
 		:deep(.el-carousel__container) {
 			width: 100vw !important;
-			height: 42vh !important;
+			height: 45vh !important;
 			position: relative !important;
 		}
 
 		:deep(.el-carousel-item) {
 			width: 100vw !important;
-			height: 42vh !important;
+			height: 45vh !important;
 			position: relative !important;
 		}
 
 		:deep(.el-image) {
 			width: 100vw !important;
-			height: 42vh !important;
+			height: 45vh !important;
 			object-fit: cover;
 			object-position: center top;
 		}
@@ -1080,7 +1080,7 @@
 
 	@media (max-width: 480px) {
 		.carousel-view {
-			height: 42vh !important;
+			height: 45vh !important;
 			width: 100vw;
 			margin-left: calc(-50vw + 50%);
 			margin-right: calc(-50vw + 50%);
@@ -1100,25 +1100,25 @@
 
 		:deep(.el-carousel) {
 			width: 100vw !important;
-			height: 42vh !important;
+			height: 45vh !important;
 			position: relative !important;
 		}
 
 		:deep(.el-carousel__container) {
 			width: 100vw !important;
-			height: 42vh !important;
+			height: 45vh !important;
 			position: relative !important;
 		}
 
 		:deep(.el-carousel-item) {
 			width: 100vw !important;
-			height: 42vh !important;
+			height: 45vh !important;
 			position: relative !important;
 		}
 
 		:deep(.el-image) {
 			width: 100vw !important;
-			height: 42vh !important;
+			height: 45vh !important;
 			object-fit: cover;
 			object-position: center top;
 		}
