@@ -798,7 +798,7 @@
 		}
 
 		.carousel-view {
-			height: 35vh !important;
+			height: 42vh !important;
 			width: 100vw;
 			margin-left: calc(-50vw + 50%);
 			margin-right: calc(-50vw + 50%);
@@ -818,24 +818,27 @@
 
 		:deep(.el-carousel) {
 			width: 100vw !important;
+			height: 42vh !important;
 			position: relative !important;
 		}
 
 		:deep(.el-carousel__container) {
 			width: 100vw !important;
+			height: 42vh !important;
 			position: relative !important;
 		}
 
 		:deep(.el-carousel-item) {
 			width: 100vw !important;
-			height: 35vh !important;
+			height: 42vh !important;
 			position: relative !important;
 		}
 
 		:deep(.el-image) {
 			width: 100vw !important;
-			height: 35vh !important;
+			height: 42vh !important;
 			object-fit: cover;
+			object-position: center top;
 		}
 
 		.home-part {
@@ -1077,7 +1080,7 @@
 
 	@media (max-width: 480px) {
 		.carousel-view {
-			height: 35vh !important;
+			height: 42vh !important;
 			width: 100vw;
 			margin-left: calc(-50vw + 50%);
 			margin-right: calc(-50vw + 50%);
@@ -1097,24 +1100,27 @@
 
 		:deep(.el-carousel) {
 			width: 100vw !important;
+			height: 42vh !important;
 			position: relative !important;
 		}
 
 		:deep(.el-carousel__container) {
 			width: 100vw !important;
+			height: 42vh !important;
 			position: relative !important;
 		}
 
 		:deep(.el-carousel-item) {
 			width: 100vw !important;
-			height: 35vh !important;
+			height: 42vh !important;
 			position: relative !important;
 		}
 
 		:deep(.el-image) {
 			width: 100vw !important;
-			height: 35vh !important;
+			height: 42vh !important;
 			object-fit: cover;
+			object-position: center top;
 		}
 
 		.home-part {
@@ -1357,25 +1363,27 @@
 		}
 	}
 
-	// 轮播图样式
-	:deep(.el-carousel) {
-		width: 100vw !important;
-		height: 100vh !important;
-	}
+	// PC端轮播图样式
+	@media (min-width: 1200px) {
+		:deep(.el-carousel) {
+			width: 100vw !important;
+			height: 100vh !important;
+		}
 
-	:deep(.el-carousel__container) {
-		width: 100vw !important;
-		height: 100vh !important;
-	}
+		:deep(.el-carousel__container) {
+			width: 100vw !important;
+			height: 100vh !important;
+		}
 
-	:deep(.el-carousel-item) {
-		width: 100vw !important;
-		height: 100vh !important;
-	}
+		:deep(.el-carousel-item) {
+			width: 100vw !important;
+			height: 100vh !important;
+		}
 
-	:deep(.el-image) {
-		width: 100vw !important;
-		height: 100vh !important;
+		:deep(.el-image) {
+			width: 100vw !important;
+			height: 100vh !important;
+		}
 	}
 
 	// 轮播图指示器样式
