@@ -39,7 +39,7 @@
 		<VideoPlayer
 			:video-src="data.currentVideo"
 			:video-title="data.currentVideoTitle"
-			:poster="posterPic"
+			:poster="data.currentVideoCover"
 			@video-ended="onVideoEnded"
 			@play="onPlay"
 			@pause="onPause"
@@ -56,7 +56,7 @@
 			</div>
 		</div>
 		<div class="video-grid">
-			<div v-for="(video, index) in data.filteredVideoList.slice(0, 9)" :key="video.id" class="video-item" @click="selectVideo(video)">
+			<div v-for="(video, index) in data.filteredVideoList.slice(0, 10)" :key="video.id" class="video-item" @click="selectVideo(video)">
 				<div class="video-cover">
 					<img :src="video.cover" :alt="video.title" class="cover-image" />
 					<div class="play-overlay">
@@ -76,7 +76,7 @@
 			<div class="index-dot"></div>
 			<div class="index-items">
 				<div 
-					v-for="(video, index) in data.filteredVideoList.slice(0, 9)" 
+					v-for="(video, index) in data.filteredVideoList.slice(0, 10)" 
 					:key="`index-${video.id}`" 
 					class="index-item"
 					:class="{ 'active': data.currentVideoIndex === index }"
@@ -176,84 +176,93 @@
 		// 视频列表数据
 		videoList: [
 			// 儿童分类 - 9个视频
-			{
-				id: 1,
-				title: '儿童维生素D补充',
-				titleEn: 'Children Vitamin D Supplementation',
-				cover: kepu1,
-				src: dachengVideo,
+{
+			id: 1,
+			title: '维生素D对小儿过敏性紫癜疗效研究',
+			titleEn: 'Children Vitamin D Supplementation',
+			cover: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/video_covers/children1_cover.jpg',
+			src: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/videos/category-children1.mp4',
+			category: '儿童',
+			categoryEn: 'Children'
+		},
+{
+			id: 2,
+			title: '儿童毛细支气管炎治疗新视角：维生素D的关键作用',
+			titleEn: 'Children Growth and Development',
+			cover: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/video_covers/children2_cover.jpg',
+			src: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/videos/category-children2.mp4',
+			category: '儿童',
+			categoryEn: 'Children'
+		},
+{
+			id: 3,
+			title: '维生素D：肥胖儿童糖脂代谢的“守护者”',
+			titleEn: 'Children Nutritional Needs',
+			cover: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/video_covers/children3_cover.jpg',
+			src: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/videos/category-children3.mp4',
+			category: '儿童',
+			categoryEn: 'Children'
+		},
+{
+			id: 4,
+			title: '维生素D对儿童特应性皮炎的影响',
+			titleEn: 'Children Immunity Enhancement',
+			cover: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/video_covers/children4_cover.jpg',
+			src: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/videos/category-children4.mp4',
+			category: '儿童',
+			categoryEn: 'Children'
+		},
+{
+			id: 5,
+			title: '维生素D——肥胖儿童脂肪肝的隐形守护者',
+			titleEn: 'Children Bone Development',
+			cover: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/video_covers/children5_cover.jpg',
+			src: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/videos/category-children5.mp4',
+			category: '儿童',
+			categoryEn: 'Children'
+		},
+{
+			id: 6,
+			title: '维生素D辅助治疗儿童癫痫共病多动障碍',
+			titleEn: 'Children Vision Protection',
+			cover: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/video_covers/children6_cover.jpg',
+			src: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/videos/category-children6.mp4',
+			category: '儿童',
+			categoryEn: 'Children'
+		},
+{
+			id: 7,
+			title: '维生素D联合细菌溶解产物胶囊治疗小儿咳嗽变异性哮喘',
+			titleEn: 'Children Mental Health',
+			cover: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/video_covers/children7_cover.jpg',
+			src: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/videos/category-children7.mp4',
+			category: '儿童',
+			categoryEn: 'Children'
+		},
+{
+			id: 8,
+			title: '儿童保健身高促进治疗_横版',
+			titleEn: 'Children Motor Development',
+			cover: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/video_covers/children8_cover.jpg',
+			src: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/videos/category-children8.mp4',
+			category: '儿童',
+			categoryEn: 'Children'
+		},
+{
+			id: 9,
+			title: '维生素D在儿童哮喘治疗中的神奇作用',
+			titleEn: 'Children Sleep Management',
+			cover: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/video_covers/children9_cover.jpg',
+			src: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/videos/category-children9.mp4',
 				category: '儿童',
 				categoryEn: 'Children'
 			},
-			{
-				id: 2,
-				title: '儿童生长发育',
-				titleEn: 'Children Growth and Development',
-				cover: kepu2,
-				src: dachengVideo,
-				category: '儿童',
-				categoryEn: 'Children'
-			},
-			{
-				id: 3,
-				title: '儿童营养需求',
-				titleEn: 'Children Nutritional Needs',
-				cover: kepu3,
-				src: dachengVideo,
-				category: '儿童',
-				categoryEn: 'Children'
-			},
-			{
-				id: 4,
-				title: '儿童免疫力提升',
-				titleEn: 'Children Immunity Enhancement',
-				cover: kepu4,
-				src: dachengVideo,
-				category: '儿童',
-				categoryEn: 'Children'
-			},
-			{
-				id: 5,
-				title: '儿童骨骼发育',
-				titleEn: 'Children Bone Development',
-				cover: kepu1,
-				src: dachengVideo,
-				category: '儿童',
-				categoryEn: 'Children'
-			},
-			{
-				id: 6,
-				title: '儿童视力保护',
-				titleEn: 'Children Vision Protection',
-				cover: kepu2,
-				src: dachengVideo,
-				category: '儿童',
-				categoryEn: 'Children'
-			},
-			{
-				id: 7,
-				title: '儿童心理健康',
-				titleEn: 'Children Mental Health',
-				cover: kepu3,
-				src: dachengVideo,
-				category: '儿童',
-				categoryEn: 'Children'
-			},
-			{
-				id: 8,
-				title: '儿童运动发育',
-				titleEn: 'Children Motor Development',
-				cover: kepu4,
-				src: dachengVideo,
-				category: '儿童',
-				categoryEn: 'Children'
-			},
-			{
-				id: 9,
-				title: '儿童睡眠管理',
-				titleEn: 'Children Sleep Management',
-				cover: kepu1,
-				src: dachengVideo,
+{
+			id: 9.5,
+			title: '维生素D助力儿童呼吸健康',
+			titleEn: 'Children Health Management',
+			cover: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/video_covers/children10_cover.jpg',
+			src: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/videos/category-children10.mp4',
 				category: '儿童',
 				categoryEn: 'Children'
 			},
@@ -511,6 +520,7 @@
 		isPlaying: false,
 		currentVideo: dachengVideo, // 本地视频文件
 		currentVideoTitle: '01维生素D与孕期妇女及胎儿健康', // 当前视频标题
+		currentVideoCover: posterPic, // 当前视频封面
 		// 当前分类数据
 		currentCategory: '孕妇',
 		currentCategoryEn: 'Pregnant Women',
@@ -727,6 +737,7 @@
 		
 		data.currentVideo = video.src
 		data.currentVideoTitle = video.title
+		data.currentVideoCover = video.cover
 		data.currentCategory = video.category
 		data.currentCategoryEn = video.categoryEn
 		
@@ -961,10 +972,10 @@
 	.video-grid {
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
-		gap: 1rem;
+		gap: 3rem;
 		margin: 2rem auto 0;
 		width: 100%;
-		max-width: 1000px;
+		max-width: 900px;
 		flex-shrink: 0;
 	}
 
@@ -1231,7 +1242,7 @@
 	.video-item {
 		cursor: pointer;
 		transition: all 0.3s ease;
-		margin-bottom: 0.7rem;
+		margin-bottom: 0.3rem;
 	}
 
 	.video-item:hover {
@@ -1241,16 +1252,17 @@
 	.video-cover {
 		position: relative;
 		width: 100%;
-		height: 10rem;
-		// border-radius: 5px;
+		height: 12rem;
+		border-radius: 12px;
 		overflow: hidden;
-		margin-bottom: 0.8rem;
+		margin-bottom: 0.5rem;
 	}
 
 	.cover-image {
-		width: 85%;
+		width: 100%;
 		height: 100%;
 		object-fit: cover;
+		border-radius: 12px;
 	}
 
 	.play-overlay {
@@ -1711,21 +1723,24 @@
 		
 		.video-grid {
 			margin: 3rem auto 0;
-			max-width: 1200px;
-			width: 95%;
-			gap: 0.5rem;
+			max-width: 1000px;
+			width: 90%;
+			gap: 3rem;
 		}
 		
 		.video-item {
-			margin-bottom: 1rem;
+			margin-bottom: 0.3rem;
 		}
 		
 		.video-cover {
-			height: 9rem;
+			height: 11rem;
+			border-radius: 12px;
+			margin-bottom: 0.5rem;
 		}
 		
 		.cover-image {
-			object-fit: contain;
+			object-fit: cover;
+			border-radius: 12px;
 		}
 		
 		.divider-line {
@@ -1906,17 +1921,20 @@
 		
 		.video-grid {
 			margin: 3rem auto 0;
-			max-width: 1400px;
-			width: 90%;
-			gap: 0.5rem;
+			max-width: 1100px;
+			width: 85%;
+			gap: 3rem;
 		}
 		
 		.video-cover {
-			height: 140px;
+			height: 12rem;
+			border-radius: 12px;
+			margin-bottom: 0.5rem;
 		}
 		
 		.cover-image {
-			object-fit: contain;
+			object-fit: cover;
+			border-radius: 12px;
 		}
 		
 		.divider-line {
@@ -2390,7 +2408,7 @@
 		}
 
 		.video-title-item {
-			font-size: 0.8rem !important;
+			font-size: 0.65rem !important;
 			color: #9D9D9D;
 		}
 
