@@ -144,9 +144,21 @@
 		padding: 2rem 3rem;
 	}
 
-	.home-footer {
-		width: 100%;
-		margin-top: 2rem;
+	/* PC端文字内容段落间距调整 */
+	@media (min-width: 1200px) {
+		.aboutUs-text,
+		.leadHealthy-introduce,
+		.tech-introduce {
+			line-height: 2 !important;
+		}
+	}
+
+	@media (min-width: 1600px) {
+		.aboutUs-text,
+		.leadHealthy-introduce,
+		.tech-introduce {
+			line-height: 2 !important;
+		}
 	}
 
 	// 手机端适配

@@ -548,7 +548,7 @@ defineExpose({
   }
 
   .video-title {
-    font-size: 0.6rem;
+    font-size: 0.8rem;
   }
 
   .video-controls-bottom {

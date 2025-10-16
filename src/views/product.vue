@@ -386,11 +386,11 @@ onUnmounted(() => {
 
 @media (min-width: 1200px) {
   .product-title {
-    font-size: 1.4rem !important;
+    font-size: 1.6rem !important;
   }
   
   .product-subtitle {
-    font-size: 0.9rem !important;
+    font-size: 1.0rem !important;
   }
 }
 
@@ -1052,7 +1052,7 @@ onUnmounted(() => {
 @media (min-width: 1200px) {
   .tab-item {
     padding: 1.5rem 4rem;
-    font-size: 1.1rem;
+    font-size: 1.4rem;
   }
 }
 
@@ -1090,6 +1090,7 @@ onUnmounted(() => {
 
 .tab-content {
   min-height: 300px;
+  margin-top: 3rem;
 }
 .content-item p {
   color:#666666;
@@ -1116,7 +1117,7 @@ onUnmounted(() => {
 
 @media (min-width: 1200px) {
   .content-item p {
-    font-size: 0.9rem;
+    font-size: 1.1rem;
     line-height: 1.8rem;
   }
   
@@ -1134,7 +1135,7 @@ onUnmounted(() => {
 
 @media (min-width: 1600px) {
   .content-item p {
-    font-size: 1rem;
+    font-size: 1.1rem;
     line-height: 2rem;
   }
   

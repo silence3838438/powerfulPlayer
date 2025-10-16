@@ -417,6 +417,18 @@ const downloadIOSApp = () => {
     margin: 0;
 }
 
+@media (min-width: 1200px) {
+    .info-title {
+        font-size: 1.3rem !important;
+    }
+}
+
+@media (min-width: 1600px) {
+    .info-title {
+        font-size: 1.3rem !important;
+    }
+}
+
 .info-label {
     font-size: 16px;
     color: #666;
@@ -464,6 +476,18 @@ const downloadIOSApp = () => {
     font-weight: bold;
     color: #333;
     margin: -0.5rem 0 0 0;
+}
+
+@media (min-width: 1200px) {
+    .qr-title {
+        font-size: 1.3rem !important;
+    }
+}
+
+@media (min-width: 1600px) {
+    .qr-title {
+        font-size: 1.3rem !important;
+    }
 }
 
 .qr-container {
@@ -571,7 +595,7 @@ const downloadIOSApp = () => {
 }
 
 .partner-image {
-    height: 20px;
+    height: 25px;
     width: auto;
     object-fit: contain;
 }
@@ -591,7 +615,7 @@ const downloadIOSApp = () => {
     display: flex;
     justify-content: center;
     align-items: center;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 20px;
 }
 
@@ -672,7 +696,7 @@ const downloadIOSApp = () => {
 .copyright-text {
 	text-align: center;
 	color: rgba(255, 255, 255, 0.8);
-	font-size: 12px;
+	font-size: 0.9rem;
 	line-height: 1.4;
 	display: flex;
 	justify-content: center;
@@ -773,8 +797,9 @@ const downloadIOSApp = () => {
 
 	.copyright-text {
 		font-size: 10px;
-		flex-direction: column;
+		flex-direction: row;
 		gap: 5px;
+		flex-wrap: nowrap;
 	}
 
 	.icp-icon {
@@ -790,8 +815,9 @@ const downloadIOSApp = () => {
 
 	.copyright-text {
 		font-size: 10px;
-		flex-direction: column;
+		flex-direction: row;
 		gap: 5px;
+		flex-wrap: nowrap;
 	}
 
 	.icp-icon {
@@ -875,15 +901,15 @@ const downloadIOSApp = () => {
 	}
 
 	.footer-logo-section {
-		width: 10%;
+		width: 13%;
 		align-items: center;
 		justify-content: center;
 		margin: 0;
 	}
 
 	.footer-logo {
-		width: 25px;
-		height: 25px;
+		width: 75px;
+		height: 75px;
 		object-fit: contain;
 		transition: transform 0.3s ease;
 		cursor: pointer;
@@ -1216,8 +1242,9 @@ const downloadIOSApp = () => {
 
 	.copyright-text {
 		font-size: 12px;
-		flex-direction: column;
+		flex-direction: row;
 		gap: 3px;
+		flex-wrap: nowrap;
 		text-align: center;
 	}
 

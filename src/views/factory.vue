@@ -352,11 +352,12 @@
 
 	@media (min-width: 1200px) {
 		.factory-title {
-			font-size: 1.4rem !important;
+			font-size: 1.6rem !important;
 		}
 		
 		.factory-subtitle {
 			font-size: 1rem !important;
+			margin-top: 1rem;
 		}
 	}
 
@@ -374,7 +375,7 @@
 		max-width: calc(100% - 9rem);
 		max-height: 100%;
 		object-fit: contain;
-		margin-top: 220px;
+		margin-top: 200px;
 		transition: transform 0.6s ease;
 		cursor: pointer;
 	}
@@ -463,7 +464,7 @@
 
 	@media (min-width: 1200px) {
 		.tab-item {
-			font-size: 1.3rem;
+			font-size: 1.4rem;
 			padding: 1.5rem 3rem;
 		}
 	}
@@ -526,9 +527,10 @@
 
 	@media (min-width: 1200px) {
 		.content-item p {
-			font-size: 1rem;
+			font-size: 1.1rem;
 			margin: 2rem auto;
 			padding: 0 2rem;
+			line-height: 2;
 		}
 	}
 
@@ -537,6 +539,7 @@
 			font-size: 1.1rem;
 			margin: 3rem auto;
 			padding: 0 3rem;
+			line-height: 2;
 		}
 	}
 
@@ -723,24 +726,36 @@
 		top: 10rem;
 		right: 6rem;
 		color: #333;
-		font-size: 0.6rem;
-		line-height: 1.2rem;
+		font-size: 0.75rem;
+		line-height: 1.8rem;
 		text-align: right;
 		max-width: 450px;
 		z-index: 10;
 	}
 
 	@media (min-width: 1200px) {
+		.top-right-icons .icon-item {
+			width: 30px;
+			height: 30px;
+		}
+		
 		.top-right-title {
-			font-size: 0.8rem !important;
-			line-height: 1.4rem !important;
+			font-size: 1rem !important;
+			line-height: 2rem !important;
+			max-width: 550px !important;
 		}
 	}
 
 	@media (min-width: 1600px) {
+		.top-right-icons .icon-item {
+			width: 35px;
+			height: 35px;
+		}
+		
 		.top-right-title {
-			font-size: 1rem !important;
-			line-height: 1.6rem !important;
+			font-size: 1.1rem !important;
+			line-height: 2.3rem !important;
+			max-width: 650px !important;
 		}
 	}
 
@@ -1034,15 +1049,17 @@
 
 	@media (min-width: 1200px) {
 		.zizhi-picture .zizhi-image-item .zizhi-text {
-			font-size: 0.8rem;
+			font-size: 1.1rem;
 			color: #666666;
+			margin: 1.5rem 0 0 0;
 		}
 	}
 
 	@media (min-width: 1600px) {
 		.zizhi-picture .zizhi-image-item .zizhi-text {
-			font-size: 0.8rem;
+			font-size: 1.2rem;
 			color: #666666;
+			margin: 1.8rem 0 0 0;
 		}
 	}
 
@@ -1064,7 +1081,7 @@
 		}
 
 		.factory-bg {
-			height: 35vh;
+			height: 37vh !important;
 		}
 
 		.factory-text {
@@ -1072,10 +1089,10 @@
 		}
 
 		.factory-image {
-			width: 98%;
-			height: 250px;
+			width: 95% !important;
+			height: 160px !important;
 			object-fit: cover;
-			margin-top: 5rem;
+			margin-top: 5rem !important;
 			margin-bottom: 0.5rem;
 			border-radius: 15px;
 			transition: transform 0.6s ease;
@@ -1170,7 +1187,8 @@
 		.top-right-title {
 			top: 6rem;
 			right: 2rem;
-			font-size: 0.7rem;
+			font-size: 0.7rem !important;
+			line-height: 1.6rem !important;
 			max-width: 400px;
 		}
 
@@ -1206,14 +1224,14 @@
 
 	@media (max-width: 480px) {
 		.factory-bg {
-			height: 25vh;
+			height: 25vh !important;
 		}
 
 		.factory-image {
-			width: 100%;
-			height: 220px;
+			width: 95% !important;
+			height: 160px !important;
 			object-fit: cover;
-			margin-top: 5.5rem;
+			margin-top: 5.5rem !important;
 			margin-bottom: 0.8rem;
 			border-radius: 12px;
 			transition: transform 0.6s ease;
@@ -1290,7 +1308,8 @@
 		}
 
 		.top-right-title {
-			font-size: 0.6rem;
+			font-size: 0.7rem;
+			line-height: 1.1rem !important;
 			max-width: 350px;
 		}
 

@@ -18,7 +18,7 @@
 			<div class="top-people">
 				<div style="display: flex;flex-direction: column;">
 					<span style="font-size: 1.1rem;font-weight: bold;">适用人群</span>
-					<span style="font-size: 0.8rem;color:gray;margin-top: 5px;">口感消新、居冢必苗，老人孩子都发喝</span>
+					<span class="description-text" style="font-size: 0.8rem;color:gray;margin-top: 5px;">口感消新、居冢必苗，老人孩子都发喝</span>
 				</div>
 			</div>
 			<div class="people-category">
@@ -250,6 +250,19 @@
 	@media (max-width: 480px) {
 		.home-container {
 			min-height: 190vh;
+		}
+	}
+
+	/* PC端字体大小调整 - 放在移动端媒体查询之后 */
+	@media (min-width: 1200px) {
+		.applicable-population .top-people .description-text {
+			font-size: 0.9rem !important;
+		}
+	}
+
+	@media (min-width: 1600px) {
+		.applicable-population .top-people .description-text {
+			font-size: 1rem !important;
 		}
 	}
 
@@ -625,25 +638,43 @@
 
 	@media (min-width: 1200px) {
 		.healthy-top-people {
+			padding: 0 2rem;
+			
 			span:first-child {
 				font-size: 1.2rem !important;
 			}
 			
 			span:last-child {
-				font-size: 0.7rem !important;
+				font-size: 0.9rem !important;
+				margin-top: 8px !important;
 			}
+		}
+		
+		.arrow-left,
+		.arrow-right {
+			width: 20px !important;
+			height: 20px !important;
 		}
 	}
 
 	@media (min-width: 1600px) {
 		.healthy-top-people {
+			padding: 0 2.5rem;
+			
 			span:first-child {
 				font-size: 1.4rem !important;
 			}
 			
 			span:last-child {
 				font-size: 0.8rem !important;
+				margin-top: 8px !important;
 			}
+		}
+		
+		.arrow-left,
+		.arrow-right {
+			width: 24px !important;
+			height: 24px !important;
 		}
 	}
 
@@ -837,13 +868,13 @@
 		:deep(.el-image) {
 			width: 100vw !important;
 			height: 45vh !important;
-			object-fit: cover;
-			object-position: center top;
+			object-fit: contain;
+			object-position: center;
 		}
 
 		.home-part {
-			height: 20vh;
-			padding-top: 2rem;
+			height: 30vh;
+			padding-top: 3rem;
 			margin-top: -1rem;
 			width: 100vw;
 			position: relative;
@@ -977,7 +1008,7 @@
 
 		.healthy-view {
 			width: 94%;
-			height: 21rem;
+			height: 23rem;
 			margin: -6rem auto 2rem auto;
 			padding: 2.5rem 1.5rem;
 			box-sizing: border-box;
@@ -989,6 +1020,10 @@
 			justify-content: space-between;
 			text-align: left;
 			margin: 0px 0px;
+		}
+
+		.healthy-top-people span:last-child {
+			margin-top: 8px !important;
 		}
 
 		.healthy-category {
@@ -1119,13 +1154,13 @@
 		:deep(.el-image) {
 			width: 100vw !important;
 			height: 45vh !important;
-			object-fit: cover;
-			object-position: center top;
+			object-fit: contain;
+			object-position: center;
 		}
 
 		.home-part {
-			height: 26vh;
-			padding-top: 2rem;
+			height: 32vh;
+			padding-top: 2.5rem;
 			margin-top: -1rem;
 			width: 100vw;
 			position: relative;
@@ -1261,7 +1296,7 @@
 
 		.healthy-view {
 			width: 95%;
-			height: 17rem;
+			height: 20rem;
 			margin: -8rem auto 2rem auto;
 			padding: 1.5rem 1.2rem;
 			box-sizing: border-box;
@@ -1274,6 +1309,10 @@
 			justify-content: space-between;
 			text-align: left;
 			margin: 0px 0px;
+		}
+
+		.healthy-top-people span:last-child {
+			margin-top: 8px !important;
 		}
 
 		.healthy-category {

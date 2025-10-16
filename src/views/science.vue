@@ -23,7 +23,7 @@
 					</div>
 				</div>
 				<!-- 当当前选中的分类索引对应这个图片时，显示video-category-section -->
-				<div v-if="data.selectedVideoIndex === index" class="video-category-section">
+				<div v-if="data.selectedVideoIndex === index" class="video-category-section active">
 					<div class="category-content">
 						<div class="category-text">
 							<h2 class="category-title">{{ data.sciencePictures[data.selectedVideoIndex]?.title || '' }}</h2>
@@ -906,7 +906,7 @@
 		}
 		
 		.science-subtitle {
-			font-size: 0.9rem !important;
+			font-size: 1.1rem !important;
 		}
 
 		.science-image {
@@ -1160,7 +1160,7 @@
 
 	.more-videos-text {
 		color: rgba(255, 255, 255, 0.8);
-		font-size: 0.75rem;
+		font-size: 0.9rem;
 		font-weight: 500;
 		white-space: nowrap;
 		text-align: center;
@@ -1288,7 +1288,7 @@
 	}
 
 	.video-title-item {
-		font-size: 0.5rem;
+		font-size: 0.7rem;
 		color: #9D9D9D;
 		text-align: center;
 		line-height: 1.4;
@@ -1592,7 +1592,15 @@
 		}
 		
 		.science-title {
-			font-size: 1.1rem;
+			font-size: 1.6rem !important;
+		}
+		.science-subtitle{
+			margin-top: 1rem !important;
+		}
+		
+		.video-title-item {
+			font-size: 0.9rem !important;
+			color: #9D9D9D;
 		}
 		
 		.science-image {
@@ -1603,7 +1611,7 @@
 		}
 		
 		.science-pictures {
-			margin: 2rem auto;
+			margin: 3rem auto;
 			max-width: 1200px;
 			width: 95%;
 		}
@@ -1629,9 +1637,15 @@
 		}
 		
 		.video-category-section {
-			width: 17rem;
+			width: 14rem;
 			height: 5rem;
 			display: none;
+		}
+		
+		.video-category-section[style*="display: block"],
+		.video-category-section[style*="display: flex"] {
+			width: 14rem !important;
+			height: 5rem !important;
 		}
 		
 		.pc-play-button {
@@ -1692,7 +1706,7 @@
 			max-width: 1200px;
 			width: 95%;
 			font-size: 0.9rem;
-			line-height: 1.6rem;
+			line-height: 2.5 !important;
 		}
 		
 		.video-grid {
@@ -1714,10 +1728,6 @@
 			object-fit: contain;
 		}
 		
-		.video-title-item {
-			font-size: 0.8rem;
-		}
-		
 		.divider-line {
 			margin: 3rem auto 0;
 			max-width: 1200px;
@@ -1730,10 +1740,25 @@
 			font-size: 0.8rem;
 		}
 		
+		.more-videos-text {
+			font-size: 0.9rem !important;
+		}
+		
 		.video-index-indicator {
 			margin: 2rem auto;
 			max-width: 1200px;
 			width: 95%;
+		}
+		
+		.index-dot {
+			width: 12px;
+			height: 12px;
+		}
+		
+		.index-item {
+			width: 24px;
+			height: 24px;
+			font-size: 12px;
 		}
 		
 		.qr-code-section {
@@ -1768,7 +1793,12 @@
 		}
 		
 		.science-title {
-			font-size: 1.1rem;
+			font-size: 1.6rem !important;
+		}
+		
+		.video-title-item {
+			font-size: 0.9rem !important;
+			color: #9D9D9D;
 		}
 		
 		.science-image {
@@ -1803,9 +1833,15 @@
 		}
 		
 		.video-category-section {
-			width: 17rem;
+			width: 14rem;
 			height: 5rem;
 			display: none;
+		}
+		
+		.video-category-section[style*="display: block"],
+		.video-category-section[style*="display: flex"] {
+			width: 14rem !important;
+			height: 5rem !important;
 		}
 		
 		.pc-play-button {
@@ -1864,8 +1900,8 @@
 			margin: 0 auto;
 			max-width: 1400px;
 			width: 90%;
-			font-size: 1.3rem;
-			line-height: 2.0rem;
+			font-size: 1.1rem;
+			line-height: 2.5 !important;
 		}
 		
 		.video-grid {
@@ -1892,6 +1928,17 @@
 			margin: 2rem auto;
 			max-width: 1400px;
 			width: 90%;
+		}
+		
+		.index-dot {
+			width: 14px;
+			height: 14px;
+		}
+		
+		.index-item {
+			width: 28px;
+			height: 28px;
+			font-size: 14px;
 		}
 		
 		// 二维码区域样式 - PC端
@@ -1974,15 +2021,15 @@
 		}
 		
 		.qr-code-tip-line1 {
-			font-size: 0.9rem;
+			font-size: 1.2rem;
 			color: #6EBA44;
 			font-weight: 500;
 			letter-spacing: 0.5px;
-			margin-bottom: 0.2rem;
+			margin-bottom: 0.8rem;
 		}
 		
 		.qr-code-tip-line2 {
-			font-size: 0.8rem;
+			font-size: 1.1rem;
 			color: #6f6f6f;
 			font-weight: 400;
 			letter-spacing: 0.3px;
@@ -1990,13 +2037,143 @@
 		
 	}
 
-	@media (max-width: 720px) {
+	/* Redmi 14C 等设备适配 - 更精确的断点 */
+	@media (max-width: 480px) {
 		.science-container {
 			overflow-x: hidden;
+			min-height: auto;
 		}
 		.home-footer {
 			width: 100%;
-			margin-top: 2rem;
+			margin-top: 0.3rem;
+			padding: 0;
+		}
+		
+		.science-pictures {
+			margin: 0.2rem 2rem;
+			max-width: calc(100vw - 4rem);
+			padding: 0;
+		}
+
+		.video-category-section {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			width: 165px;
+			height: 45px;
+			z-index: 10;
+			transition: transform 0.3s ease;
+		}
+
+		.video-category-section.active .category-content {
+			transform: translateY(-10px);
+		}
+		
+		.pc-play-button {
+			display: none;
+		}
+		
+		.category-play-btn {
+			display: block;
+		}
+		
+		.category-content {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			height: 100%;
+			padding: 0.5rem;
+			transition: transform 0.3s ease;
+		}
+		
+		.category-text {
+			align-items: flex-start;
+			text-align: left;
+		}
+
+		.category-title {
+			font-size: 0.7rem !important;
+			font-weight: bold;
+			text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+		}
+
+		.category-subtitle {
+			font-size: 0.4rem !important;
+			font-weight: normal;
+			text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+		}
+
+		.category-play-icon {
+			width: 12px;
+			height: 12px;
+		}
+
+		.science-picture-item {
+			width: 130px;
+			height: 35px;
+		}
+
+		.science-picture-wrapper {
+			position: relative;
+			width: 100%;
+			height: 100%;
+		}
+
+		// 分类名称覆盖层样式 - 825px
+		.category-title-overlay {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			text-align: center;
+			z-index: 2;
+			pointer-events: none;
+		}
+
+		.category-title-chinese {
+			color: white;
+			font-size: 0.7rem;
+			font-weight: bold;
+			text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+			margin-bottom: 0.05rem;
+			line-height: 1.0;
+		}
+
+		.category-title-english {
+			color: white;
+			font-size: 0.4rem;
+			font-weight: normal;
+			text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+			line-height: 1.0;
+		}
+
+		// 选中状态的图片样式
+		.science-picture-item.selected {
+			flex: 0 0 150px;
+			height: 30px;
+		}
+
+		// 未选中状态的图片样式
+		.science-picture-item.unselected {
+			width: 130px;
+			height: 35px;
+			opacity: 0.7;
+		}
+
+		.science-picture {
+			width: 100%;
+		}
+	}
+
+	@media (max-width: 720px) {
+		.science-container {
+			overflow-x: hidden;
+			min-height: auto;
+		}
+		.home-footer {
+			width: 100%;
+			margin-top: 0.5rem;
 		}
 
 		.science-bg {
@@ -2029,7 +2206,7 @@
 			top: 50%;
 			left: 50%;
 			transform: translate(-50%, -50%);
-			width: 180px;
+			width: 165px;
 			height: 45px;
 			z-index: 10;
 		}
@@ -2048,13 +2225,13 @@
 		}
 
 		.category-title {
-			font-size: 0.6rem;
+			font-size: 0.7rem !important;
 			font-weight: bold;
 			text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
 		}
 
 		.category-subtitle {
-			font-size: 0.35rem;
+			font-size: 0.4rem !important;
 			font-weight: normal;
 			text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
 		}
@@ -2088,7 +2265,7 @@
 
 		.category-title-chinese {
 			color: white;
-			font-size: 0.6rem;
+			font-size: 0.7rem;
 			font-weight: bold;
 			text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
 			margin-bottom: 0.05rem;
@@ -2097,7 +2274,7 @@
 
 		.category-title-english {
 			color: white;
-			font-size: 0.35rem;
+			font-size: 0.4rem;
 			font-weight: normal;
 			text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
 			line-height: 1.0;
@@ -2122,7 +2299,7 @@
 
 
 	.video-description {
-		margin-top: 1rem;
+		margin-top: 0rem !important;
 		margin-bottom: 0;
 		width: calc(100vw - 2rem);
 		margin-left: 1rem;
@@ -2131,8 +2308,8 @@
 	}
 
 		.description-text {
-			font-size: 0.9rem;
-			line-height: 1.8;
+			font-size: 0.8rem !important;
+			line-height: 2;
 			padding: 0;
 			text-align: center;
 			word-break: keep-all;
@@ -2150,8 +2327,8 @@
 			transform: translate(-62%, -50%);
 		}
 
-		.more-videos-text {
-			font-size: 0.6rem;
+		.more-videos-btn .more-videos-text {
+			font-size: 0.75rem !important;
 			color: rgba(255, 255, 255, 0.8);
 			text-align: center;
 			display: flex;
@@ -2163,7 +2340,7 @@
 		.video-grid {
 			grid-template-columns: repeat(3, 1fr);
 			gap: 0.5rem;
-			margin: 2rem 2rem;
+			margin: 2.5rem 2rem !important;
 		}
 
 		// 视频索引指示器 - 768px
@@ -2186,7 +2363,7 @@
 			width: 14px;
 			height: 14px;
 			background-color: #6EBA44;
-			font-size: 4px;
+			font-size: 8px;
 		}
 
 		.index-item.active {
@@ -2213,7 +2390,7 @@
 		}
 
 		.video-title-item {
-			font-size: 0.7rem;
+			font-size: 0.8rem !important;
 			color: #9D9D9D;
 		}
 
@@ -2300,7 +2477,7 @@
 
 		// 二维码区域样式 - 720px
 		.qr-code-section {
-			margin: 2rem 1rem 3rem 1rem;
+			margin: 2rem 1rem -0.5rem 1rem;
 			display: flex;
 			justify-content: center;
 		}
@@ -2361,7 +2538,7 @@
 		}
 		
 		.qr-code-tip {
-			margin-top: 0.8rem;
+			margin-top: 0.5rem;
 			text-align: center;
 		}
 		
@@ -2371,18 +2548,23 @@
 		}
 		
 		.qr-code-tip-line1 {
-			font-size: 0.8rem;
+			font-size: 0.9rem;
 			color: #6EBA44;
 			font-weight: 500;
-			letter-spacing: 0.3px;
-			margin-bottom: 0.15rem;
+			letter-spacing: 0.5px;
+			margin-bottom: 0.3rem;
 		}
 		
 		.qr-code-tip-line2 {
-			font-size: 0.7rem;
+			font-size: 0.8rem;
 			color: #6f6f6f;
 			font-weight: 400;
-			letter-spacing: 0.2px;
+			letter-spacing: 0.3px;
+		}
+		
+		/* 强制手机端更多相关视频字体大小 */
+		.science-container .divider-line .more-videos-btn .more-videos-text {
+			font-size: 0.8rem !important;
 		}
 
 	}
@@ -2413,9 +2595,14 @@
 			top: 50%;
 			left: 50%;
 			transform: translate(-50%, -50%);
-			width: 170px;
+			width: 165px;
 			height: 40px;
 			z-index: 10;
+			transition: transform 0.3s ease;
+		}
+
+		.video-category-section.active .category-content {
+			transform: translateY(-10px);
 		}
 		
 		.pc-play-button {
@@ -2426,19 +2613,23 @@
 			display: block;
 		}
 
+		.category-content {
+			transition: transform 0.3s ease;
+		}
+
 		.category-text {
 			align-items: flex-start;
 			text-align: left;
 		}
 
 		.category-title {
-			font-size: 0.5rem;
+			font-size: 0.7rem !important;
 			font-weight: bold;
 			text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
 		}
 
 		.category-subtitle {
-			font-size: 0.3rem;
+			font-size: 0.4rem !important;
 			font-weight: normal;
 			text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
 		}
@@ -2472,7 +2663,7 @@
 
 		.category-title-chinese {
 			color: white;
-			font-size: 0.5rem;
+			font-size: 0.6rem;
 			font-weight: bold;
 			text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
 			margin-bottom: 0.05rem;
@@ -2481,7 +2672,7 @@
 
 		.category-title-english {
 			color: white;
-			font-size: 0.3rem;
+			font-size: 0.4rem;
 			font-weight: normal;
 			text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
 			line-height: 1.0;
@@ -2514,7 +2705,7 @@
 	}
 
 		.description-text {
-			font-size: 0.8rem;
+			font-size: 0.7rem;
 			line-height: 1.8;
 			padding: 0;
 			text-align: center;
@@ -2530,8 +2721,8 @@
 			transform: translate(-62%, -50%);
 		}
 
-		.more-videos-text {
-			font-size: 0.7rem;
+		.more-videos-btn .more-videos-text {
+			font-size: 0.8rem !important;
 			color: rgba(255, 255, 255, 0.8);
 			text-align: center;
 			display: flex;
@@ -2566,7 +2757,7 @@
 			width: 16px;
 			height: 16px;
 			background-color: #6EBA44;
-			font-size: 5px;
+			font-size: 9px;
 		}
 
 		.index-item.active {
@@ -2585,7 +2776,7 @@
 		}
 
 		.video-title-item {
-			font-size: 0.7rem;
+			font-size: 0.8rem !important;
 			color: #9D9D9D;
 		}
 
@@ -2679,12 +2870,12 @@
 
 		.home-footer {
 			width: 100%;
-			margin-top: 2rem;
+			margin-top: 0.5rem;
 		}
 
 		// 二维码区域样式 - 480px
 		.qr-code-section {
-			margin: 1.5rem 0.5rem 2.5rem 0.5rem;
+			margin: 1.5rem 0.5rem -0.3rem 0.5rem;
 			display: flex;
 			justify-content: center;
 		}
@@ -2745,7 +2936,7 @@
 		}
 		
 		.qr-code-tip {
-			margin-top: 0.6rem;
+			margin-top: 0.4rem;
 			text-align: center;
 		}
 		
@@ -2755,18 +2946,23 @@
 		}
 		
 		.qr-code-tip-line1 {
-			font-size: 0.75rem;
+			font-size: 0.8rem;
 			color: #6EBA44;
 			font-weight: 500;
-			letter-spacing: 0.2px;
-			margin-bottom: 0.1rem;
+			letter-spacing: 0.3px;
+			margin-bottom: 0.25rem;
 		}
 		
 		.qr-code-tip-line2 {
-			font-size: 0.65rem;
+			font-size: 0.7rem;
 			color: #6f6f6f;
 			font-weight: 400;
-			letter-spacing: 0.1px;
+			letter-spacing: 0.2px;
+		}
+		
+		/* 强制手机端更多相关视频字体大小 */
+		.science-container .divider-line .more-videos-btn .more-videos-text {
+			font-size: 0.75rem !important;
 		}
 		
 	}
