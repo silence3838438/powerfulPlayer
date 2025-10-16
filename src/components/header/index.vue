@@ -167,12 +167,14 @@ const handleSelect = (key, keyPath) => {
     background-color: transparent !important;
 }
 
+/* 去掉hover效果 */
 .main .el-menu--horizontal .el-menu-item:hover,
 .main .el-menu--horizontal .el-sub-menu .el-sub-menu__title:hover {
-    color: #16af4f !important;
+    color: #fff !important;
     background-color: transparent !important;
 }
 
+/* 去掉选中状态的颜色变化 */
 .main .el-menu--horizontal .el-menu-item.is-active,
 .main .el-menu--horizontal .el-sub-menu .el-sub-menu__title.is-active {
     color: #fff !important;
