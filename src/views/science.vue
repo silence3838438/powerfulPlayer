@@ -22,8 +22,8 @@
 						<img :src="data.isPlaying ? pause : playVideo" alt="播放" class="pc-play-icon" />
 					</div>
 				</div>
-				<!-- 当当前选中的分类索引对应这个图片时，显示video-category-section -->
-				<div v-if="data.selectedVideoIndex === index" class="video-category-section active">
+			<!-- 当当前选中的分类索引对应这个图片时，显示video-category-section -->
+			<div v-if="data.selectedVideoIndex === index" class="video-category-section active" :style="{ backgroundImage: `url(${kepuPaopao})` }">
 					<div class="category-content">
 						<div class="category-text">
 							<h2 class="category-title">{{ data.sciencePictures[data.selectedVideoIndex]?.title || '' }}</h2>
@@ -138,7 +138,7 @@
 	const kepuPaopao = getImageUrl('kepuPaopao.png')
 	const pause = getImageUrl('pause.png')
 	const playVideo = getImageUrl('playVideo.png')
-
+	
 	// 统一数据管理
 	const data = reactive({
 		// 科普图片数据
@@ -1045,7 +1045,7 @@
 		transform: translate(-50%, -50%);
 		width: 20rem;
 		height: 90px;
-		background-image: url('https://dcyy-oss.oss-cn-hangzhou.aliyuncs.com/hdkc_images/kepuPaopao.png');
+		/* background-image 通过 :style 动态绑定 */
 		background-size: cover;
 		background-position: center;
 		background-repeat: no-repeat;

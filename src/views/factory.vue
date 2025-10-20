@@ -1,6 +1,6 @@
 <template>
 	<div class="factory-container">
-		<div class="factory-bg">
+		<div class="factory-bg" :style="{ backgroundImage: `url(${productBg})` }">
 			<div class="factory-text">
 				<h1 class="factory-title">了解工厂</h1>
 				<p class="factory-subtitle">UNDERSTAND THE FACTORY</p>
@@ -22,7 +22,7 @@
 							<img :src="picture.src" :alt="picture.alt" class="company-image" />
 						</div>
 					</div>
-					<div class="content-bg-image">
+					<div class="content-bg-image" :style="{ backgroundImage: `url(${company3})` }">
 						<div class="top-right-icons">
 							<div v-for="icon in data.topRightIcons" :key="icon.id" class="icon-item">
 								<img :src="icon.src" :alt="icon.alt" class="icon-image" />
@@ -50,7 +50,7 @@
 							<img :src="picture.src" :alt="picture.alt" class="company-image" />
 						</div>
 					</div>
-					<div class="content-bg-image">
+					<div class="content-bg-image" :style="{ backgroundImage: `url(${company3})` }">
 						<div class="top-right-icons">
 							<div v-for="icon in data.topRightIcons" :key="icon.id" class="icon-item">
 								<img :src="icon.src" :alt="icon.alt" class="icon-image" />
@@ -78,7 +78,7 @@
 							<img :src="picture.src" :alt="picture.alt" class="company-image" />
 						</div>
 					</div>
-					<div class="content-bg-image">
+					<div class="content-bg-image" :style="{ backgroundImage: `url(${company3})` }">
 						<div class="top-right-icons">
 							<div v-for="icon in data.topRightIcons" :key="icon.id" class="icon-item">
 								<img :src="icon.src" :alt="icon.alt" class="icon-image" />
@@ -138,7 +138,8 @@
 	const companyHouse = getImageUrl('company-house.png')
 	const companyAward = getImageUrl('company-award.png')
 	const companyLocation = getImageUrl('company-location.png')
-
+	const productBg = getImageUrl('productBg.png')
+	
 	// 统一数据管理
 	const data = reactive({
 		// 工厂数据
@@ -309,7 +310,7 @@
 
 	.factory-bg {
 		height: 45vh;
-		background-image: url('https://dcyy-oss.oss-cn-hangzhou.aliyuncs.com/hdkc_images/productBg.png');
+		/* background-image 通过 :style 动态绑定 */
 		background-size: cover;
 		background-position: center;
 		background-repeat: no-repeat;
@@ -547,7 +548,7 @@
 	}
 
 	.content-bg-image {
-		background-image: url('https://dcyy-oss.oss-cn-hangzhou.aliyuncs.com/hdkc_images/company3.png');
+		/* background-image 通过 :style 动态绑定 */
 		background-repeat: no-repeat;
 		background-size: contain;
 		background-size: 100%;

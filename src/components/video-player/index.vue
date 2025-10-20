@@ -98,10 +98,10 @@ const props = defineProps({
 })
 
 // 图片资源 URL（使用 props 传入的值，如果没有则使用默认图片）
-const backVideo = props.backIcon || getImageUrl('backVideo.png')
-const pause = props.pauseIcon || getImageUrl('pause.png')
-const playVideo = props.playIcon || getImageUrl('playVideo.png')
-const frontVideo = props.frontIcon || getImageUrl('frontVideo.png')
+const backIcon = props.backIcon || getImageUrl('backVideo.png')
+const pauseIcon = props.pauseIcon || getImageUrl('pause.png')
+const playIcon = props.playIcon || getImageUrl('playVideo.png')
+const frontIcon = props.frontIcon || getImageUrl('frontVideo.png')
 const smallScreen = props.smallScreenIcon || getImageUrl('smallScreen.png')
 const fullScreen = props.fullScreenIcon || getImageUrl('fullScreen.png')
 
@@ -177,14 +177,18 @@ const toggleFullScreen = () => {
 // 快进
 const seekForward = () => {
   if (videoPlayer.value) {
-    videoPlayer.value.currentTime += 10
+    const oldTime = videoPlayer.value.currentTime
+    videoPlayer.value.currentTime += 15
+    console.log(`快进: ${oldTime.toFixed(2)}s -> ${videoPlayer.value.currentTime.toFixed(2)}s`)
   }
 }
 
 // 快退
 const seekBackward = () => {
   if (videoPlayer.value) {
-    videoPlayer.value.currentTime -= 10
+    const oldTime = videoPlayer.value.currentTime
+    videoPlayer.value.currentTime = Math.max(0, videoPlayer.value.currentTime - 15)
+    console.log(`快退: ${oldTime.toFixed(2)}s -> ${videoPlayer.value.currentTime.toFixed(2)}s`)
   }
 }
 
@@ -415,6 +419,7 @@ defineExpose({
   align-items: center;
   z-index: 5;
   transition: background 0.3s ease;
+  pointer-events: none; /* 让点击事件穿透，不阻止控制按钮点击 */
 }
 
 .video-overlay:hover {
@@ -432,6 +437,7 @@ defineExpose({
   cursor: pointer;
   transition: all 0.3s ease;
   opacity: 0.8;
+  pointer-events: auto; /* 恢复点击事件，确保播放按钮可点击 */
 }
 
 .play-button:hover {
@@ -465,11 +471,17 @@ defineExpose({
   cursor: pointer;
   padding: 0.3rem;
   border-radius: 4px;
-  transition: background-color 0.3s ease;
+  transition: all 0.2s ease;
 }
 
 .control-btn:hover {
   background-color: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1);
+}
+
+.control-btn:active {
+  background-color: rgba(255, 255, 255, 0.3);
+  transform: scale(0.95);
 }
 
 .control-icon {

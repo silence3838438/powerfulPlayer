@@ -12,7 +12,7 @@
 				</el-carousel-item>
 			</el-carousel>
 		</div>
-		<div class="home-part">
+		<div class="home-part" :style="{ backgroundImage: `url(${home1})` }">
 		</div>
 		<div class="applicable-population">
 			<div class="top-people">
@@ -33,9 +33,9 @@
 					</div>
 				</div>
 			</div>
-			<div class="beach-view">
-		    </div>
-			<div class="healthy-view">
+	<div class="beach-view" :style="{ backgroundImage: `url(${home2})` }">
+    </div>
+	<div class="healthy-view">
 				<div class="healthy-top-people">
 					<div style="display: flex;flex-direction: column;">
 						<span style="font-size:0.9rem;font-weight: bold;">随时随D健康加D</span>
@@ -89,6 +89,8 @@
 	const homeMeeting = getImageUrl('home-meetting.png')
 	const homeLeftArrow = getImageUrl('home-left-arrow.png')
 	const homeGreenRightArrow = getImageUrl('home-green-right-arrow.png')
+	const home2 = getImageUrl('home2.png')
+	
 	// 统一数据管理
 	const data = reactive({
 		// 菜单数据
@@ -293,7 +295,7 @@
 	.home-part {
 		width: 100vw;
 		height: 110vh;
-		background-image: url('https://dcyy-oss.oss-cn-hangzhou.aliyuncs.com/hdkc_images/home1.png');
+		/* background-image 通过 :style 动态绑定 */
 		background-repeat: no-repeat;
 		background-size: cover;
 		background-position: center;
@@ -436,21 +438,7 @@
 			transform: scale(1.12) translateZ(0);
 		}
 
-		&:nth-child(1) {
-			background-image: url('https://dcyy-oss.oss-cn-hangzhou.aliyuncs.com/hdkc_images/home-people1.png');
-		}
-
-		&:nth-child(2) {
-			background-image: url('https://dcyy-oss.oss-cn-hangzhou.aliyuncs.com/hdkc_images/home-people2.png');
-		}
-
-		&:nth-child(3) {
-			background-image: url('https://dcyy-oss.oss-cn-hangzhou.aliyuncs.com/hdkc_images/home-people3.png');
-		}
-
-		&:nth-child(4) {
-			background-image: url('https://dcyy-oss.oss-cn-hangzhou.aliyuncs.com/hdkc_images/home-people4.png');
-		}
+	/* background-image 通过 :style 动态绑定 */
 
 		&.active {
 			flex: 2;
@@ -559,7 +547,7 @@
 	.beach-view {
 		width: 100vw;
 		height: 57rem;
-		background-image: url('https://dcyy-oss.oss-cn-hangzhou.aliyuncs.com/hdkc_images/home2.png');
+		/* background-image 通过 :style 动态绑定 */
 		background-repeat: no-repeat;
 		background-size: contain;
 		background-size: 100%;
@@ -954,21 +942,7 @@
 				transform: scale(1.08) translateZ(0);
 			}
 
-			&:nth-child(1) {
-				background-image: url('https://dcyy-oss.oss-cn-hangzhou.aliyuncs.com/hdkc_images/home-people1.png');
-			}
-
-			&:nth-child(2) {
-				background-image: url('https://dcyy-oss.oss-cn-hangzhou.aliyuncs.com/hdkc_images/home-people2.png');
-			}
-
-			&:nth-child(3) {
-				background-image: url('https://dcyy-oss.oss-cn-hangzhou.aliyuncs.com/hdkc_images/home-people2.png');
-			}
-
-			&:nth-child(4) {
-				background-image: url('https://dcyy-oss.oss-cn-hangzhou.aliyuncs.com/hdkc_images/home-people2.png');
-			}
+		/* background-image 通过 :style 动态绑定 */
 
 			&.active {
 				flex: 2;
@@ -1242,21 +1216,7 @@
 				transform: scale(1.08) translateZ(0);
 			}
 
-			&:nth-child(1) {
-				background-image: url('https://dcyy-oss.oss-cn-hangzhou.aliyuncs.com/hdkc_images/home-people1.png');
-			}
-
-			&:nth-child(2) {
-				background-image: url('https://dcyy-oss.oss-cn-hangzhou.aliyuncs.com/hdkc_images/home-people2.png');
-			}
-
-			&:nth-child(3) {
-				background-image: url('https://dcyy-oss.oss-cn-hangzhou.aliyuncs.com/hdkc_images/home-people3.png');
-			}
-
-			&:nth-child(4) {
-				background-image: url('https://dcyy-oss.oss-cn-hangzhou.aliyuncs.com/hdkc_images/home-people4.png');
-			}
+	/* background-image 通过 :style 动态绑定 */
 
 			&.active {
 				flex: 2;
