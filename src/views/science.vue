@@ -22,7 +22,7 @@
 						<img :src="data.isPlaying ? pause : playVideo" alt="播放" class="pc-play-icon" />
 					</div>
 				</div>
-			<!-- 当当前选中的分类索引对应这个图片时，显示video-category-section -->
+				<!-- 当当前选中的分类索引对应这个图片时，显示video-category-section -->
 			<div v-if="data.selectedVideoIndex === index" class="video-category-section active" :style="{ backgroundImage: `url(${kepuPaopao})` }">
 					<div class="category-content">
 						<div class="category-text">
@@ -138,7 +138,7 @@
 	const kepuPaopao = getImageUrl('kepuPaopao.png')
 	const pause = getImageUrl('pause.png')
 	const playVideo = getImageUrl('playVideo.png')
-	
+
 	// 统一数据管理
 	const data = reactive({
 		// 科普图片数据
@@ -183,7 +183,7 @@
 		// 视频列表数据
 		videoList: [
 			// 儿童分类 - 9个视频
-		{
+{
 			id: 1,
 			title: '维生素D对小儿过敏性紫癜疗效研究',
 			titleEn: 'Children Vitamin D Supplementation',
@@ -1328,7 +1328,7 @@
 			transform: scale(1.2);
 		}
 		50% {
-			transform: scale(1.25);
+		transform: scale(1.25);
 		}
 	}
 

@@ -34,8 +34,8 @@
 				</div>
 			</div>
 	<div class="beach-view" :style="{ backgroundImage: `url(${home2})` }">
-    </div>
-	<div class="healthy-view">
+		    </div>
+			<div class="healthy-view">
 				<div class="healthy-top-people">
 					<div style="display: flex;flex-direction: column;">
 						<span style="font-size:0.9rem;font-weight: bold;">随时随D健康加D</span>
