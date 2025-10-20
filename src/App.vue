@@ -33,7 +33,8 @@ const headerBackgroundColor = computed(() => {
   if (route.path === '/about') {
     return 'rgba(111, 186, 69, 0.8)'
   }
-  return 'transparent' // 首页背景透明
+  // return 'transparent' // 首页背景透明
+  return 'rgba(129, 135, 137, 0.3)'
 })
 </script>
 
