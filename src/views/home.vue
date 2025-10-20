@@ -71,21 +71,24 @@
 		computed,
 		reactive
 	} from 'vue'
-	import homeBanner1 from '@/static/homeBanner1.jpg'
-	import homeBanner2 from '@/static/homeBanner2.jpg'
-	import home1 from '@/static/home1.png'
-	import homeRightArrow from '@/static/home-right-arrow.png'
-	import homePeople1 from '@/static/home-people1.png'
-	import homePeople2 from '@/static/home-people2.png'
-	import homePeople3 from '@/static/home-people3.png'
-	import homePeople4 from '@/static/home-people4.png'
-	import homeFamily from '@/static/home-family.png'
-	import homeStudy from '@/static/home-study.png'
-	import homeHealthy from '@/static/home-healthy.png'
-	import homeMeeting from '@/static/home-meetting.png'
-	import homeLeftArrow from '@/static/home-left-arrow.png'
-	import homeGreenRightArrow from '@/static/home-green-right-arrow.png'
 	import Footer from '@/components/footer/index.vue'
+	import { getImageUrl } from '@/constants'
+	
+	// 图片资源 URL
+	const homeBanner1 = getImageUrl('homeBanner1.jpg')
+	const homeBanner2 = getImageUrl('homeBanner2.jpg')
+	const home1 = getImageUrl('home1.png')
+	const homeRightArrow = getImageUrl('home-right-arrow.png')
+	const homePeople1 = getImageUrl('home-people1.png')
+	const homePeople2 = getImageUrl('home-people2.png')
+	const homePeople3 = getImageUrl('home-people3.png')
+	const homePeople4 = getImageUrl('home-people4.png')
+	const homeFamily = getImageUrl('home-family.png')
+	const homeStudy = getImageUrl('home-study.png')
+	const homeHealthy = getImageUrl('home-healthy.png')
+	const homeMeeting = getImageUrl('home-meetting.png')
+	const homeLeftArrow = getImageUrl('home-left-arrow.png')
+	const homeGreenRightArrow = getImageUrl('home-green-right-arrow.png')
 	// 统一数据管理
 	const data = reactive({
 		// 菜单数据
@@ -290,7 +293,7 @@
 	.home-part {
 		width: 100vw;
 		height: 110vh;
-		background-image: url('@/static/home1.png');
+		background-image: url('https://dcyy-oss.oss-cn-hangzhou.aliyuncs.com/hdkc_images/home1.png');
 		background-repeat: no-repeat;
 		background-size: cover;
 		background-position: center;
@@ -434,19 +437,19 @@
 		}
 
 		&:nth-child(1) {
-			background-image: url('@/static/home-people1.png');
+			background-image: url('https://dcyy-oss.oss-cn-hangzhou.aliyuncs.com/hdkc_images/home-people1.png');
 		}
 
 		&:nth-child(2) {
-			background-image: url('@/static/home-people2.png');
+			background-image: url('https://dcyy-oss.oss-cn-hangzhou.aliyuncs.com/hdkc_images/home-people2.png');
 		}
 
 		&:nth-child(3) {
-			background-image: url('@/static/home-people3.png');
+			background-image: url('https://dcyy-oss.oss-cn-hangzhou.aliyuncs.com/hdkc_images/home-people3.png');
 		}
 
 		&:nth-child(4) {
-			background-image: url('@/static/home-people4.png');
+			background-image: url('https://dcyy-oss.oss-cn-hangzhou.aliyuncs.com/hdkc_images/home-people4.png');
 		}
 
 		&.active {
@@ -556,7 +559,7 @@
 	.beach-view {
 		width: 100vw;
 		height: 57rem;
-		background-image: url('@/static/home2.png');
+		background-image: url('https://dcyy-oss.oss-cn-hangzhou.aliyuncs.com/hdkc_images/home2.png');
 		background-repeat: no-repeat;
 		background-size: contain;
 		background-size: 100%;
@@ -952,19 +955,19 @@
 			}
 
 			&:nth-child(1) {
-				background-image: url('@/static/home-people1.png');
+				background-image: url('https://dcyy-oss.oss-cn-hangzhou.aliyuncs.com/hdkc_images/home-people1.png');
 			}
 
 			&:nth-child(2) {
-				background-image: url('@/static/home-people2.png');
+				background-image: url('https://dcyy-oss.oss-cn-hangzhou.aliyuncs.com/hdkc_images/home-people2.png');
 			}
 
 			&:nth-child(3) {
-				background-image: url('@/static/home-people2.png');
+				background-image: url('https://dcyy-oss.oss-cn-hangzhou.aliyuncs.com/hdkc_images/home-people2.png');
 			}
 
 			&:nth-child(4) {
-				background-image: url('@/static/home-people2.png');
+				background-image: url('https://dcyy-oss.oss-cn-hangzhou.aliyuncs.com/hdkc_images/home-people2.png');
 			}
 
 			&.active {
@@ -1240,19 +1243,19 @@
 			}
 
 			&:nth-child(1) {
-				background-image: url('@/static/home-people1.png');
+				background-image: url('https://dcyy-oss.oss-cn-hangzhou.aliyuncs.com/hdkc_images/home-people1.png');
 			}
 
 			&:nth-child(2) {
-				background-image: url('@/static/home-people2.png');
+				background-image: url('https://dcyy-oss.oss-cn-hangzhou.aliyuncs.com/hdkc_images/home-people2.png');
 			}
 
 			&:nth-child(3) {
-				background-image: url('@/static/home-people3.png');
+				background-image: url('https://dcyy-oss.oss-cn-hangzhou.aliyuncs.com/hdkc_images/home-people3.png');
 			}
 
 			&:nth-child(4) {
-				background-image: url('@/static/home-people4.png');
+				background-image: url('https://dcyy-oss.oss-cn-hangzhou.aliyuncs.com/hdkc_images/home-people4.png');
 			}
 
 			&.active {

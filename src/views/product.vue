@@ -63,18 +63,21 @@
 
 <script setup>
 import { ref, reactive, onMounted, onUnmounted } from 'vue'
-import product1 from '@/static/product1.png'
-import product2 from '@/static/product2.png'
-import product3 from '@/static/product3.png'
-import dachengVideo from '@/static/dachengVideo.mp4'
-import paotengpianVideo from '@/static/paotengpian.mp4'
-import backVideo from '@/static/backVideo.png'
-import pause from '@/static/pause.png'
-import playVideo from '@/static/playVideo.png'
-import frontVideo from '@/static/frontVideo.png'
-import smallScreen from '@/static/smallScreen.png'
-import fullScreen from '@/static/fullScreen.png'
 import Footer from '@/components/footer/index.vue'
+import { getImageUrl } from '@/constants'
+
+// 图片和视频资源 URL
+const product1 = getImageUrl('product1.png')
+const product2 = getImageUrl('product2.png')
+const product3 = getImageUrl('product3.png')
+const dachengVideo = getImageUrl('dachengVideo.mp4')
+const paotengpianVideo = getImageUrl('paotengpian.mp4')
+const backVideo = getImageUrl('backVideo.png')
+const pause = getImageUrl('pause.png')
+const playVideo = getImageUrl('playVideo.png')
+const frontVideo = getImageUrl('frontVideo.png')
+const smallScreen = getImageUrl('smallScreen.png')
+const fullScreen = getImageUrl('fullScreen.png')
 
 	// 统一数据管理
 	const data = reactive({

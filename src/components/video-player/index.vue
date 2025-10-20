@@ -55,12 +55,7 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted, watch } from 'vue'
-import backVideo from '@/static/backVideo.png'
-import pause from '@/static/pause.png'
-import playVideo from '@/static/playVideo.png'
-import frontVideo from '@/static/frontVideo.png'
-import smallScreen from '@/static/smallScreen.png'
-import fullScreen from '@/static/fullScreen.png'
+import { getImageUrl } from '@/constants'
 
 // Props
 const props = defineProps({
@@ -78,29 +73,37 @@ const props = defineProps({
   },
   playIcon: {
     type: String,
-    default: playVideo
+    default: ''
   },
   backIcon: {
     type: String,
-    default: backVideo
+    default: ''
   },
   pauseIcon: {
     type: String,
-    default: pause
+    default: ''
   },
   frontIcon: {
     type: String,
-    default: frontVideo
+    default: ''
   },
   smallScreenIcon: {
     type: String,
-    default: smallScreen
+    default: ''
   },
   fullScreenIcon: {
     type: String,
-    default: fullScreen
+    default: ''
   }
 })
+
+// 图片资源 URL（使用 props 传入的值，如果没有则使用默认图片）
+const backVideo = props.backIcon || getImageUrl('backVideo.png')
+const pause = props.pauseIcon || getImageUrl('pause.png')
+const playVideo = props.playIcon || getImageUrl('playVideo.png')
+const frontVideo = props.frontIcon || getImageUrl('frontVideo.png')
+const smallScreen = props.smallScreenIcon || getImageUrl('smallScreen.png')
+const fullScreen = props.fullScreenIcon || getImageUrl('fullScreen.png')
 
 // Emits
 const emit = defineEmits(['videoEnded', 'play', 'pause', 'timeUpdate'])

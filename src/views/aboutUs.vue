@@ -27,9 +27,12 @@
 		ref,
 		reactive
 	} from 'vue'
-	import aboutUs1 from '@/static/aboutUs1.png'
-	import aboutUs2 from '@/static/aboutUs2.png'
 	import Footer from '@/components/footer/index.vue'
+	import { getImageUrl } from '@/constants'
+	
+	// 图片资源 URL
+	const aboutUs1 = getImageUrl('aboutUs1.png')
+	const aboutUs2 = getImageUrl('aboutUs2.png')
 
 	// 统一数据管理
 	const data = reactive({

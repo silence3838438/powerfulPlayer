@@ -3,7 +3,7 @@
         <el-menu :default-active="activeIndex" text-color="#fff" active-text-color="#fff" mode="horizontal"
             :ellipsis="false" @select="handleSelect">
             <el-menu-item index="0" class="logo-menu-item">
-                <img style="width: 80px" src="@/static/home-top-logo.png" alt="logo" />
+                <img style="width: 80px" :src="logoUrl" alt="logo" />
             </el-menu-item>
             <template v-for="(menu, i) in data.menu" :key="i">
                 <el-menu-item :index="menu.index" v-if="!menu.sub?.length" :title="menu.title">
@@ -28,6 +28,9 @@
 <script setup>
 import { reactive, ref, watch, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
+import { getImageUrl } from '@/constants'
+
+const logoUrl = getImageUrl('home-top-logo.png')
 
 const router = useRouter()
 const route = useRoute()

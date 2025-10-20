@@ -145,23 +145,25 @@ const handleSelect = (key, keyPath) => {
     activeIndex.value = key
 }
 
-// 导入图片
-import emailIcon from '@/static/email.png'
-import wechatIcon from '@/static/wechat.png'
-import redbookIcon from '@/static/redbook.png'
-import earthIcon from '@/static/earth.png'
-import dcyyIcon from '@/static/dcyy.jpg'
-import jshoubaoIcon from '@/static/jshoubao.jpg'
-import dazhoujiyeIcon from '@/static/dazhoujiye.jpg'
-import homeBeianIcon from '@/static/home-beian.png'
-import footerLogo from '@/static/longLog.png'
-import gongzhonghaoIcon from '@/static/gongzhonghao.png'
-import appQrcodeIcon from '@/static/appQrcode.png'
-import redbookQrIcon from '@/static/redbookQr.png'
-import douyingIcon from '@/static/douying.png'
-import weiboIcon from '@/static/weibo.png'
-import androidIcon from '@/static/androddw.png'
-import iosIcon from '@/static/appdw.png'
+import { getImageUrl } from '@/constants'
+
+// 图片资源 URL
+const emailIcon = getImageUrl('email.png')
+const wechatIcon = getImageUrl('wechat.png')
+const redbookIcon = getImageUrl('redbook.png')
+const earthIcon = getImageUrl('earth.png')
+const dcyyIcon = getImageUrl('dcyy.jpg')
+const jshoubaoIcon = getImageUrl('jshoubao.jpg')
+const dazhoujiyeIcon = getImageUrl('dazhoujiye.jpg')
+const homeBeianIcon = getImageUrl('home-beian.png')
+const footerLogo = getImageUrl('longLog.png')
+const gongzhonghaoIcon = getImageUrl('gongzhonghao.png')
+const appQrcodeIcon = getImageUrl('appQrcode.png')
+const redbookQrIcon = getImageUrl('redbookQr.png')
+const douyingIcon = getImageUrl('douying.png')
+const weiboIcon = getImageUrl('weibo.png')
+const androidIcon = getImageUrl('androddw.png')
+const iosIcon = getImageUrl('appdw.png')
 
 const footerIcons = ref([
     { src: emailIcon, alt: '邮箱图标' },

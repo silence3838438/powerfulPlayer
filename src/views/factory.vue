@@ -112,29 +112,32 @@
 		ref,
 		reactive
 	} from 'vue'
-	import zhongzhi1 from '@/static/zhongzhi1.png'
-	import zhongzhi2 from '@/static/zhongzhi2.png'
-	import culture1 from '@/static/culture1.png'
-	import culture2 from '@/static/culture2.png'
-	import factory1 from '@/static/knowCompany.png'
-	import factory2 from '@/static/product2.png'
-	import company1 from '@/static/company1.png'
-	import company2 from '@/static/company2.png'
-	import company3 from '@/static/company3.png'
-	import email from '@/static/email.png'
-	import wechat from '@/static/wechat.png'
-	import earth from '@/static/earth.png'
-	import zizhi1 from '@/static/zizhi1.png'
-	import zizhi2 from '@/static/zizhi2.png'
-	import zizhi3 from '@/static/zizhi3.png'
-	import zizhi4 from '@/static/zizhi4.png'
-	import zizhi5 from '@/static/zizhi5.png'
-	import zizhi6 from '@/static/zizhi6.png'
-	import zizhi7 from '@/static/zizhi7.png'
-	import companyHouse from '@/static/company-house.png'
-	import companyAward from '@/static/company-award.png'
-	import companyLocation from '@/static/company-location.png'
 	import Footer from '@/components/footer/index.vue'
+	import { getImageUrl } from '@/constants'
+	
+	// 图片资源 URL
+	const zhongzhi1 = getImageUrl('zhongzhi1.png')
+	const zhongzhi2 = getImageUrl('zhongzhi2.png')
+	const culture1 = getImageUrl('culture1.png')
+	const culture2 = getImageUrl('culture2.png')
+	const factory1 = getImageUrl('knowCompany.png')
+	const factory2 = getImageUrl('product2.png')
+	const company1 = getImageUrl('company1.png')
+	const company2 = getImageUrl('company2.png')
+	const company3 = getImageUrl('company3.png')
+	const email = getImageUrl('email.png')
+	const wechat = getImageUrl('wechat.png')
+	const earth = getImageUrl('earth.png')
+	const zizhi1 = getImageUrl('zizhi1.png')
+	const zizhi2 = getImageUrl('zizhi2.png')
+	const zizhi3 = getImageUrl('zizhi3.png')
+	const zizhi4 = getImageUrl('zizhi4.png')
+	const zizhi5 = getImageUrl('zizhi5.png')
+	const zizhi6 = getImageUrl('zizhi6.png')
+	const zizhi7 = getImageUrl('zizhi7.png')
+	const companyHouse = getImageUrl('company-house.png')
+	const companyAward = getImageUrl('company-award.png')
+	const companyLocation = getImageUrl('company-location.png')
 
 	// 统一数据管理
 	const data = reactive({
@@ -306,7 +309,7 @@
 
 	.factory-bg {
 		height: 45vh;
-		background-image: url('@/static/productBg.png');
+		background-image: url('https://dcyy-oss.oss-cn-hangzhou.aliyuncs.com/hdkc_images/productBg.png');
 		background-size: cover;
 		background-position: center;
 		background-repeat: no-repeat;
@@ -544,7 +547,7 @@
 	}
 
 	.content-bg-image {
-		background-image: url('@/static/company3.png');
+		background-image: url('https://dcyy-oss.oss-cn-hangzhou.aliyuncs.com/hdkc_images/company3.png');
 		background-repeat: no-repeat;
 		background-size: contain;
 		background-size: 100%;

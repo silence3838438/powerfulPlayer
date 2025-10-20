@@ -123,18 +123,21 @@
 
 <script setup>
 	import { ref, reactive, onMounted, onUnmounted } from 'vue'
-	import factory1 from '@/static/knowCompany.png'
-	import kepu1 from '@/static/kepu1.png'
-	import kepu2 from '@/static/kepu2.png'
-	import kepu3 from '@/static/kepu3.png'
-	import kepu4 from '@/static/kepu4.png'
-	import posterPic from '@/static/aboutUs2.png'
-	import dachengVideo from '@/static/dachengVideo.mp4'
-	import kepuPaopao from '@/static/kepuPaopao.png'
-	import pause from '@/static/pause.png'
-	import playVideo from '@/static/playVideo.png'
 	import Footer from '@/components/footer/index.vue'
 	import VideoPlayer from '@/components/video-player/index.vue'
+	import { getImageUrl, getVideoUrl, getVideoCoverUrl } from '@/constants'
+	
+	// 图片和视频资源 URL
+	const factory1 = getImageUrl('knowCompany.png')
+	const kepu1 = getImageUrl('kepu1.png')
+	const kepu2 = getImageUrl('kepu2.png')
+	const kepu3 = getImageUrl('kepu3.png')
+	const kepu4 = getImageUrl('kepu4.png')
+	const posterPic = getImageUrl('aboutUs2.png')
+	const dachengVideo = getImageUrl('dachengVideo.mp4')
+	const kepuPaopao = getImageUrl('kepuPaopao.png')
+	const pause = getImageUrl('pause.png')
+	const playVideo = getImageUrl('playVideo.png')
 
 	// 统一数据管理
 	const data = reactive({
@@ -180,12 +183,12 @@
 		// 视频列表数据
 		videoList: [
 			// 儿童分类 - 9个视频
-{
+		{
 			id: 1,
 			title: '维生素D对小儿过敏性紫癜疗效研究',
 			titleEn: 'Children Vitamin D Supplementation',
-			cover: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/video_covers/children1_cover.jpg',
-			src: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/videos/category-children1.mp4',
+			cover: getVideoCoverUrl('children1_cover.jpg'),
+			src: getVideoUrl('category-children1.mp4'),
 			category: '儿童',
 			categoryEn: 'Children'
 		},
@@ -193,8 +196,8 @@
 			id: 2,
 			title: '儿童毛细支气管炎治疗新视角：维生素D的关键作用',
 			titleEn: 'Children Growth and Development',
-			cover: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/video_covers/children2_cover.jpg',
-			src: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/videos/category-children2.mp4',
+			cover: getVideoCoverUrl('children2_cover.jpg'),
+			src: getVideoUrl('category-children2.mp4'),
 			category: '儿童',
 			categoryEn: 'Children'
 		},
@@ -202,8 +205,8 @@
 			id: 3,
 			title: '维生素D：肥胖儿童糖脂代谢的“守护者”',
 			titleEn: 'Children Nutritional Needs',
-			cover: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/video_covers/children3_cover.jpg',
-			src: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/videos/category-children3.mp4',
+			cover: getVideoCoverUrl('children3_cover.jpg'),
+			src: getVideoUrl('category-children3.mp4'),
 			category: '儿童',
 			categoryEn: 'Children'
 		},
@@ -211,8 +214,8 @@
 			id: 4,
 			title: '维生素D对儿童特应性皮炎的影响',
 			titleEn: 'Children Immunity Enhancement',
-			cover: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/video_covers/children4_cover.jpg',
-			src: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/videos/category-children4.mp4',
+			cover: getVideoCoverUrl('children4_cover.jpg'),
+			src: getVideoUrl('category-children4.mp4'),
 			category: '儿童',
 			categoryEn: 'Children'
 		},
@@ -220,8 +223,8 @@
 			id: 5,
 			title: '维生素D——肥胖儿童脂肪肝的隐形守护者',
 			titleEn: 'Children Bone Development',
-			cover: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/video_covers/children5_cover.jpg',
-			src: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/videos/category-children5.mp4',
+			cover: getVideoCoverUrl('children5_cover.jpg'),
+			src: getVideoUrl('category-children5.mp4'),
 			category: '儿童',
 			categoryEn: 'Children'
 		},
@@ -229,8 +232,8 @@
 			id: 6,
 			title: '维生素D辅助治疗儿童癫痫共病多动障碍',
 			titleEn: 'Children Vision Protection',
-			cover: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/video_covers/children6_cover.jpg',
-			src: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/videos/category-children6.mp4',
+			cover: getVideoCoverUrl('children6_cover.jpg'),
+			src: getVideoUrl('category-children6.mp4'),
 			category: '儿童',
 			categoryEn: 'Children'
 		},
@@ -238,8 +241,8 @@
 			id: 7,
 			title: '维生素D联合细菌溶解产物胶囊治疗小儿咳嗽变异性哮喘',
 			titleEn: 'Children Mental Health',
-			cover: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/video_covers/children7_cover.jpg',
-			src: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/videos/category-children7.mp4',
+			cover: getVideoCoverUrl('children7_cover.jpg'),
+			src: getVideoUrl('category-children7.mp4'),
 			category: '儿童',
 			categoryEn: 'Children'
 		},
@@ -247,8 +250,8 @@
 			id: 8,
 			title: '儿童保健身高促进治疗',
 			titleEn: 'Children Motor Development',
-			cover: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/video_covers/children8_cover.jpg',
-			src: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/videos/category-children8.mp4',
+			cover: getVideoCoverUrl('children8_cover.jpg'),
+			src: getVideoUrl('category-children8.mp4'),
 			category: '儿童',
 			categoryEn: 'Children'
 		},
@@ -256,8 +259,8 @@
 			id: 9,
 			title: '维生素D在儿童哮喘治疗中的神奇作用',
 			titleEn: 'Children Sleep Management',
-			cover: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/video_covers/children9_cover.jpg',
-			src: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/videos/category-children9.mp4',
+			cover: getVideoCoverUrl('children9_cover.jpg'),
+			src: getVideoUrl('category-children9.mp4'),
 				category: '儿童',
 				categoryEn: 'Children'
 			},
@@ -265,8 +268,8 @@
 			id: 9.5,
 			title: '维生素D助力儿童呼吸健康',
 			titleEn: 'Children Health Management',
-			cover: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/video_covers/children10_cover.jpg',
-			src: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/videos/category-children10.mp4',
+			cover: getVideoCoverUrl('children10_cover.jpg'),
+			src: getVideoUrl('category-children10.mp4'),
 				category: '儿童',
 				categoryEn: 'Children'
 			},
@@ -522,9 +525,9 @@
 		],
 		// 视频播放相关数据
 		isPlaying: false,
-		currentVideo: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/videos/category-children1.mp4',
+		currentVideo: getVideoUrl('category-children1.mp4'),
 		currentVideoTitle: '维生素D对小儿过敏性紫癜疗效研究',
-		currentVideoCover: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/video_covers/children1_cover.jpg',
+		currentVideoCover: getVideoCoverUrl('children1_cover.jpg'),
 		// 当前分类数据
 		currentCategory: '儿童',
 		currentCategoryEn: 'Children',
@@ -1042,7 +1045,7 @@
 		transform: translate(-50%, -50%);
 		width: 20rem;
 		height: 90px;
-		background-image: url('@/static/kepuPaopao.png');
+		background-image: url('https://dcyy-oss.oss-cn-hangzhou.aliyuncs.com/hdkc_images/kepuPaopao.png');
 		background-size: cover;
 		background-position: center;
 		background-repeat: no-repeat;
