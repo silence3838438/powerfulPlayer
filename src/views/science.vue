@@ -56,12 +56,12 @@
 			</div>
 		</div>
 		<div class="video-grid">
-			<div v-for="(video, index) in data.filteredVideoList.slice(0, 10)" :key="video.id" class="video-item" @click="selectVideo(video)">
+			<div v-for="(video, index) in data.filteredVideoList.slice(data.currentPage * 9, data.currentPage * 9 + 9)" :key="video.id" class="video-item" @click="selectVideo(video)">
 				<div class="video-cover">
 					<img :src="video.cover" :alt="video.title" class="cover-image" />
 					<div class="play-overlay">
 						<div class="play-icon-overlay">
-							<img :src="data.isPlaying && data.currentVideoIndex === index ? pause : playVideo" alt="播放" class="play-icon-white" />
+							<img :src="data.isPlaying && data.currentVideoIndex === (data.currentPage * 9 + index) ? pause : playVideo" alt="播放" class="play-icon-white" />
 						</div>
 					</div>
 				</div>
@@ -73,19 +73,23 @@
 		
 		<!-- 视频索引指示器 -->
 		<div class="video-index-indicator">
-			<div class="index-dot"></div>
+			<div class="page-btn prev-btn" :class="{ 'disabled': data.currentPage === 0 }" @click="prevPage">
+				上一页
+			</div>
 			<div class="index-items">
 				<div 
-					v-for="(video, index) in data.filteredVideoList.slice(0, 10)" 
-					:key="`index-${video.id}`" 
+					v-for="pageNum in 3" 
+					:key="`page-${pageNum}`" 
 					class="index-item"
-					:class="{ 'active': data.currentVideoIndex === index }"
-					@click="selectVideo(video)"
+					:class="{ 'active': data.currentPage === pageNum - 1 }"
+					@click="selectPage(pageNum - 1)"
 				>
-					{{ String(index + 1).padStart(2, '0') }}
+					{{ String(pageNum).padStart(2, '0') }}
 				</div>
 			</div>
-			<div class="index-dot"></div>
+			<div class="page-btn next-btn" :class="{ 'disabled': data.currentPage >= 2 }" @click="nextPage">
+				下一页
+			</div>
 		</div>
 		
 		<!-- 二维码显示区域 -->
@@ -241,7 +245,7 @@
 		},
 {
 			id: 8,
-			title: '儿童保健身高促进治疗_横版',
+			title: '儿童保健身高促进治疗',
 			titleEn: 'Children Motor Development',
 			cover: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/video_covers/children8_cover.jpg',
 			src: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/videos/category-children8.mp4',
@@ -518,21 +522,23 @@
 		],
 		// 视频播放相关数据
 		isPlaying: false,
-		currentVideo: dachengVideo, // 本地视频文件
-		currentVideoTitle: '01维生素D与孕期妇女及胎儿健康', // 当前视频标题
-		currentVideoCover: posterPic, // 当前视频封面
+		currentVideo: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/videos/category-children1.mp4',
+		currentVideoTitle: '维生素D对小儿过敏性紫癜疗效研究',
+		currentVideoCover: 'https://hdkc-oss-core.oss-cn-hangzhou.aliyuncs.com/avtar/video_covers/children1_cover.jpg',
 		// 当前分类数据
-		currentCategory: '孕妇',
-		currentCategoryEn: 'Pregnant Women',
+		currentCategory: '儿童',
+		currentCategoryEn: 'Children',
 		// 当前视频标题数据
-		currentVideoTitleDisplay: '维生素D与孕期健康',
-		currentVideoTitleEn: 'Vitamin D and Pregnancy Health',
+		currentVideoTitleDisplay: '维生素D对小儿过敏性紫癜疗效研究',
+		currentVideoTitleEn: 'Children Vitamin D Supplementation',
 		// 当前选中的视频索引
 		currentVideoIndex: 0,
 		// 当前选中的视频索引（用于science-pictures显示）
 		selectedVideoIndex: 0,
 		// 当前选中的分类索引
 		currentCategoryIndex: 0,
+		// 当前页码（0, 1, 2 对应 01, 02, 03）
+		currentPage: 0,
 		// 过滤后的视频列表
 		filteredVideoList: [],
 	// 二维码相关数据
@@ -545,7 +551,7 @@
 		scienceContent: {
 			title: '大成科普',
 			subtitle: 'SCIENCE POPULARIZATION',
-			videoDescription: '妊娠是每个女性生命中的重要阶段，对于胎儿和孕妇的健康都具有至关重要的意义。妊娠期糖尿病（GDM）与妊娠期高血压疾病HDCP是孕期常见的并发症。且易与妊娠期甲状腺疾病相伴随，易导致母婴出现不良的结局，如胎膜早破、剖宫产、胎儿窘迫、死胎、新生儿窒息、新生儿畸形等。在孕期中进行科学、规范的保健与健康管理，不仅能够保障胎儿的正常发育，还能预防孕妇在孕期出现与健康相关的问题。',
+			videoDescription: '儿童的健康成长是每个家庭最关心的问题。维生素D在儿童生长发育、免疫力提升、骨骼健康等方面发挥着重要作用。研究表明，维生素D不仅能促进钙的吸收，还能辅助治疗多种儿童常见疾病，如过敏性紫癜、哮喘、特应性皮炎等。科学补充维生素D，为孩子的健康成长保驾护航。',
 			moreVideosText: '更多相关视频'
 		}
 	})
@@ -635,6 +641,9 @@
 			video.category === selectedPicture.category
 		)
 		
+		// 重置到第一页
+		data.currentPage = 0
+		
 		console.log('筛选后的视频列表:', data.filteredVideoList)
 		console.log('当前分类:', selectedPicture.category, selectedPicture.categoryEn)
 		
@@ -683,6 +692,53 @@
 		}
 	}
 
+	// 上一页
+	const prevPage = () => {
+		if (data.currentPage > 0) {
+			selectPage(data.currentPage - 1)
+		}
+	}
+
+	// 下一页
+	const nextPage = () => {
+		if (data.currentPage < 2) {
+			selectPage(data.currentPage + 1)
+		}
+	}
+
+	// 切换分页（刷新video-grid显示对应页的9个视频）
+	const selectPage = (pageIndex) => {
+		// 更新当前页码，video-grid会自动刷新显示对应页的视频
+		data.currentPage = pageIndex
+		
+		// 滚动到video-grid，让视频可见
+		setTimeout(() => {
+			const videoGrid = document.querySelector('.video-grid')
+			const scrollContainer = document.querySelector('.el-main')
+			
+			if (videoGrid && scrollContainer) {
+				const isMobile = window.innerWidth <= 768
+				const headerOffset = isMobile ? 100 : 80
+				
+				// 计算video-grid的位置
+				const gridRect = videoGrid.getBoundingClientRect()
+				const containerRect = scrollContainer.getBoundingClientRect()
+				
+				// video-grid在滚动容器内的绝对位置
+				const gridAbsoluteTop = scrollContainer.scrollTop + (gridRect.top - containerRect.top)
+				
+				// 目标位置 = video-grid位置 - 偏移量
+				const targetScroll = Math.max(0, gridAbsoluteTop - headerOffset)
+				
+				// 滚动到目标位置
+				scrollContainer.scrollTo({
+					top: targetScroll,
+					behavior: 'smooth'
+				})
+			}
+		}, 100)
+	}
+
 	// 选择视频（不自动播放）
 	const selectVideo = (video) => {
 		console.log('选择视频:', video.title)
@@ -694,7 +750,7 @@
 			if (videoPlayerElement) {
 				videoPlayerElement.scrollIntoView({ 
 					behavior: 'smooth', 
-					block: 'start' 
+					block: 'center' 
 				})
 			}
 		}, 200) // 延迟200ms确保视频切换完成
@@ -1184,9 +1240,9 @@
 	.video-grid {
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
-		gap: 0.1rem;
-		margin: 3rem 2rem;
-		max-width: calc(100vw - 4rem);
+		gap: 1.1rem;
+		margin: 2rem 4rem;
+		max-width: calc(100vw - 8rem);
 	}
 
 	// 视频索引指示器
@@ -1198,11 +1254,32 @@
 		gap: 1rem;
 	}
 
-	.index-dot {
-		width: 8px;
-		height: 8px;
-		background-color: #6EBA44;
-		border-radius: 50%;
+	// 分页按钮样式
+	.page-btn {
+		padding: 0.5rem 1rem;
+		background-color: transparent;
+		color: #6EBA44;
+		border-radius: 0.3rem;
+		cursor: pointer;
+		font-size: 0.9rem;
+		transition: all 0.3s ease;
+		user-select: none;
+		white-space: nowrap;
+	}
+
+	.page-btn:hover:not(.disabled) {
+		color: #5a9a3a;
+		transform: scale(1.05);
+	}
+
+	.page-btn:active:not(.disabled) {
+		transform: scale(0.98);
+	}
+
+	.page-btn.disabled {
+		opacity: 0.4;
+		cursor: not-allowed;
+		color: #999;
 	}
 
 	.index-items {
@@ -1230,13 +1307,26 @@
 
 	.index-item:hover {
 		transform: scale(1.1);
+		box-shadow: 0 2px 8px rgba(110, 186, 68, 0.4);
+	}
+
+	.index-item:active {
+		transform: scale(1.02);
 	}
 
 	.index-item.active {
-		transform: scale(1.25);
-		font-size: 7px;
-		width: 15px;
-		height: 15px;
+		transform: scale(1.2);
+		box-shadow: 0 3px 10px rgba(110, 186, 68, 0.5);
+		animation: pulse 0.5s ease;
+	}
+
+	@keyframes pulse {
+		0%, 100% {
+			transform: scale(1.2);
+		}
+		50% {
+			transform: scale(1.25);
+		}
 	}
 
 	.video-item {
@@ -1252,7 +1342,7 @@
 	.video-cover {
 		position: relative;
 		width: 100%;
-		height: 12rem;
+		height: 10rem;
 		border-radius: 12px;
 		overflow: hidden;
 		margin-bottom: 0.5rem;
@@ -1725,15 +1815,15 @@
 			margin: 3rem auto 0;
 			max-width: 1000px;
 			width: 90%;
-			gap: 3rem;
+			gap: 2rem;
 		}
 		
 		.video-item {
-			margin-bottom: 0.3rem;
+			margin-bottom: 0rem;
 		}
 		
 		.video-cover {
-			height: 11rem;
+			height: 9rem;
 			border-radius: 12px;
 			margin-bottom: 0.5rem;
 		}
@@ -1927,7 +2017,7 @@
 		}
 		
 		.video-cover {
-			height: 12rem;
+			height: 10rem;
 			border-radius: 12px;
 			margin-bottom: 0.5rem;
 		}
@@ -2385,7 +2475,7 @@
 		}
 
 		.index-item.active {
-			transform: scale(1.25);
+			transform: scale(1.2);
 			font-size: 6px;
 			width: 12px;
 			height: 12px;
@@ -2779,7 +2869,7 @@
 		}
 
 		.index-item.active {
-			transform: scale(1.25);
+			transform: scale(1.2);
 			font-size: 7px;
 			width: 13px;
 			height: 13px;
