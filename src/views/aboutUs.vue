@@ -3,17 +3,17 @@
 		<!-- 公司介绍区 -->
 		<div class="aboutUs-lou">
 			<img :src="images.aboutUs1" alt="关于华大康成" class="aboutUs-image" />
-			<div class="aboutUs-text" v-html="content.companyIntro"></div>
+			<div class="aboutUs-text animate-on-scroll" v-html="content.companyIntro"></div>
 		</div>
 
 		<!-- 技术与服务区 -->
 		<div class="aboutUs-tech">
-			<div class="leadHealthy" v-html="content.leadHealthy"></div>
-			<div class="leadHealthy-introduce" v-html="content.teamIntro"></div>
-			<div class="tech-image">
+			<div class="leadHealthy animate-on-scroll" v-html="content.leadHealthy"></div>
+			<div class="leadHealthy-introduce animate-on-scroll" v-html="content.teamIntro"></div>
+			<div class="tech-image animate-on-scroll">
 				<img :src="images.aboutUs2" alt="技术团队" class="aboutUs-image" />
 			</div>
-			<div class="tech-introduce" v-html="content.techIntro"></div>
+			<div class="tech-introduce animate-on-scroll" v-html="content.techIntro"></div>
 		</div>
 
 		<!-- 页脚 -->
@@ -24,6 +24,7 @@
 </template>
 
 <script setup>
+import { onMounted } from 'vue'
 import Footer from '@/components/footer/index.vue'
 import { getImageUrl } from '@/constants'
 
@@ -40,6 +41,37 @@ const content = {
 	teamIntro: '华大康成APP是一款致力于打造大健康生态圈的网络专业化私域平台，由南京大成电子商务有限公司的专业团队自主研发，集商城、用户服务与管理等功能于一体，将用户、代理商与产品商业周期紧密连接，具有界面简洁明了，操作方便快捷等特点。平台拥有丰富的产品资源、优质的供应商和高效的物流服务，为用户带来多元化的大健康产品和良好的使用体验',
 	techIntro: '华大康成团队深入调研，创新研发，使得应用具有如下优势和特点：市场洞察：团队深耕消费心理学、销售心理学、利润分配体系和销售管理体系，精准把握市场动态。数据运营：实现了实时监控并深入分析，为业务稳定运行、发现潜在商机、优化运营策略、提高决策效率和盈利能力提供了坚实基础和有力保障。客户服务：持续了解客户需求，满足用户期望，深入分析解决问题，不断优化和进步。'
 }
+
+// ============ 滚动动画 ============
+/**
+ * 初始化滚动动画观察器
+ */
+const initScrollAnimation = () => {
+	const observerOptions = {
+		threshold: 0,
+		rootMargin: '0px 0px 150px 0px'  // 提前150px触发动画
+	}
+	
+	const observer = new IntersectionObserver((entries) => {
+		entries.forEach(entry => {
+			if (entry.isIntersecting) {
+				entry.target.classList.add('visible')
+			}
+		})
+	}, observerOptions)
+	
+	// 观察所有需要动画的元素
+	const animateElements = document.querySelectorAll('.animate-on-scroll')
+	animateElements.forEach(el => observer.observe(el))
+}
+
+// ============ 生命周期 ============
+onMounted(() => {
+	// 初始化滚动动画
+	setTimeout(() => {
+		initScrollAnimation()
+	}, 100)
+})
 </script>
 
 <style lang="scss" scoped>
@@ -150,6 +182,19 @@ const content = {
 	line-height: 1.8;
 	color: #666666;
 	padding: 2rem 3rem;
+}
+
+// ============ 滚动动画效果 ============
+.animate-on-scroll {
+	opacity: 0;
+	transform: translateY(50px) scale(0.95);
+	transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+	            transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+	
+	&.visible {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
 }
 
 // ============ 页脚 ============

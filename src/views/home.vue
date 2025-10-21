@@ -22,12 +22,12 @@
 		</div>
 
 		<!-- 产品展示区 -->
-		<div class="home-part" :style="{ backgroundImage: `url(${images.home1})` }"></div>
+		<div class="home-part animate-on-scroll" :style="{ backgroundImage: `url(${images.home1})` }"></div>
 
 		<!-- 适用人群区域 -->
 		<div class="applicable-population">
 			<!-- 标题区 -->
-			<div class="section-header top-people">
+			<div class="section-header top-people animate-on-scroll">
 				<div class="header-content">
 					<span class="title">适用人群</span>
 					<span class="description description-text">口感消新、居冢必苗，老人孩子都发喝</span>
@@ -35,7 +35,7 @@
 			</div>
 
 			<!-- 人群分类卡片 -->
-			<div class="people-category">
+			<div class="people-category animate-on-scroll">
 				<div 
 					v-for="(category, index) in peopleCategories" 
 					:key="index" 
@@ -52,10 +52,10 @@
 			</div>
 
 			<!-- 沙滩场景图 -->
-			<div class="beach-view" :style="{ backgroundImage: `url(${images.home2})` }"></div>
+			<div class="beach-view animate-on-scroll" :style="{ backgroundImage: `url(${images.home2})` }"></div>
 
 			<!-- 健康分类区域 -->
-			<div class="healthy-view">
+			<div class="healthy-view animate-on-scroll">
 				<!-- 健康区标题 -->
 				<div class="section-header healthy-top-people">
 					<div class="header-content">
@@ -69,7 +69,7 @@
 				</div>
 
 				<!-- 健康分类卡片 -->
-				<div class="healthy-category">
+				<div class="healthy-category animate-on-scroll">
 					<div 
 						v-for="(category, index) in healthyCategories" 
 						:key="index" 
@@ -97,7 +97,7 @@
 </template>
 
 <script setup>
-import { ref, onBeforeUnmount } from 'vue'
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 import Footer from '@/components/footer/index.vue'
 import { getImageUrl } from '@/constants'
 
@@ -207,7 +207,37 @@ const selectHealthy = (index) => {
 	selectedHealthyIndex.value = index
 }
 
+// ============ 滚动动画 ============
+/**
+ * 初始化滚动动画观察器
+ */
+const initScrollAnimation = () => {
+	const observerOptions = {
+		threshold: 0,
+		rootMargin: '0px 0px 150px 0px'  // 提前150px触发动画
+	}
+	
+	const observer = new IntersectionObserver((entries) => {
+		entries.forEach(entry => {
+			if (entry.isIntersecting) {
+				entry.target.classList.add('visible')
+			}
+		})
+	}, observerOptions)
+	
+	// 观察所有需要动画的元素
+	const animateElements = document.querySelectorAll('.animate-on-scroll')
+	animateElements.forEach(el => observer.observe(el))
+}
+
 // ============ 生命周期 ============
+onMounted(() => {
+	// 初始化滚动动画
+	setTimeout(() => {
+		initScrollAnimation()
+	}, 100)
+})
+
 // 组件卸载时清理定时器，防止内存泄漏
 onBeforeUnmount(() => {
 	if (clickTimer) {
@@ -532,6 +562,30 @@ onBeforeUnmount(() => {
 	overflow: hidden;
 	text-overflow: ellipsis;
 	display: block;
+}
+
+// ============ 滚动动画效果 ============
+.animate-on-scroll {
+	opacity: 0;
+	transform: translateY(50px) scale(0.95);
+	transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+	            transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+	
+	&.visible {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+// 特殊处理：.healthy-view 需要保持 translateX(-50%) 居中定位
+.healthy-view.animate-on-scroll {
+	opacity: 0;
+	transform: translateX(-50%) translateY(50px) scale(0.95);
+	
+	&.visible {
+		opacity: 1;
+		transform: translateX(-50%) translateY(0) scale(1);
+	}
 }
 
 // ============ 页脚 ============

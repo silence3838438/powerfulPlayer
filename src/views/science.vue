@@ -6,7 +6,7 @@
 				<p class="science-subtitle" v-html="data.scienceContent.subtitle"></p>
 			</div>
 		</div>
-		<div class="science-pictures">
+		<div class="science-pictures animate-on-scroll">
 			<div v-for="(picture, index) in data.sciencePictures" :key="picture.id" 
 				class="science-picture-item" 
 				:class="{ 'selected': data.selectedVideoIndex === index, 'unselected': data.selectedVideoIndex !== index }">
@@ -48,14 +48,14 @@
 			id="video-player-section"
 		/>
 		<div class="video-description" v-if="data.selectedVideoIndex === 0">
-			<p class="description-text" v-html="data.scienceContent.videoDescription"></p>
+			<p class="description-text animate-on-scroll" v-html="data.scienceContent.videoDescription"></p>
 		</div>
-		<div class="divider-line">
+		<div class="divider-line animate-on-scroll">
 			<div class="more-videos-btn">
 				<span class="more-videos-text" v-html="data.scienceContent.moreVideosText"></span>
 			</div>
 		</div>
-		<div class="video-grid">
+		<div class="video-grid animate-on-scroll">
 			<div v-for="(video, index) in data.filteredVideoList.slice(data.currentPage * 9, data.currentPage * 9 + 9)" :key="video.id" class="video-item" @click="selectVideo(video)">
 				<div class="video-cover">
 					<img :src="video.cover" :alt="video.title" class="cover-image" />
@@ -839,10 +839,38 @@
 		}, 2000)
 	}
 
+	// ============ 滚动动画 ============
+	/**
+	 * 初始化滚动动画观察器
+	 */
+	const initScrollAnimation = () => {
+		const observerOptions = {
+			threshold: 0,
+			rootMargin: '0px 0px 150px 0px'  // 提前150px触发动画
+		}
+		
+		const observer = new IntersectionObserver((entries) => {
+			entries.forEach(entry => {
+				if (entry.isIntersecting) {
+					entry.target.classList.add('visible')
+				}
+			})
+		}, observerOptions)
+		
+		// 观察所有需要动画的元素
+		const animateElements = document.querySelectorAll('.animate-on-scroll')
+		animateElements.forEach(el => observer.observe(el))
+	}
+
 	// 初始化
 	onMounted(() => {
 		// 检查URL参数并选择对应分类
 		checkUrlParams()
+		
+		// 初始化滚动动画
+		setTimeout(() => {
+			initScrollAnimation()
+		}, 100)
 	})
 </script>
 
@@ -1127,6 +1155,19 @@
 
 	.description-text:last-child {
 		margin-bottom: 0;
+	}
+
+	// ============ 滚动动画效果 ============
+	.animate-on-scroll {
+		opacity: 0;
+		transform: translateY(50px) scale(0.95);
+		transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+		            transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+		
+		&.visible {
+			opacity: 1;
+			transform: translateY(0) scale(1);
+		}
 	}
 
 	.divider-line {

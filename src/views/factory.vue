@@ -28,8 +28,8 @@
 			<div class="tab-content">
 				<!-- 工厂介绍 -->
 				<div v-if="activeTab === 0" class="content-item">
-					<p v-html="factoryContent.tab0.mainText"></p>
-					<div class="company-picture">
+					<p class="animate-on-scroll" v-html="factoryContent.tab0.mainText"></p>
+					<div class="company-picture animate-on-scroll">
 						<div 
 							v-for="picture in companyPictures" 
 							:key="picture.id" 
@@ -46,17 +46,17 @@
 								<img :src="icon.src" :alt="icon.alt" class="icon-image" />
 							</div>
 						</div>
-						<div class="top-right-title" v-html="factoryContent.tab0.topRightText"></div>
+						<div class="top-right-title animate-on-scroll" v-html="factoryContent.tab0.topRightText"></div>
 					</div>
 					
 					<!-- 资质区域 -->
-					<div class="zizhi-view">
+					<div class="zizhi-view animate-on-scroll">
 						<div class="zizhi-text">
 							<h1 class="zizhi-title" v-html="factoryContent.tab0.zizhiTitle"></h1>
 							<p class="zizhi-subtitle" v-html="factoryContent.tab0.zizhiSubtitle"></p>
 						</div>
 					</div>
-					<div class="zizhi-picture">
+					<div class="zizhi-picture animate-on-scroll">
 						<div 
 							v-for="(picture, index) in ziZhiPictures" 
 							:key="picture.id" 
@@ -71,8 +71,8 @@
 
 				<!-- 种植基地 -->
 				<div v-if="activeTab === 1" class="content-item">
-					<p v-html="factoryContent.tab1.mainText"></p>
-					<div class="company-picture">
+					<p class="animate-on-scroll" v-html="factoryContent.tab1.mainText"></p>
+					<div class="company-picture animate-on-scroll">
 						<div 
 							v-for="picture in zhongZhiPictures" 
 							:key="picture.id" 
@@ -88,16 +88,16 @@
 								<img :src="icon.src" :alt="icon.alt" class="icon-image" />
 							</div>
 						</div>
-						<div class="top-right-title" v-html="factoryContent.tab1.topRightText"></div>
+						<div class="top-right-title animate-on-scroll" v-html="factoryContent.tab1.topRightText"></div>
 					</div>
 					
-					<div class="zizhi-view">
+					<div class="zizhi-view animate-on-scroll">
 						<div class="zizhi-text">
 							<h1 class="zizhi-title" v-html="factoryContent.tab1.zizhiTitle"></h1>
 							<p class="zizhi-subtitle" v-html="factoryContent.tab1.zizhiSubtitle"></p>
 						</div>
 					</div>
-					<div class="zizhi-picture">
+					<div class="zizhi-picture animate-on-scroll">
 						<div 
 							v-for="(picture, index) in ziZhiPictures" 
 							:key="picture.id" 
@@ -112,8 +112,8 @@
 
 				<!-- 企业文化 -->
 				<div v-if="activeTab === 2" class="content-item">
-					<p v-html="factoryContent.tab2.mainText"></p>
-					<div class="company-picture">
+					<p class="animate-on-scroll" v-html="factoryContent.tab2.mainText"></p>
+					<div class="company-picture animate-on-scroll">
 						<div 
 							v-for="picture in culturePictures" 
 							:key="picture.id" 
@@ -129,16 +129,16 @@
 								<img :src="icon.src" :alt="icon.alt" class="icon-image" />
 							</div>
 						</div>
-						<div class="top-right-title" v-html="factoryContent.tab2.topRightText"></div>
+						<div class="top-right-title animate-on-scroll" v-html="factoryContent.tab2.topRightText"></div>
 					</div>
 					
-					<div class="zizhi-view">
+					<div class="zizhi-view animate-on-scroll">
 						<div class="zizhi-text">
 							<h1 class="zizhi-title" v-html="factoryContent.tab2.zizhiTitle"></h1>
 							<p class="zizhi-subtitle" v-html="factoryContent.tab2.zizhiSubtitle"></p>
 						</div>
 					</div>
-					<div class="zizhi-picture">
+					<div class="zizhi-picture animate-on-scroll">
 						<div 
 							v-for="(picture, index) in ziZhiPictures" 
 							:key="picture.id" 
@@ -161,7 +161,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, watch, nextTick, onMounted } from 'vue'
 	import Footer from '@/components/footer/index.vue'
 	import { getImageUrl } from '@/constants'
 	
@@ -269,6 +269,52 @@ const activeTab = ref(0)
 		]
 		return texts[index]
 	}
+
+// ============ 滚动动画 ============
+/**
+ * 初始化滚动动画观察器
+ */
+const initScrollAnimation = () => {
+	const observerOptions = {
+		threshold: 0,
+		rootMargin: '0px 0px 150px 0px'  // 提前150px触发动画
+	}
+	
+	const observer = new IntersectionObserver((entries) => {
+		entries.forEach(entry => {
+			if (entry.isIntersecting) {
+				entry.target.classList.add('visible')
+			}
+		})
+	}, observerOptions)
+	
+	// 观察所有需要动画的元素
+	const animateElements = document.querySelectorAll('.animate-on-scroll')
+	animateElements.forEach(el => observer.observe(el))
+}
+
+// 监听标签切换，重新初始化动画
+watch(activeTab, () => {
+	nextTick(() => {
+		// 重置所有动画元素的状态
+		const animateElements = document.querySelectorAll('.animate-on-scroll')
+		animateElements.forEach(el => {
+			el.classList.remove('visible')
+		})
+		// 重新初始化动画观察器
+		setTimeout(() => {
+			initScrollAnimation()
+		}, 50)
+	})
+})
+
+// ============ 生命周期 ============
+onMounted(() => {
+	// 初始化滚动动画
+	setTimeout(() => {
+		initScrollAnimation()
+	}, 100)
+})
 </script>
 
 <style lang="scss" scoped>
@@ -403,6 +449,19 @@ const activeTab = ref(0)
 		max-width: 800px;
 		margin: 0 auto;
 	}
+
+// ============ 滚动动画效果 ============
+.animate-on-scroll {
+	opacity: 0;
+	transform: translateY(50px) scale(0.95);
+	transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+	            transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+	
+	&.visible {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
 
 // ============ 公司图片展示 ============
 	.company-picture {

@@ -50,22 +50,22 @@
 			<div class="tab-content">
 				<!-- 维生素D2标签 -->
 				<div v-if="activeTab === 0" class="content-item">
-					<p class="paragraph" v-html="productContent.tab0.paragraph1"></p>
+					<p class="paragraph animate-on-scroll" v-html="productContent.tab0.paragraph1"></p>
 					<img :src="images.product2" alt="产品图片" class="content-bg-image" />
-					<p class="paragraph secondary" v-html="productContent.tab0.paragraph2"></p>
+					<p class="paragraph secondary animate-on-scroll" v-html="productContent.tab0.paragraph2"></p>
 				</div>
 
 				<!-- 产品介绍标签 -->
 				<div v-if="activeTab === 1" class="content-item">
-					<p class="paragraph" v-html="productContent.tab1.paragraph1"></p>
+					<p class="paragraph animate-on-scroll" v-html="productContent.tab1.paragraph1"></p>
 					<img :src="images.product3" alt="产品图片" class="content-bg-image" />
 				</div>
 
 				<!-- 适应人群标签 -->
 				<div v-if="activeTab === 2" class="content-item">
-					<p class="paragraph" v-html="productContent.tab2.paragraph1"></p>
+					<p class="paragraph animate-on-scroll" v-html="productContent.tab2.paragraph1"></p>
 					<img :src="images.product3" alt="产品图片" class="content-bg-image" />
-					<p class="paragraph secondary" v-html="productContent.tab2.paragraph2"></p>
+					<p class="paragraph secondary animate-on-scroll" v-html="productContent.tab2.paragraph2"></p>
 				</div>
 			</div>
 		</div>
@@ -78,7 +78,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, onMounted, onUnmounted, watch, nextTick } from 'vue'
 import Footer from '@/components/footer/index.vue'
 import { getImageUrl } from '@/constants'
 
@@ -176,6 +176,44 @@ const handleFullscreenChange = () => {
 	)
 }
 
+// ============ 滚动动画 ============
+/**
+ * 初始化滚动动画观察器
+ */
+const initScrollAnimation = () => {
+	const observerOptions = {
+		threshold: 0,
+		rootMargin: '0px 0px 150px 0px'  // 提前150px触发动画
+	}
+	
+	const observer = new IntersectionObserver((entries) => {
+		entries.forEach(entry => {
+			if (entry.isIntersecting) {
+				entry.target.classList.add('visible')
+			}
+		})
+	}, observerOptions)
+	
+	// 观察所有需要动画的元素
+	const animateElements = document.querySelectorAll('.animate-on-scroll')
+	animateElements.forEach(el => observer.observe(el))
+}
+
+// 监听标签切换，重新初始化动画
+watch(activeTab, () => {
+	nextTick(() => {
+		// 重置所有动画元素的状态
+		const animateElements = document.querySelectorAll('.animate-on-scroll')
+		animateElements.forEach(el => {
+			el.classList.remove('visible')
+		})
+		// 重新初始化动画观察器
+		setTimeout(() => {
+			initScrollAnimation()
+		}, 50)
+	})
+})
+
 // ============ 生命周期 ============
 onMounted(() => {
 	// 添加全屏状态监听
@@ -200,6 +238,11 @@ onMounted(() => {
 			})
 		}
 	}, 500)
+	
+	// 初始化滚动动画
+	setTimeout(() => {
+		initScrollAnimation()
+	}, 100)
 })
 
 onUnmounted(() => {
@@ -260,7 +303,7 @@ onUnmounted(() => {
 }
 
 .product-title {
-	font-size: 1.1rem;
+	font-size: 1.4rem;
 	font-weight: bold;
 	color: #333;
 	margin: 0 0 5px 0;
@@ -268,7 +311,7 @@ onUnmounted(() => {
 }
 
 .product-subtitle {
-	font-size: 0.6rem;
+	font-size: 0.8rem;
 	color: #999;
 	margin: 0;
 }
@@ -288,7 +331,7 @@ onUnmounted(() => {
 	position: relative;
 	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 	transition: all 0.3s ease;
-	margin-top: 1rem;
+	margin-top: 2rem;
 	
 	&.fullscreen {
 		position: fixed;
@@ -349,7 +392,7 @@ onUnmounted(() => {
 .tab-item {
 	padding: 1rem 1.5rem;
 	cursor: pointer;
-	font-size: 0.9rem;
+	font-size: 1.2rem;
 	color: #666;
 	border-bottom: 3px solid transparent;
 	transition: all 0.3s ease;
@@ -393,7 +436,7 @@ onUnmounted(() => {
 	.paragraph {
 		color: #666666;
 		line-height: 1.4rem;
-		font-size: 0.7rem;
+		font-size: 1rem;
 		text-align: center;
 		margin-bottom: 1rem;
 		margin-top: 0.5rem;
@@ -403,6 +446,19 @@ onUnmounted(() => {
 		&.secondary {
 			margin-top: 2rem;
 		}
+	}
+}
+
+// ============ 滚动动画效果 ============
+.animate-on-scroll {
+	opacity: 0;
+	transform: translateY(50px) scale(0.95);
+	transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+	            transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+	
+	&.visible {
+		opacity: 1;
+		transform: translateY(0) scale(1);
 	}
 }
 
