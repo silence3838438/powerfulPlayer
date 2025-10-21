@@ -600,7 +600,7 @@ onBeforeUnmount(() => {
 		}
 		
 		.description {
-			font-size: 0.7rem !important;
+			font-size: 0.9rem !important;
 		}
 	}
 	
@@ -708,7 +708,7 @@ onBeforeUnmount(() => {
 		}
 		
 		.description {
-			font-size: 0.8rem !important;
+			font-size: 0.9rem !important;
 		}
 	}
 	

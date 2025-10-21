@@ -164,11 +164,11 @@
 			{
 				id: 3,
 				src: kepu3,
-				alt: '科普图片3',
-				category: '女性',
-				categoryEn: 'Women',
-				title: '女性',
-				titleEn: 'Woman'
+			alt: '科普图片3',
+			category: '成年人',
+			categoryEn: 'Adults',
+			title: '成年人',
+			titleEn: 'Adults'
 			},
 			{
 				id: 4,
@@ -274,254 +274,173 @@
 				categoryEn: 'Children'
 			},
 			
-			// 孕妇分类 - 9个视频
-			{
-				id: 10,
-				title: '维生素D与孕期健康',
-				titleEn: 'Vitamin D and Pregnancy Health',
-				cover: kepu2,
-				src: dachengVideo,
-				category: '孕妇',
-				categoryEn: 'Pregnant Women'
-			},
-			{
-				id: 11,
-				title: '孕期体重管理',
-				titleEn: 'Pregnancy Weight Management',
-				cover: kepu3,
-				src: dachengVideo,
-				category: '孕妇',
-				categoryEn: 'Pregnant Women'
-			},
-			{
-				id: 12,
-				title: '孕期运动指导',
-				titleEn: 'Pregnancy Exercise Guidance',
-				cover: kepu4,
-				src: dachengVideo,
-				category: '孕妇',
-				categoryEn: 'Pregnant Women'
-			},
-			{
-				id: 13,
-				title: '孕期心理调节',
-				titleEn: 'Pregnancy Psychological Adjustment',
-				cover: kepu1,
-				src: dachengVideo,
-				category: '孕妇',
-				categoryEn: 'Pregnant Women'
-			},
-			{
-				id: 14,
-				title: '孕期睡眠管理',
-				titleEn: 'Pregnancy Sleep Management',
-				cover: kepu2,
-				src: dachengVideo,
-				category: '孕妇',
-				categoryEn: 'Pregnant Women'
-			},
-			{
-				id: 15,
-				title: '孕期用药安全',
-				titleEn: 'Pregnancy Medication Safety',
-				cover: kepu3,
-				src: dachengVideo,
-				category: '孕妇',
-				categoryEn: 'Pregnant Women'
-			},
-			{
-				id: 16,
-				title: '孕期口腔保健',
-				titleEn: 'Pregnancy Oral Health Care',
-				cover: kepu4,
-				src: dachengVideo,
-				category: '孕妇',
-				categoryEn: 'Pregnant Women'
-			},
-			{
-				id: 17,
-				title: '孕期皮肤护理',
-				titleEn: 'Pregnancy Skin Care',
-				cover: kepu1,
-				src: dachengVideo,
-				category: '孕妇',
-				categoryEn: 'Pregnant Women'
-			},
-			{
-				id: 18,
-				title: '孕期环境安全',
-				titleEn: 'Pregnancy Environmental Safety',
-				cover: kepu2,
-				src: dachengVideo,
-				category: '孕妇',
-				categoryEn: 'Pregnant Women'
-			},
+		// 孕妇分类 - 3个视频
+		{
+			id: 10,
+			title: '孕期维生初产妇的"隐形护盾"如何击退子痫危机?',
+			titleEn: 'Vitamin D and Pregnancy Health',
+			cover: getVideoCoverUrl('preganent_cover1.jpg'),
+			src: getVideoUrl('category-pregnant1.mp4'),
+			category: '孕妇',
+			categoryEn: 'Pregnant Women'
+		},
+		{
+			id: 11,
+			title: '维生素D：孕前糖尿病孕妇的围产健康密钥',
+			titleEn: 'Pregnancy Weight Management',
+			cover: getVideoCoverUrl('preganent_cover2.jpg'),
+			src: getVideoUrl('category-pregnant2.mp4'),
+			category: '孕妇',
+			categoryEn: 'Pregnant Women'
+		},
+		{
+			id: 12,
+			title: '维生素D改善孕期胆汁淤积症',
+			titleEn: 'Pregnancy Exercise Guidance',
+			cover: getVideoCoverUrl('preganent_cover3.jpg'),
+			src: getVideoUrl('category-pregnant3.mp4'),
+			category: '孕妇',
+			categoryEn: 'Pregnant Women'
+		},
 			
-			// 女性分类 - 9个视频
-			{
-				id: 19,
-				title: '女性维生素D需求',
-				titleEn: 'Women Vitamin D Requirements',
-				cover: kepu3,
-				src: dachengVideo,
-				category: '女性',
-				categoryEn: 'Women'
-			},
-			{
-				id: 20,
-				title: '女性骨骼健康',
-				titleEn: 'Women Bone Health',
-				cover: kepu4,
-				src: dachengVideo,
-				category: '女性',
-				categoryEn: 'Women'
-			},
-			{
-				id: 21,
-				title: '女性内分泌调节',
-				titleEn: 'Women Endocrine Regulation',
-				cover: kepu1,
-				src: dachengVideo,
-				category: '女性',
-				categoryEn: 'Women'
-			},
-			{
-				id: 22,
-				title: '女性免疫力提升',
-				titleEn: 'Women Immunity Enhancement',
-				cover: kepu2,
-				src: dachengVideo,
-				category: '女性',
-				categoryEn: 'Women'
-			},
-			{
-				id: 23,
-				title: '女性心血管健康',
-				titleEn: 'Women Cardiovascular Health',
-				cover: kepu3,
-				src: dachengVideo,
-				category: '女性',
-				categoryEn: 'Women'
-			},
-			{
-				id: 24,
-				title: '女性皮肤护理',
-				titleEn: 'Women Skin Care',
-				cover: kepu4,
-				src: dachengVideo,
-				category: '女性',
-				categoryEn: 'Women'
-			},
-			{
-				id: 25,
-				title: '女性心理健康',
-				titleEn: 'Women Mental Health',
-				cover: kepu1,
-				src: dachengVideo,
-				category: '女性',
-				categoryEn: 'Women'
-			},
-			{
-				id: 26,
-				title: '女性运动指导',
-				titleEn: 'Women Exercise Guidance',
-				cover: kepu2,
-				src: dachengVideo,
-				category: '女性',
-				categoryEn: 'Women'
-			},
-			{
-				id: 27,
-				title: '女性营养补充',
-				titleEn: 'Women Nutritional Supplementation',
-				cover: kepu3,
-				src: dachengVideo,
-				category: '女性',
-				categoryEn: 'Women'
-			},
+		// 成年人分类 - 11个视频
+		{
+			id: 13,
+			title: '补充维生素D治疗对糖尿病足溃疡患者的影响',
+			titleEn: 'Adults Vitamin D Requirements',
+			cover: getVideoCoverUrl('audit_cover1.jpg'),
+			src: getVideoUrl('category-adult1.mp4'),
+			category: '成年人',
+			categoryEn: 'Adults'
+		},
+		{
+			id: 14,
+			title: '维生素D助力慢性鼻-鼻窦炎治疗',
+			titleEn: 'Adults Bone Health',
+			cover: getVideoCoverUrl('audit_cover2.jpg'),
+			src: getVideoUrl('category-adult2.mp4'),
+			category: '成年人',
+			categoryEn: 'Adults'
+		},
+		{
+			id: 15,
+			title: '维生素D对于卒中后抑郁伴睡眠障碍患者的治疗影响',
+			titleEn: 'Adults Endocrine Regulation',
+			cover: getVideoCoverUrl('audit_cover3.jpg'),
+			src: getVideoUrl('category-adult3.mp4'),
+			category: '成年人',
+			categoryEn: 'Adults'
+		},
+		{
+			id: 16,
+			title: '口服维生素D治疗飞秒激光辅助LASIK术后干眼',
+			titleEn: 'Adults Immunity Enhancement',
+			cover: getVideoCoverUrl('audit_cover4.jpg'),
+			src: getVideoUrl('category-adult4.mp4'),
+			category: '成年人',
+			categoryEn: 'Adults'
+		},
+		{
+			id: 17,
+			title: '维生素D如何帮助改善多囊卵巢综合征（PCOS）?',
+			titleEn: 'Adults Cardiovascular Health',
+			cover: getVideoCoverUrl('audit_cover5.jpg'),
+			src: getVideoUrl('category-adult5.mp4'),
+			category: '成年人',
+			categoryEn: 'Adults'
+		},
+		{
+			id: 18,
+			title: '维生素D联合治疗绝经综合征的疗效',
+			titleEn: 'Adults Skin Care',
+			cover: getVideoCoverUrl('audit_cover6.jpg'),
+			src: getVideoUrl('category-adult6.mp4'),
+			category: '成年人',
+			categoryEn: 'Adults'
+		},
+		{
+			id: 19,
+			title: '联合维生素D治疗——减低子宫肌瘤术后复发的"双剑合璧"',
+			titleEn: 'Adults Mental Health',
+			cover: getVideoCoverUrl('audit_cover7.jpg'),
+			src: getVideoUrl('category-adult7.mp4'),
+			category: '成年人',
+			categoryEn: 'Adults'
+		},
+		{
+			id: 20,
+			title: '维生素D在慢性肾炎治疗中的影响',
+			titleEn: 'Adults Exercise Guidance',
+			cover: getVideoCoverUrl('audit_cover8.jpg'),
+			src: getVideoUrl('category-adult8.mp4'),
+			category: '成年人',
+			categoryEn: 'Adults'
+		},
+		{
+			id: 21,
+			title: '维生素D：慢阻肺患者的"隐形守护者"',
+			titleEn: 'Adults Nutritional Supplementation',
+			cover: getVideoCoverUrl('audit_cover9.jpg'),
+			src: getVideoUrl('category-adult9.mp4'),
+			category: '成年人',
+			categoryEn: 'Adults'
+		},
+		{
+			id: 22,
+			title: '维生素D辅助治疗子宫内膜息肉',
+			titleEn: 'Adults Sleep Management',
+			cover: getVideoCoverUrl('audit_cover10.jpg'),
+			src: getVideoUrl('category-adult10.mp4'),
+			category: '成年人',
+			categoryEn: 'Adults'
+		},
+		{
+			id: 23,
+			title: '维生素D对于不孕患者的"妊娠助力"',
+			titleEn: 'Adults Stress Management',
+			cover: getVideoCoverUrl('audit_cover11.jpg'),
+			src: getVideoUrl('category-adult11.mp4'),
+			category: '成年人',
+			categoryEn: 'Adults'
+		},
 			
-			// 老年分类 - 9个视频
-			{
-				id: 28,
-				title: '老年维生素D补充',
-				titleEn: 'Elderly Vitamin D Supplementation',
-				cover: kepu4,
-				src: dachengVideo,
-				category: '老年',
-				categoryEn: 'Old Age'
-			},
-			{
-				id: 29,
-				title: '老年骨骼健康',
-				titleEn: 'Elderly Bone Health',
-				cover: kepu1,
-				src: dachengVideo,
-				category: '老年',
-				categoryEn: 'Old Age'
-			},
-			{
-				id: 30,
-				title: '老年心血管保健',
-				titleEn: 'Elderly Cardiovascular Care',
-				cover: kepu2,
-				src: dachengVideo,
-				category: '老年',
-				categoryEn: 'Old Age'
-			},
-			{
-				id: 31,
-				title: '老年认知功能',
-				titleEn: 'Elderly Cognitive Function',
-				cover: kepu3,
-				src: dachengVideo,
-				category: '老年',
-				categoryEn: 'Old Age'
-			},
-			{
-				id: 32,
-				title: '老年免疫力维护',
-				titleEn: 'Elderly Immunity Maintenance',
-				cover: kepu4,
-				src: dachengVideo,
-				category: '老年',
-				categoryEn: 'Old Age'
-			},
-			{
-				id: 33,
-				title: '老年营养需求',
-				titleEn: 'Elderly Nutritional Needs',
-				cover: kepu1,
-				src: dachengVideo,
-				category: '老年',
-				categoryEn: 'Old Age'
-			},
-			{
-				id: 34,
-				title: '老年运动康复',
-				titleEn: 'Elderly Exercise Rehabilitation',
-				cover: kepu2,
-				src: dachengVideo,
-				category: '老年',
-				categoryEn: 'Old Age'
-			},
-			{
-				id: 35,
-				title: '老年睡眠质量',
-				titleEn: 'Elderly Sleep Quality',
-				cover: kepu3,
-				src: dachengVideo,
-				category: '老年',
-				categoryEn: 'Old Age'
-			},
-			{
-				id: 36,
-				title: '老年心理健康',
-				titleEn: 'Elderly Mental Health',
-				cover: kepu4,
-				src: dachengVideo,
-				category: '老年',
-				categoryEn: 'Old Age'
-			}
+		// 老年分类 - 4个视频
+		{
+			id: 24,
+			title: '维生素D联合益生菌治疗老年痴呆',
+			titleEn: 'Elderly Vitamin D Supplementation',
+			cover: getVideoCoverUrl('oldman_cover1.jpg'),
+			src: getVideoUrl('category-oldMan1.mp4'),
+			category: '老年',
+			categoryEn: 'Old Age'
+		},
+		{
+			id: 25,
+			title: '补充维生素D对支气管扩张患者的影响',
+			titleEn: 'Elderly Bone Health',
+			cover: getVideoCoverUrl('oldman_cover2.jpg'),
+			src: getVideoUrl('category-oldMan2.mp4'),
+			category: '老年',
+			categoryEn: 'Old Age'
+		},
+		{
+			id: 26,
+			title: '维生素D：腹泻型肠易激综合征的"隐形守护者"',
+			titleEn: 'Elderly Cardiovascular Care',
+			cover: getVideoCoverUrl('oldman_cover3.jpg'),
+			src: getVideoUrl('category-oldMan3.mp4'),
+			category: '老年',
+			categoryEn: 'Old Age'
+		},
+		{
+			id: 27,
+			title: '维生素Ｄ对老年慢性肌肉骨骼疼痛患者抑郁症状的影响',
+			titleEn: 'Elderly Cognitive Function',
+			cover: getVideoCoverUrl('oldman_cover4.jpg'),
+			src: getVideoUrl('category-oldMan4.mp4'),
+			category: '老年',
+			categoryEn: 'Old Age'
+		}
 		],
 		// 视频播放相关数据
 		isPlaying: false,
@@ -656,23 +575,30 @@
 		// 显示二维码
 		data.showQRCode = true
 		
-		// 默认选中第一个视频，但不自动播放
-		if (data.filteredVideoList.length > 0) {
-			const firstVideo = data.filteredVideoList[0]
-			data.currentVideo = firstVideo.src
-			data.currentVideoTitle = firstVideo.title
-			data.currentCategory = firstVideo.category
-			data.currentCategoryEn = firstVideo.categoryEn
-			data.currentVideoTitleDisplay = firstVideo.title
-			data.currentVideoTitleEn = firstVideo.titleEn
-			data.currentVideoIndex = 0
-		} else {
-			// 如果没有视频，清空当前视频
-			data.currentVideo = ''
-			data.currentVideoTitle = ''
-			data.currentVideoIndex = -1
+	// 默认选中第一个视频，但不自动播放
+	if (data.filteredVideoList.length > 0) {
+		const firstVideo = data.filteredVideoList[0]
+		data.currentVideo = firstVideo.src
+		data.currentVideoTitle = firstVideo.title
+		data.currentVideoCover = firstVideo.cover
+		data.currentCategory = firstVideo.category
+		data.currentCategoryEn = firstVideo.categoryEn
+		data.currentVideoTitleDisplay = firstVideo.title
+		data.currentVideoTitleEn = firstVideo.titleEn
+		data.currentVideoIndex = 0
+		
+		// 加载视频但不播放
+		if (videoPlayerRef.value) {
+			videoPlayerRef.value.load()
 		}
+	} else {
+		// 如果没有视频，清空当前视频
+		data.currentVideo = ''
+		data.currentVideoTitle = ''
+		data.currentVideoCover = ''
+		data.currentVideoIndex = -1
 	}
+}
 
 	// 播放第一个视频
 	const playFirstVideo = () => {
@@ -747,13 +673,30 @@
 		console.log('选择视频:', video.title)
 		switchVideo(video)
 		
-		// 滚动到视频播放区域
+		// 滚动到视频播放区域，但不遮挡菜单栏
 		setTimeout(() => {
 			const videoPlayerElement = document.getElementById('video-player-section')
-			if (videoPlayerElement) {
-				videoPlayerElement.scrollIntoView({ 
-					behavior: 'smooth', 
-					block: 'center' 
+			const scrollContainer = document.querySelector('.el-main')
+			
+			if (videoPlayerElement && scrollContainer) {
+				const isMobile = window.innerWidth <= 768
+				const headerHeight = 60 // 菜单栏高度
+				const extraOffset = isMobile ? 20 : 30 // 额外偏移量
+				
+				// 计算视频播放器的位置
+				const playerRect = videoPlayerElement.getBoundingClientRect()
+				const containerRect = scrollContainer.getBoundingClientRect()
+				
+				// 视频播放器在滚动容器内的绝对位置
+				const playerAbsoluteTop = scrollContainer.scrollTop + (playerRect.top - containerRect.top)
+				
+				// 目标位置 = 视频播放器位置 - 菜单栏高度 - 额外偏移量
+				const targetScroll = Math.max(0, playerAbsoluteTop - headerHeight - extraOffset)
+				
+				// 平滑滚动到目标位置
+				scrollContainer.scrollTo({
+					top: targetScroll,
+					behavior: 'smooth'
 				})
 			}
 		}, 200) // 延迟200ms确保视频切换完成
@@ -1314,7 +1257,7 @@
 	}
 
 	.index-item:active {
-		transform: scale(1.02);
+		transform: scale(1.15) !important;
 	}
 
 	.index-item.active {
@@ -1581,7 +1524,7 @@
 		align-items: center;
 		justify-content: flex-start;
 		padding: 0.1rem 1rem;
-		background: rgba(0, 0, 0, 0.8);
+		background: transparent;
 		gap: 0.4rem;
 		position: relative;
 		width: 100%;
@@ -1786,10 +1729,10 @@
 			background: transparent;
 		}
 		
-		.video-container {
-			margin: 0 1rem;
-			background: #fff;
-		}
+	.video-container {
+		margin: 0 1rem;
+		background: transparent;
+	}
 		
 		.video-content {
 			height: 800px;
@@ -1984,10 +1927,10 @@
 			background: transparent;
 		}
 		
-		.video-container {
-			margin: 0 1rem;
-			background: #fff;
-		}
+	.video-container {
+		margin: 0 1rem;
+		background: transparent;
+	}
 		
 		.video-content {
 			height: 900px;
@@ -2451,12 +2394,12 @@
 		.video-grid {
 			grid-template-columns: repeat(3, 1fr);
 			gap: 0.5rem;
-			margin: 2.5rem 2rem !important;
+			margin: 2.5rem 2rem 1rem 2rem !important;
 		}
 
 		// 视频索引指示器 - 768px
 		.video-index-indicator {
-			margin: 1.5rem 0;
+			margin: 0 0;
 			gap: 1rem;
 		}
 
@@ -2470,19 +2413,22 @@
 			gap: 0.6rem;
 		}
 
-		.index-item {
-			width: 14px;
-			height: 14px;
-			background-color: #6EBA44;
-			font-size: 8px;
-		}
+	.index-item {
+		width: 17px;
+		height: 17px;
+		background-color: #6EBA44;
+		font-size: 10px;
+		-webkit-tap-highlight-color: transparent;
+		touch-action: manipulation;
+	}
 
-		.index-item.active {
-			transform: scale(1.2);
-			font-size: 6px;
-			width: 12px;
-			height: 12px;
-		}
+	.index-item:active {
+		transform: scale(1.15) !important;
+	}
+
+	.index-item.active {
+		transform: scale(1.2) !important;
+	}
 
 		.video-cover {
 			height: 80px;
@@ -2515,25 +2461,31 @@
 			height: 24px;
 		}
 
-		.video-content {
-			height: 150px;
-		}
+	.video-container {
+		background: #fff !important;
+		padding-bottom: 0 !important;
+	}
 
-		.video-header {
-			padding: 0.6rem 1.5rem;
-		}
+	.video-content {
+		height: 150px;
+	}
+
+	.video-header {
+		padding: 0.6rem 1.5rem;
+	}
 
 		.video-title {
 			font-size: 0.6rem;
 		}
 
-		.video-controls-bottom {
-			padding: 0.1rem 1rem;
-			gap: 0.4rem;
-			background: rgba(0, 0, 0, 0.8);
-			position: relative;
-			width: 100%;
-		}
+	.video-controls-bottom {
+		padding: 0.1rem 1rem;
+		gap: 0.4rem;
+		background: transparent;
+		position: relative;
+		width: 100%;
+		margin-top: 0.5rem;
+	}
 
 		.progress-bar {
 			height: 2px;
@@ -2864,19 +2816,22 @@
 			gap: 0.5rem;
 		}
 
-		.index-item {
-			width: 16px;
-			height: 16px;
-			background-color: #6EBA44;
-			font-size: 9px;
-		}
+	.index-item {
+		width: 16px;
+		height: 16px;
+		background-color: #6EBA44;
+		font-size: 9px;
+		-webkit-tap-highlight-color: transparent;
+		touch-action: manipulation;
+	}
 
-		.index-item.active {
-			transform: scale(1.2);
-			font-size: 7px;
-			width: 13px;
-			height: 13px;
-		}
+	.index-item:active {
+		transform: scale(1.15) !important;
+	}
+
+	.index-item.active {
+		transform: scale(1.2) !important;
+	}
 
 		.video-cover {
 			height: 70px;
@@ -2901,25 +2856,31 @@
 			height: 20px;
 		}
 
-		.video-content {
-			height: 180px;
-		}
+	.video-container {
+		background: #fff !important;
+		padding-bottom: 0 !important;
+	}
 
-		.video-header {
-			padding: 0.6rem 1rem;
-		}
+	.video-content {
+		height: 180px;
+	}
+
+	.video-header {
+		padding: 0.6rem 1rem;
+	}
 
 		.video-title {
 			font-size: 0.7rem;
 		}
 
-		.video-controls-bottom {
-			padding: 0.5rem 0.6rem;
-			gap: 0.2rem;
-			background-color: transparent;
-			position: relative;
-			width: 100%;
-		}
+	.video-controls-bottom {
+		padding: 0.5rem 0.6rem;
+		gap: 0.2rem;
+		background-color: transparent;
+		position: relative;
+		width: 100%;
+		margin-top: 0.5rem;
+	}
 
 		.progress-container {
 			flex: 1;
