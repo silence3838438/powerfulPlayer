@@ -2619,7 +2619,7 @@
 		
 		/* 强制手机端更多相关视频字体大小 */
 		.science-container .divider-line .more-videos-btn .more-videos-text {
-			font-size: 0.8rem !important;
+			font-size: 0.75rem !important;
 		}
 
 	}
@@ -2777,7 +2777,7 @@
 		}
 
 		.more-videos-btn .more-videos-text {
-			font-size: 0.8rem !important;
+			font-size: 0.75rem !important;
 			color: rgba(255, 255, 255, 0.8);
 			text-align: center;
 			display: flex;
