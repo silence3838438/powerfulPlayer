@@ -47,7 +47,7 @@
 			ref="videoPlayerRef"
 			id="video-player-section"
 		/>
-		<div class="video-description">
+		<div class="video-description" v-if="data.selectedVideoIndex === 0">
 			<p class="description-text" v-html="data.scienceContent.videoDescription"></p>
 		</div>
 		<div class="divider-line">
