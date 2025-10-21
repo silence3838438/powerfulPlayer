@@ -673,30 +673,17 @@
 		console.log('选择视频:', video.title)
 		switchVideo(video)
 		
-		// 滚动到视频播放区域，但不遮挡菜单栏
+		// 滚动到视频播放区域
 		setTimeout(() => {
 			const videoPlayerElement = document.getElementById('video-player-section')
-			const scrollContainer = document.querySelector('.el-main')
-			
-			if (videoPlayerElement && scrollContainer) {
+			if (videoPlayerElement) {
 				const isMobile = window.innerWidth <= 768
-				const headerHeight = 60 // 菜单栏高度
-				const extraOffset = isMobile ? 20 : 30 // 额外偏移量
 				
-				// 计算视频播放器的位置
-				const playerRect = videoPlayerElement.getBoundingClientRect()
-				const containerRect = scrollContainer.getBoundingClientRect()
-				
-				// 视频播放器在滚动容器内的绝对位置
-				const playerAbsoluteTop = scrollContainer.scrollTop + (playerRect.top - containerRect.top)
-				
-				// 目标位置 = 视频播放器位置 - 菜单栏高度 - 额外偏移量
-				const targetScroll = Math.max(0, playerAbsoluteTop - headerHeight - extraOffset)
-				
-				// 平滑滚动到目标位置
-				scrollContainer.scrollTo({
-					top: targetScroll,
-					behavior: 'smooth'
+				// 移动端：滚动到中间位置
+				// PC端：滚动到起始位置（避免遮挡菜单栏）
+				videoPlayerElement.scrollIntoView({ 
+					behavior: 'smooth', 
+					block: 'center'
 				})
 			}
 		}, 200) // 延迟200ms确保视频切换完成
@@ -979,6 +966,7 @@
 		width: 100%;
 		max-width: 900px;
 		flex-shrink: 0;
+
 	}
 
 	.video-category-section {
@@ -2394,7 +2382,11 @@
 		.video-grid {
 			grid-template-columns: repeat(3, 1fr);
 			gap: 0.5rem;
-			margin: 2.5rem 2rem 1rem 2rem !important;
+			margin: 2.5rem auto 1rem auto !important;
+			padding: 0 1rem;
+			width: calc(100vw - 2.5rem) !important;
+			max-width: 100vw !important;
+			box-sizing: border-box;
 		}
 
 		// 视频索引指示器 - 768px
@@ -2413,22 +2405,22 @@
 			gap: 0.6rem;
 		}
 
-	.index-item {
-		width: 17px;
-		height: 17px;
-		background-color: #6EBA44;
-		font-size: 10px;
-		-webkit-tap-highlight-color: transparent;
-		touch-action: manipulation;
-	}
+		.index-item {
+			width: 17px;
+			height: 17px;
+			background-color: #6EBA44;
+			font-size: 10px;
+			-webkit-tap-highlight-color: transparent;
+			touch-action: manipulation;
+		}
 
-	.index-item:active {
-		transform: scale(1.15) !important;
-	}
+		.index-item:active {
+			transform: scale(1.15) !important;
+		}
 
-	.index-item.active {
-		transform: scale(1.2) !important;
-	}
+		.index-item.active {
+			transform: scale(1.2) !important;
+		}
 
 		.video-cover {
 			height: 80px;
@@ -2446,10 +2438,10 @@
 			overflow: hidden;
 		}
 
-		.video-title-item {
-			font-size: 0.65rem !important;
-			color: #9D9D9D;
-		}
+	.video-title-item {
+		font-size: 0.65rem !important;
+		color: #9D9D9D;
+	}
 
 		.play-icon-overlay {
 			width: 30px;
@@ -2461,31 +2453,31 @@
 			height: 24px;
 		}
 
-	.video-container {
-		background: #fff !important;
-		padding-bottom: 0 !important;
-	}
+		.video-container {
+			background: #fff !important;
+			padding-bottom: 0 !important;
+		}
 
-	.video-content {
-		height: 150px;
-	}
+		.video-content {
+			height: 150px;
+		}
 
-	.video-header {
-		padding: 0.6rem 1.5rem;
-	}
+		.video-header {
+			padding: 0.6rem 1.5rem;
+		}
 
 		.video-title {
 			font-size: 0.6rem;
 		}
 
-	.video-controls-bottom {
-		padding: 0.1rem 1rem;
-		gap: 0.4rem;
-		background: transparent;
-		position: relative;
-		width: 100%;
-		margin-top: 0.5rem;
-	}
+		.video-controls-bottom {
+			padding: 0.1rem 1rem;
+			gap: 0.4rem;
+			background: transparent;
+			position: relative;
+			width: 100%;
+			margin-top: 0.5rem;
+		}
 
 		.progress-bar {
 			height: 2px;
@@ -2540,7 +2532,7 @@
 
 		// 二维码区域样式 - 720px
 		.qr-code-section {
-			margin: 2rem 1rem -0.5rem 1rem;
+			margin: 2rem 1rem 3rem 1rem !important;
 			display: flex;
 			justify-content: center;
 		}
@@ -2797,7 +2789,11 @@
 		.video-grid {
 			grid-template-columns: repeat(3, 1fr);
 			gap: 0.4rem;
-			margin: 1.5rem 2rem;
+			margin: 1.5rem auto !important;
+			padding: 0 1rem;
+			width: 100vw !important;
+			max-width: 100vw !important;
+			box-sizing: border-box;
 		}
 
 		// 视频索引指示器 - 480px
@@ -2816,22 +2812,22 @@
 			gap: 0.5rem;
 		}
 
-	.index-item {
-		width: 16px;
-		height: 16px;
-		background-color: #6EBA44;
-		font-size: 9px;
-		-webkit-tap-highlight-color: transparent;
-		touch-action: manipulation;
-	}
+		.index-item {
+			width: 16px;
+			height: 16px;
+			background-color: #6EBA44;
+			font-size: 9px;
+			-webkit-tap-highlight-color: transparent;
+			touch-action: manipulation;
+		}
 
-	.index-item:active {
-		transform: scale(1.15) !important;
-	}
+		.index-item:active {
+			transform: scale(1.15) !important;
+		}
 
-	.index-item.active {
-		transform: scale(1.2) !important;
-	}
+		.index-item.active {
+			transform: scale(1.2) !important;
+		}
 
 		.video-cover {
 			height: 70px;
@@ -2842,7 +2838,7 @@
 		}
 
 		.video-title-item {
-			font-size: 0.8rem !important;
+			font-size: 0.65rem !important;
 			color: #9D9D9D;
 		}
 
@@ -2856,31 +2852,31 @@
 			height: 20px;
 		}
 
-	.video-container {
-		background: #fff !important;
-		padding-bottom: 0 !important;
-	}
+		.video-container {
+			background: #fff !important;
+			padding-bottom: 0 !important;
+		}
 
-	.video-content {
-		height: 180px;
-	}
+		.video-content {
+			height: 180px;
+		}
 
-	.video-header {
-		padding: 0.6rem 1rem;
-	}
+		.video-header {
+			padding: 0.6rem 1rem;
+		}
 
 		.video-title {
 			font-size: 0.7rem;
 		}
 
-	.video-controls-bottom {
-		padding: 0.5rem 0.6rem;
-		gap: 0.2rem;
-		background-color: transparent;
-		position: relative;
-		width: 100%;
-		margin-top: 0.5rem;
-	}
+		.video-controls-bottom {
+			padding: 0.5rem 0.6rem;
+			gap: 0.2rem;
+			background-color: transparent;
+			position: relative;
+			width: 100%;
+			margin-top: 0.5rem;
+		}
 
 		.progress-container {
 			flex: 1;
@@ -2947,7 +2943,7 @@
 
 		// 二维码区域样式 - 480px
 		.qr-code-section {
-			margin: 1.5rem 0.5rem -0.3rem 0.5rem;
+			margin: 1.5rem 0.5rem 3rem 0.5rem !important;
 			display: flex;
 			justify-content: center;
 		}

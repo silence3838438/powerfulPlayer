@@ -21,7 +21,7 @@
                     </div>
                     <div class="info-item">
                         <span class="info-label">联系邮箱:</span>
-                        <span class="info-value" @click="sendEmail">hdkc@heath-wall.com</span>
+                        <span class="info-value" @click="sendEmail">dacheng@heath-wall.com</span>
                     </div>
                     <div class="info-item address-item">
                         <span class="info-label">公司地址:</span>

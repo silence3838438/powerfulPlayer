@@ -41,7 +41,7 @@ const data = reactive({
         { index: '2', title: '产品' },
         { index: '3', title: '工厂' },
         { index: '4', title: '大成科普' },
-        { index: '5', title: '关于华大康成' }
+        { index: '5', title: '关于我们' }
     ]
 })
 const activeIndex = ref('1')
