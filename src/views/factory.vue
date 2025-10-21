@@ -1,7 +1,7 @@
 <template>
 	<div class="factory-container">
 		<!-- 顶部工厂背景和标题 -->
-		<div class="factory-bg" :style="{ backgroundImage: `url(${images.productBg})` }">
+		<div class="factory-bg animate-on-scroll" :style="{ backgroundImage: `url(${images.productBg})` }">
 			<div class="factory-text">
 				<h1 class="factory-title">了解工厂</h1>
 				<p class="factory-subtitle">UNDERSTAND THE FACTORY</p>
@@ -12,7 +12,7 @@
 		<!-- 工厂内容标签页 -->
 		<div class="factory-table">
 			<!-- 标签导航 -->
-			<div class="tab-container">
+			<div class="tab-container animate-on-scroll">
 				<div 
 					v-for="(tab, index) in tabs" 
 					:key="index" 
