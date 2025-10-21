@@ -2053,7 +2053,7 @@
 		}
 		
 		.qr-code-tip {
-			margin-top: 1rem;
+			margin-top: 1rem !important;
 			text-align: center;
 		}
 		
