@@ -162,9 +162,9 @@
 
 <script setup>
 import { ref } from 'vue'
-import Footer from '@/components/footer/index.vue'
-import { getImageUrl } from '@/constants'
-
+	import Footer from '@/components/footer/index.vue'
+	import { getImageUrl } from '@/constants'
+	
 // ============ 图片资源 ============
 const images = {
 	factory1: getImageUrl('knowCompany.png'),
@@ -229,46 +229,46 @@ const ziZhiPictures = [
 
 // ============ 工厂内容数据 ============
 const factoryContent = {
-	tab0: {
-		mainText: '华大康成与浙江金佛手生物医药科技有限公司达成长期生产合作协议，工厂坐落于金华，是国内种植面积最大的地栽无公害金佛手种植示范基地，基地环境得天独厚，空气清新，水源纯净，为金佛手的生长营造了理想的环境。200余亩的种植面积，彰显了公司的规模与实力。基地完全依照GAP标准化管理，从土壤养护到果实采摘，每一个环节都严格把控，确保了金佛手的绿色、无污染品质。',
-		topRightText: '金佛手生物医药以金佛手为媒，融合自然与科技，致力为大众带来健康福祉。<br>未来，金佛手生物医药秉持"以匠心做真品，用诚信闯天下"的经营理念，<br>个断开拍进取，为生物医约行业及健康产业页献力量',
-		zizhiTitle: '公司资质',
-		zizhiSubtitle: 'COMPANY QULIFICATION'
-	},
-	tab1: {
-		mainText: '公司不仅有优质种植基地，还配备全国领先的生产加工设备，厂房面积近3.5万平方米。<br>完善配套设施与完整质量检测体系确保产品品质卓越，从原材料精心挑选到生产过程严格把控，金佛手生物医药以高标准要求自己，总投资超一亿元，只为提供最优质产品。',
-		topRightText: '华大康成种植基地以现代化农业技术为支撑，融合传统种植智慧与现代科技，致力为消费者提供优质农产品。<br>未来，华大康成种植基地秉持"绿色种植，品质为先"的发展理念，<br>持续创新种植技术，为农业现代化和食品安全贡献重要力量',
-		zizhiTitle: '公司资质',
-		zizhiSubtitle: 'COMPANY QULIFICATION'
-	},
-	tab2: {
-		mainText: '金佛手生物医药以"诚信为本，品质至上"为核心价值观，践行在原材料选取和生产细节中，深知诚信待客户、以高品质产品回报社会赢得认可与信赖。<br>"创新进取，追求卓越"，专业研发团队与知名科研机构和高校合作，挖掘金佛手食用及药用价值，从普通食品、功能食品、保健食品、日化品及化妆品，凝聚着对健康的执着追求与创新努力。',
-		topRightText: '金佛手生物医药以金佛手为媒，融合自然与科技，致力为大众带来健康福祉。<br>未来，金佛手生物医药秉持"以匠心做真品，用诚信闯天下"的经营理念，<br>个断开拍进取，为生物医约行业及健康产业页献力量',
-		zizhiTitle: '公司资质',
-		zizhiSubtitle: 'COMPANY QULIFICATION'
-	}
-}
+			tab0: {
+				mainText: '华大康成与浙江金佛手生物医药科技有限公司达成长期生产合作协议，工厂坐落于金华，是国内种植面积最大的地栽无公害金佛手种植示范基地，基地环境得天独厚，空气清新，水源纯净，为金佛手的生长营造了理想的环境。200余亩的种植面积，彰显了公司的规模与实力。基地完全依照GAP标准化管理，从土壤养护到果实采摘，每一个环节都严格把控，确保了金佛手的绿色、无污染品质。',
+				topRightText: '金佛手生物医药以金佛手为媒，融合自然与科技，致力为大众带来健康福祉。<br>未来，金佛手生物医药秉持"以匠心做真品，用诚信闯天下"的经营理念，<br>个断开拍进取，为生物医约行业及健康产业页献力量',
+				zizhiTitle: '公司资质',
+				zizhiSubtitle: 'COMPANY QULIFICATION'
+			},
+			tab1: {
+				mainText: '公司不仅有优质种植基地，还配备全国领先的生产加工设备，厂房面积近3.5万平方米。<br>完善配套设施与完整质量检测体系确保产品品质卓越，从原材料精心挑选到生产过程严格把控，金佛手生物医药以高标准要求自己，总投资超一亿元，只为提供最优质产品。',
+				topRightText: '华大康成种植基地以现代化农业技术为支撑，融合传统种植智慧与现代科技，致力为消费者提供优质农产品。<br>未来，华大康成种植基地秉持"绿色种植，品质为先"的发展理念，<br>持续创新种植技术，为农业现代化和食品安全贡献重要力量',
+				zizhiTitle: '公司资质',
+				zizhiSubtitle: 'COMPANY QULIFICATION'
+			},
+			tab2: {
+				mainText: '金佛手生物医药以"诚信为本，品质至上"为核心价值观，践行在原材料选取和生产细节中，深知诚信待客户、以高品质产品回报社会赢得认可与信赖。<br>"创新进取，追求卓越"，专业研发团队与知名科研机构和高校合作，挖掘金佛手食用及药用价值，从普通食品、功能食品、保健食品、日化品及化妆品，凝聚着对健康的执着追求与创新努力。',
+				topRightText: '金佛手生物医药以金佛手为媒，融合自然与科技，致力为大众带来健康福祉。<br>未来，金佛手生物医药秉持"以匠心做真品，用诚信闯天下"的经营理念，<br>个断开拍进取，为生物医约行业及健康产业页献力量',
+				zizhiTitle: '公司资质',
+				zizhiSubtitle: 'COMPANY QULIFICATION'
+			}
+		}
 
 // ============ 状态管理 ============
 const activeTab = ref(0)
 
 // ============ 方法 ============
-const switchTab = (index) => {
+	const switchTab = (index) => {
 	activeTab.value = index
-}
+	}
 
-const getZizhiText = (index) => {
-	const texts = [
-		'高新技术企业',
-		'食品生产许可证',
+	const getZizhiText = (index) => {
+		const texts = [
+			'高新技术企业',
+			'食品生产许可证',
 		'',
-		'HACCP 企业证书',
-		'HACCP 质量管理认证',
-		'HACCP 食品安全认证',
-		'ISO 质量体系认证'
-	]
-	return texts[index]
-}
+			'HACCP 企业证书',
+			'HACCP 质量管理认证',
+			'HACCP 食品安全认证',
+			'ISO 质量体系认证'
+		]
+		return texts[index]
+	}
 </script>
 
 <style lang="scss" scoped>
@@ -287,91 +287,91 @@ const getZizhiText = (index) => {
 }
 
 // ============ 主容器 ============
-.factory-container {
-	padding: 0;
-	min-height: 100vh;
-	background-color: #f5f5f5;
-	margin-top: 60px;
-}
+	.factory-container {
+		padding: 0;
+		min-height: 100vh;
+		background-color: #f5f5f5;
+		margin-top: 60px;
+	}
 
 // ============ 顶部工厂背景区 ============
-.factory-bg {
-	height: 45vh;
-	background-size: cover;
-	background-position: center;
-	background-repeat: no-repeat;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	position: relative;
-}
+	.factory-bg {
+		height: 45vh;
+		background-size: cover;
+		background-position: center;
+		background-repeat: no-repeat;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		position: relative;
+	}
 
-.factory-text {
-	position: absolute;
-	top: 50px;
-	text-align: center;
-	z-index: 2;
-}
+	.factory-text {
+		position: absolute;
+		top: 50px;
+		text-align: center;
+		z-index: 2;
+	}
 
-.factory-title {
-	font-size: 1.1rem;
-	font-weight: bold;
-	color: #333;
-	margin: 0 0 5px 0;
-	font-family: 'Arial Black', Arial, sans-serif;
-}
+	.factory-title {
+		font-size: 1.1rem;
+		font-weight: bold;
+		color: #333;
+		margin: 0 0 5px 0;
+		font-family: 'Arial Black', Arial, sans-serif;
+	}
 
-.factory-subtitle {
-	font-size: 0.8rem;
-	color: #999;
-	margin: 0;
-}
+	.factory-subtitle {
+		font-size: 0.8rem;
+		color: #999;
+		margin: 0;
+	}
 
-.factory-image {
-	max-width: calc(100% - 9rem);
-	max-height: 100%;
-	object-fit: contain;
-	margin-top: 200px;
+	.factory-image {
+		max-width: calc(100% - 9rem);
+		max-height: 100%;
+		object-fit: contain;
+		margin-top: 200px;
 	@include hover-scale;
 }
 
 // ============ 标签页区域 ============
-.factory-table {
-	max-width: 1200px;
-	margin: 130px auto;
-	background-color: #fff;
-}
-
-.tab-container {
-	display: flex;
-	border-bottom: 1px solid #e0e0e0;
-	margin-bottom: 2rem;
-	flex-direction: row;
-	justify-content: center;
-}
-
-.tab-item {
-	padding: 1rem 2rem;
-	cursor: pointer;
-	font-size: 1.1rem;
-	color: #666;
-	border-bottom: 3px solid transparent;
-	transition: all 0.3s ease;
-	position: relative;
-	
-	&::after {
-		content: '';
-		position: absolute;
-		bottom: -3px;
-		left: 50%;
-		transform: translateX(-50%);
-		width: 0;
-		height: 3px;
-		background-color: #ccc;
-		transition: all 0.3s ease;
+	.factory-table {
+		max-width: 1200px;
+		margin: 130px auto;
+		background-color: #fff;
 	}
-	
+
+	.tab-container {
+		display: flex;
+		border-bottom: 1px solid #e0e0e0;
+		margin-bottom: 2rem;
+		flex-direction: row;
+	justify-content: center;
+	}
+
+	.tab-item {
+		padding: 1rem 2rem;
+		cursor: pointer;
+		font-size: 1.1rem;
+		color: #666;
+		border-bottom: 3px solid transparent;
+		transition: all 0.3s ease;
+		position: relative;
+
+		&::after {
+			content: '';
+			position: absolute;
+			bottom: -3px;
+			left: 50%;
+			transform: translateX(-50%);
+			width: 0;
+			height: 3px;
+		background-color: #ccc;
+			transition: all 0.3s ease;
+		}
+
 	&:hover {
 		color: #72B84A;
 		
@@ -388,35 +388,35 @@ const getZizhiText = (index) => {
 			width: 100px;
 			background-color: #72B84A;
 		}
+		}
 	}
-}
 
-.tab-content {
-	min-height: 200px;
-}
+	.tab-content {
+		min-height: 200px;
+	}
 
-.content-item p {
-	color: #666666;
-	line-height: 1.6rem;
-	font-size: 0.9rem;
-	text-align: center;
-	max-width: 800px;
-	margin: 0 auto;
-}
+	.content-item p {
+		color: #666666;
+		line-height: 1.6rem;
+		font-size: 0.9rem;
+		text-align: center;
+		max-width: 800px;
+		margin: 0 auto;
+	}
 
 // ============ 公司图片展示 ============
-.company-picture {
-	display: flex;
-	justify-content: center;
-	gap: 20px;
-	margin: 3rem 10px;
-	flex-wrap: wrap;
-	width: calc(100% - 20px);
-}
+	.company-picture {
+		display: flex;
+		justify-content: center;
+		gap: 20px;
+		margin: 3rem 10px;
+		flex-wrap: wrap;
+		width: calc(100% - 20px);
+	}
 
-.company-image-item {
-	perspective: 1000px;
-	transition: transform 0.3s ease;
+	.company-image-item {
+		perspective: 1000px;
+		transition: transform 0.3s ease;
 	
 	&:hover {
 		transform: translateY(-10px) rotateX(5deg) rotateY(5deg);
@@ -426,16 +426,16 @@ const getZizhiText = (index) => {
 			transform: scale(1.05);
 		}
 	}
-}
+	}
 
-.company-image {
-	width: calc((100vw - 190px) / 2);
-	height: 230px;
-	object-fit: cover;
-	border-radius: 10px;
-	transition: all 0.3s ease;
-	transform-style: preserve-3d;
-}
+	.company-image {
+		width: calc((100vw - 190px) / 2);
+		height: 230px;
+		object-fit: cover;
+		border-radius: 10px;
+		transition: all 0.3s ease;
+		transform-style: preserve-3d;
+	}
 
 // ============ 内容背景图和图标 ============
 .content-bg-image {
@@ -448,96 +448,96 @@ const getZizhiText = (index) => {
 	margin-right: calc(-50vw + 50%);
 	position: relative;
 	@include hover-scale;
-}
+	}
 
-.top-right-icons {
-	position: absolute;
-	top: 5rem;
-	right: 6.5rem;
-	display: flex;
-	gap: 10px;
-	z-index: 10;
-}
+	.top-right-icons {
+		position: absolute;
+		top: 5rem;
+		right: 6.5rem;
+		display: flex;
+		gap: 10px;
+		z-index: 10;
+	}
 
-.icon-item {
-	width: 20px;
-	height: 20px;
-	cursor: pointer;
-	transition: transform 0.3s ease;
-	
+	.icon-item {
+		width: 20px;
+		height: 20px;
+		cursor: pointer;
+		transition: transform 0.3s ease;
+
 	&:hover {
 		transform: scale(1.2);
 	}
-}
+	}
 
-.icon-image {
-	width: 100%;
-	height: 100%;
-	object-fit: contain;
+	.icon-image {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
 	@include hover-scale;
-}
+	}
 
-.top-right-title {
-	position: absolute;
-	top: 10rem;
-	right: 6rem;
-	color: #333;
-	font-size: 0.75rem;
-	line-height: 1.8rem;
-	text-align: right;
-	max-width: 450px;
-	z-index: 10;
-}
+	.top-right-title {
+		position: absolute;
+		top: 10rem;
+		right: 6rem;
+		color: #333;
+		font-size: 0.75rem;
+		line-height: 1.8rem;
+		text-align: right;
+		max-width: 450px;
+		z-index: 10;
+	}
 
 // ============ 资质展示区 ============
-.zizhi-view {
-	height: 6rem;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	background-color: transparent;
-	padding-top: 2.5rem;
-	width: 100vw;
-	margin-left: calc(-50vw + 50%);
-}
+		.zizhi-view {
+			height: 6rem;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+		    background-color: transparent;
+			padding-top: 2.5rem;
+			width: 100vw;
+			margin-left: calc(-50vw + 50%);
+	}
 
-.zizhi-text {
-	text-align: center;
-}
+	.zizhi-text {
+		text-align: center;
+	}
 
-.zizhi-title {
-	font-size: 1.3rem;
-	font-weight: bold;
-	color: #333;
-	margin: 0 0 5px 0;
-	font-family: 'Arial Black', Arial, sans-serif;
-}
+	.zizhi-title {
+		font-size: 1.3rem;
+		font-weight: bold;
+		color: #333;
+		margin: 0 0 5px 0;
+		font-family: 'Arial Black', Arial, sans-serif;
+	}
 
-.zizhi-subtitle {
-	font-size: 1.1rem;
-	color: #999;
-	margin: 0;
-}
+	.zizhi-subtitle {
+		font-size: 1.1rem;
+		color: #999;
+		margin: 0;
+	}
 
-.zizhi-picture {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: flex-start;
-	gap: 20px;
+	.zizhi-picture {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-start;
+		gap: 20px;
 	padding: 0.6rem 3rem 0rem 7rem;
-	background-color: transparent;
-}
+	    background-color: transparent;
+	}
 
-.zizhi-image-item {
-	width: 13rem;
-	height: auto;
-	overflow: visible;
-	border-radius: 8px;
-	transition: transform 0.3s ease;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	padding: 10px;
+	.zizhi-image-item {
+		width: 13rem;
+		height: auto;
+		overflow: visible;
+		border-radius: 8px;
+		transition: transform 0.3s ease;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		padding: 10px;
 	
 	&:nth-child(3) {
 		width: 22rem;
@@ -546,11 +546,11 @@ const getZizhiText = (index) => {
 	&:nth-child(7) {
 		order: 8;
 	}
-	
+
 	&:hover {
 		transform: scale(1.05);
 	}
-	
+
 	.zizhi-text {
 		text-align: center;
 		font-size: 0.8rem;
@@ -570,10 +570,10 @@ const getZizhiText = (index) => {
 }
 
 // ============ 页脚 ============
-.home-footer {
-	width: 100%;
-	margin-top: 2rem;
-}
+		.home-footer {
+			width: 100%;
+			margin-top: 2rem;
+		}
 
 // ============ 响应式设计 ============
 // 大屏PC适配
@@ -647,7 +647,7 @@ const getZizhiText = (index) => {
 }
 
 // 小屏手机适配
-@media (max-width: 480px) {
+	@media (max-width: 480px) {
 	.factory-bg { height: 25vh !important; }
 	.factory-text { top: 20px; }
 	.factory-title { font-size: 1.1rem; }
@@ -661,5 +661,5 @@ const getZizhiText = (index) => {
 	.zizhi-picture { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 1rem; margin-top: -0.5rem; }
 	.zizhi-image-item { width: 100% !important; &:nth-child(3) { width: 100% !important; } }
 	.zizhi-image { height: 7rem !important; }
-}
+	}
 </style>

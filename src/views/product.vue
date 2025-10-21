@@ -397,6 +397,7 @@ onUnmounted(() => {
 		text-align: center;
 		margin-bottom: 1rem;
 		margin-top: 0.5rem;
+		padding: 0 2rem;
 		line-height: 2;
 		
 		&.secondary {
@@ -615,17 +616,15 @@ onUnmounted(() => {
 	.content-item .paragraph {
 		font-size: 0.8rem !important;
 		line-height: 1.6;
-		padding: 0 1rem;
-		text-align: justify;
-		word-break: keep-all;
-		text-justify: inter-ideograph;
+		padding: 0 2rem;
+		text-align: center;
 		
 		&:first-child {
 			margin-top: 0.2rem !important;
 		}
 		
 		&.secondary {
-			margin-top: 1rem !important;
+			margin-top: 2.5rem !important;
 		}
 	}
 	
@@ -695,17 +694,15 @@ onUnmounted(() => {
 	.content-item .paragraph {
 		font-size: 0.8rem !important;
 		line-height: 1.6;
-		padding: 0 1rem;
-		text-align: justify;
-		word-break: keep-all;
-		text-justify: inter-ideograph;
+		padding: 0 2rem;
+		text-align: center;
 		
 		&:first-child {
 			margin-top: 0.1rem !important;
 		}
 		
 		&.secondary {
-			margin-top: 0.8rem !important;
+			margin-top: 2rem !important;
 		}
 	}
 	

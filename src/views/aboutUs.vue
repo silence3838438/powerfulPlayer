@@ -115,14 +115,14 @@ const content = {
 	font-size: 1.3rem;
 	color: white;
 	padding: 12px 4rem;
-	margin: 2rem 0;
+	margin: 3rem 0 1rem 0;
 	text-align: center;
 	font-weight: bold;
 	box-shadow: 0 4px 15px rgba(111, 186, 69, 0.3);
 }
 
 .leadHealthy-introduce {
-	margin: 2rem 1rem;
+	margin: 1rem 1rem;
 	color: #666666;
 	font-size: 1.1rem;
 	text-align: center;
@@ -184,7 +184,7 @@ const content = {
 	}
 	
 	.aboutUs-lou {
-		margin-bottom: 2rem;
+		margin-bottom: 0.5rem;
 	}
 	
 	.aboutUs-image {
@@ -192,74 +192,104 @@ const content = {
 	}
 	
 	.aboutUs-text {
-		min-height: 4rem;
-		font-size: 0.8rem;
-		padding: 1rem;
-		margin: 2rem 1rem;
-		max-width: calc(100% - 2rem);
+		display: block !important;
+		min-height: 0 !important;
+		font-size: 0.8rem !important;
+		padding: 0.8rem 1rem !important;
+		margin: 1rem 1.5rem !important;
+		width: calc(100% - 3rem) !important;
+		max-width: calc(100% - 3rem) !important;
+		line-height: 1.8 !important;
+		box-sizing: border-box !important;
 	}
 	
 	.aboutUs-tech {
 		margin: 0;
-		width: 100vw;
+		width: 100%;
 	}
 	
 	.leadHealthy {
 		font-size: 1.1rem;
 		padding: 10px 2rem;
-		margin: 1.5rem 0;
+		margin: 2rem 0 0 0;
 	}
 	
 	.leadHealthy-introduce {
-		font-size: 0.8rem;
-		margin: 1rem 1rem !important;
-		line-height: 1.6;
-		max-width: calc(100% - 2rem);
-		padding: 1rem;
+		font-size: 0.8rem !important;
+		padding: 0.8rem 2rem !important;
+		line-height: 1.8 !important;
+		box-sizing: border-box !important;
+	}
+	
+	.tech-image {
+		margin-top: 0.8rem !important;
 	}
 	
 	.tech-introduce {
-		min-height: 3rem;
-		font-size: 0.8rem;
-		margin: 2rem 1rem !important;
-		padding: 1.5rem;
-		max-width: calc(100% - 2rem);
+		display: block !important;
+		min-height: 0 !important;
+		font-size: 0.8rem !important;
+		margin: 0.8rem 1.5rem !important;
+		padding: 0.8rem 1rem !important;
+		width: calc(100% - 3rem) !important;
+		max-width: calc(100% - 3rem) !important;
+		line-height: 1.8 !important;
+		box-sizing: border-box !important;
 	}
 }
 
 // 小屏手机适配
 @media (max-width: 480px) {
+	.aboutUs-lou {
+		margin-bottom: 0.3rem;
+	}
+	
 	.aboutUs-image {
 		height: 15rem;
 	}
 	
 	.aboutUs-text {
-		min-height: 3rem;
-		font-size: 0.8rem;
-		padding: 1rem;
-		margin: 2rem 0.5rem;
-		max-width: calc(100% - 1rem);
+		display: block !important;
+		min-height: 0 !important;
+		font-size: 0.8rem !important;
+		padding: 0.6rem 1rem !important;
+		margin: 0.8rem 1.2rem !important;
+		width: calc(100% - 2.4rem) !important;
+		max-width: calc(100% - 2.4rem) !important;
+		line-height: 1.5 !important;
+		box-sizing: border-box !important;
 	}
 	
 	.leadHealthy {
 		font-size: 0.9rem;
 		padding: 8px 1.5rem;
-		margin: 1rem 0;
+		margin: 0.8rem 0;
 	}
 	
 	.leadHealthy-introduce {
-		font-size: 0.8rem;
-		margin: 1rem 1rem !important;
-		max-width: calc(100% - 2rem);
-		padding: 1rem;
+		font-size: 0.8rem !important;
+		margin: 0.6rem 1.2rem !important;
+		padding: 0.6rem 1rem !important;
+		width: calc(100% - 2.4rem) !important;
+		max-width: calc(100% - 2.4rem) !important;
+		line-height: 1.5 !important;
+		box-sizing: border-box !important;
+	}
+	
+	.tech-image {
+		margin-top: 0.6rem !important;
 	}
 	
 	.tech-introduce {
-		min-height: 2.5rem;
-		font-size: 0.8rem;
-		margin: 2rem 0.5rem !important;
-		padding: 1.5rem;
-		max-width: calc(100% - 1rem);
+		display: block !important;
+		min-height: 0 !important;
+		font-size: 0.8rem !important;
+		margin: 0.6rem 1.2rem !important;
+		padding: 0.6rem 1rem !important;
+		width: calc(100% - 2.4rem) !important;
+		max-width: calc(100% - 2.4rem) !important;
+		line-height: 1.5 !important;
+		box-sizing: border-box !important;
 	}
 }
 </style>
