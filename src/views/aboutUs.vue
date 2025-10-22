@@ -2,18 +2,18 @@
 	<div class="about-container">
 		<!-- 公司介绍区 -->
 		<div class="aboutUs-lou">
-			<img :src="images.aboutUs1" alt="关于华大康成" class="aboutUs-image" />
-			<div class="aboutUs-text animate-on-scroll" v-html="content.companyIntro"></div>
+			<img :src="data.images.aboutUs1" alt="关于华大康成" class="aboutUs-image" />
+			<div class="aboutUs-text animate-on-scroll" v-html="data.content.companyIntro"></div>
 		</div>
 
 		<!-- 技术与服务区 -->
 		<div class="aboutUs-tech">
-			<div class="leadHealthy animate-on-scroll" v-html="content.leadHealthy"></div>
-			<div class="leadHealthy-introduce animate-on-scroll" v-html="content.teamIntro"></div>
+			<div class="leadHealthy animate-on-scroll" v-html="data.content.leadHealthy"></div>
+			<div class="leadHealthy-introduce animate-on-scroll" v-html="data.content.teamIntro"></div>
 			<div class="tech-image animate-on-scroll">
-				<img :src="images.aboutUs2" alt="技术团队" class="aboutUs-image" />
+				<img :src="data.images.aboutUs2" alt="技术团队" class="aboutUs-image" />
 			</div>
-			<div class="tech-introduce animate-on-scroll" v-html="content.techIntro"></div>
+			<div class="tech-introduce animate-on-scroll" v-html="data.content.techIntro"></div>
 		</div>
 
 		<!-- 页脚 -->
@@ -24,23 +24,26 @@
 </template>
 
 <script setup>
-import { onMounted } from 'vue'
+import { reactive, onMounted } from 'vue'
 import Footer from '@/components/footer/index.vue'
 import { getImageUrl } from '@/constants'
 
-// ============ 图片资源 ============
-const images = {
-	aboutUs1: getImageUrl('aboutUs1.png'),
-	aboutUs2: getImageUrl('aboutUs2.png')
-}
-
-// ============ 内容数据 ============
-const content = {
-	companyIntro: '华大康成是南京大成电子商务有限公司旗下品牌，该品牌致力于打造大健康生态圈。品牌聚焦于健康领域，旨在帮助用户实现健康目标的使命与愿景。 华大康成 APP 是品牌的重要载体，依托南京大成医药科技发展有限公司的雄厚背景，为用户带来多元化的大健康产品和良好的使用体验。',
-	leadHealthy: '引领健康产业•打造百年品牌',
-	teamIntro: '华大康成APP是一款致力于打造大健康生态圈的网络专业化私域平台，由南京大成电子商务有限公司的专业团队自主研发，集商城、用户服务与管理等功能于一体，将用户、代理商与产品商业周期紧密连接，具有界面简洁明了，操作方便快捷等特点。平台拥有丰富的产品资源、优质的供应商和高效的物流服务，为用户带来多元化的大健康产品和良好的使用体验',
-	techIntro: '华大康成团队深入调研，创新研发，使得应用具有如下优势和特点：市场洞察：团队深耕消费心理学、销售心理学、利润分配体系和销售管理体系，精准把握市场动态。数据运营：实现了实时监控并深入分析，为业务稳定运行、发现潜在商机、优化运营策略、提高决策效率和盈利能力提供了坚实基础和有力保障。客户服务：持续了解客户需求，满足用户期望，深入分析解决问题，不断优化和进步。'
-}
+// ============ 统一数据管理 ============
+const data = reactive({
+	// 图片资源配置
+	images: {
+		aboutUs1: getImageUrl('aboutUs1.png'),
+		aboutUs2: getImageUrl('aboutUs2.png')
+	},
+	
+	// 内容数据
+	content: {
+		companyIntro: '华大康成是南京大成电子商务有限公司旗下品牌，该品牌致力于打造大健康生态圈。品牌聚焦于健康领域，旨在帮助用户实现健康目标的使命与愿景。 华大康成 APP 是品牌的重要载体，依托南京大成医药科技发展有限公司的雄厚背景，为用户带来多元化的大健康产品和良好的使用体验。',
+		leadHealthy: '引领健康产业•打造百年品牌',
+		teamIntro: '华大康成APP是一款致力于打造大健康生态圈的网络专业化私域平台，由南京大成电子商务有限公司的专业团队自主研发，集商城、用户服务与管理等功能于一体，将用户、代理商与产品商业周期紧密连接，具有界面简洁明了，操作方便快捷等特点。平台拥有丰富的产品资源、优质的供应商和高效的物流服务，为用户带来多元化的大健康产品和良好的使用体验',
+		techIntro: '华大康成团队深入调研，创新研发，使得应用具有如下优势和特点：市场洞察：团队深耕消费心理学、销售心理学、利润分配体系和销售管理体系，精准把握市场动态。数据运营：实现了实时监控并深入分析，为业务稳定运行、发现潜在商机、优化运营策略、提高决策效率和盈利能力提供了坚实基础和有力保障。客户服务：持续了解客户需求，满足用户期望，深入分析解决问题，不断优化和进步。'
+	}
+})
 
 // ============ 滚动动画 ============
 /**

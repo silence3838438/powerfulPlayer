@@ -8,7 +8,7 @@
 				arrow="never"
 			>
 				<el-carousel-item 
-					v-for="(banner, index) in carouselBanners" 
+					v-for="(banner, index) in data.carouselBanners" 
 					:key="index"
 					class="carousel-item"
 				>
@@ -22,7 +22,7 @@
 		</div>
 
 		<!-- 产品展示区 -->
-		<div class="home-part animate-on-scroll" :style="{ backgroundImage: `url(${images.home1})` }"></div>
+		<div class="home-part animate-on-scroll" :style="{ backgroundImage: `url(${data.images.home1})` }"></div>
 
 		<!-- 适用人群区域 -->
 		<div class="applicable-population">
@@ -37,10 +37,10 @@
 			<!-- 人群分类卡片 -->
 			<div class="people-category animate-on-scroll">
 				<div 
-					v-for="(category, index) in peopleCategories" 
+					v-for="(category, index) in data.peopleCategories" 
 					:key="index" 
 					class="category-item"
-					:class="{ 'category-item-clicked': clickedIndex === index }"
+					:class="{ 'category-item-clicked': data.clickedIndex === index }"
 					:style="{ backgroundImage: `url(${category.image})` }"
 					@click="handleCategoryClick(index)"
 				>
@@ -52,7 +52,7 @@
 			</div>
 
 			<!-- 沙滩场景图 -->
-			<div class="beach-view animate-on-scroll" :style="{ backgroundImage: `url(${images.home2})` }"></div>
+			<div class="beach-view animate-on-scroll" :style="{ backgroundImage: `url(${data.images.home2})` }"></div>
 
 			<!-- 健康分类区域 -->
 			<div class="healthy-view animate-on-scroll">
@@ -63,18 +63,18 @@
 						<span class="description">每天喝一杯，补充维生素D，变得超享受</span>
 					</div>
 					<div class="arrow-buttons">
-						<img :src="images.leftArrow" alt="左箭头" class="arrow-left" />
-						<img :src="images.rightArrow" alt="右箭头" class="arrow-right" @click="nextHealthy" />
+						<img :src="data.images.leftArrow" alt="左箭头" class="arrow-left" />
+						<img :src="data.images.rightArrow" alt="右箭头" class="arrow-right" @click="nextHealthy" />
 					</div>
 				</div>
 
 				<!-- 健康分类卡片 -->
 				<div class="healthy-category animate-on-scroll">
 					<div 
-						v-for="(category, index) in healthyCategories" 
+						v-for="(category, index) in data.healthyCategories" 
 						:key="index" 
 						class="healthy-item" 
-						:class="{ active: selectedHealthyIndex === index }" 
+						:class="{ active: data.selectedHealthyIndex === index }" 
 						@click="selectHealthy(index)"
 					>
 						<div class="healthy-content">
@@ -97,79 +97,79 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { reactive, onMounted, onBeforeUnmount } from 'vue'
 import Footer from '@/components/footer/index.vue'
 import { getImageUrl } from '@/constants'
 
-// ============ 图片资源配置 ============
-const images = {
-	home1: getImageUrl('home1.png'),
-	home2: getImageUrl('home2.png'),
-	leftArrow: getImageUrl('home-left-arrow.png'),
-	rightArrow: getImageUrl('home-green-right-arrow.png')
-}
-
-// 轮播图数据
-const carouselBanners = [
-	getImageUrl('homeBanner1.jpg'),
-	getImageUrl('homeBanner2.jpg')
-]
-
-// ============ 人群分类数据 ============
-const peopleCategories = [
-	{
-		image: getImageUrl('home-people1.png'),
-		title: '儿童',
-		titleEn: 'Children'
+// ============ 统一数据管理 ============
+const data = reactive({
+	// 图片资源配置
+	images: {
+		home1: getImageUrl('home1.png'),
+		home2: getImageUrl('home2.png'),
+		leftArrow: getImageUrl('home-left-arrow.png'),
+		rightArrow: getImageUrl('home-green-right-arrow.png')
 	},
-	{
-		image: getImageUrl('home-people2.png'),
-		title: '成年人',
-		titleEn: 'Adult'
-	},
-	{
-		image: getImageUrl('home-people3.png'),
-		title: '老年人',
-		titleEn: 'Old People'
-	},
-	{
-		image: getImageUrl('home-people4.png'),
-		title: '孕妇',
-		titleEn: 'Pregnant'
-	}
-]
-
-// ============ 健康场景分类数据 ============
-const healthyCategories = [
-	{
-		image: getImageUrl('home-family.png'),
-		title: '居家生活',
-		subTitle: 'Home Life'
-	},
-	{
-		image: getImageUrl('home-study.png'),
-		title: '学习工作',
-		subTitle: 'Study and Work'
-	},
-	{
-		image: getImageUrl('home-healthy.png'),
-		title: '运动健身',
-		subTitle: 'Sports and Fitness'
-	},
-	{
-		image: getImageUrl('home-meetting.png'),
-		title: '商务会议',
-		subTitle: 'Business Conference'
-	}
-]
-
-// ============ 状态管理 ============
-// 当前点击的人群分类索引
-const clickedIndex = ref(-1)
-// 当前选中的健康分类索引
-const selectedHealthyIndex = ref(0)
-// 点击效果的定时器
-let clickTimer = null
+	
+	// 轮播图数据
+	carouselBanners: [
+		getImageUrl('homeBanner1.jpg'),
+		getImageUrl('homeBanner2.jpg')
+	],
+	
+	// 人群分类数据
+	peopleCategories: [
+		{
+			image: getImageUrl('home-people1.png'),
+			title: '儿童',
+			titleEn: 'Children'
+		},
+		{
+			image: getImageUrl('home-people2.png'),
+			title: '成年人',
+			titleEn: 'Adult'
+		},
+		{
+			image: getImageUrl('home-people3.png'),
+			title: '老年人',
+			titleEn: 'Old People'
+		},
+		{
+			image: getImageUrl('home-people4.png'),
+			title: '孕妇',
+			titleEn: 'Pregnant'
+		}
+	],
+	
+	// 健康场景分类数据
+	healthyCategories: [
+		{
+			image: getImageUrl('home-family.png'),
+			title: '居家生活',
+			subTitle: 'Home Life'
+		},
+		{
+			image: getImageUrl('home-study.png'),
+			title: '学习工作',
+			subTitle: 'Study and Work'
+		},
+		{
+			image: getImageUrl('home-healthy.png'),
+			title: '运动健身',
+			subTitle: 'Sports and Fitness'
+		},
+		{
+			image: getImageUrl('home-meetting.png'),
+			title: '商务会议',
+			subTitle: 'Business Conference'
+		}
+	],
+	
+	// 状态管理
+	clickedIndex: -1,              // 当前点击的人群分类索引
+	selectedHealthyIndex: 0,        // 当前选中的健康分类索引
+	clickTimer: null                // 点击效果的定时器
+})
 
 // ============ 交互方法 ============
 /**
@@ -177,17 +177,17 @@ let clickTimer = null
  * 点击后显示放大效果，3秒后恢复
  */
 const handleCategoryClick = (index) => {
-	clickedIndex.value = index
+	data.clickedIndex = index
 	
 	// 清除之前的定时器
-	if (clickTimer) {
-		clearTimeout(clickTimer)
+	if (data.clickTimer) {
+		clearTimeout(data.clickTimer)
 	}
 	
 	// 3秒后恢复原状
-	clickTimer = setTimeout(() => {
-		clickedIndex.value = -1
-		clickTimer = null
+	data.clickTimer = setTimeout(() => {
+		data.clickedIndex = -1
+		data.clickTimer = null
 	}, 3000)
 }
 
@@ -195,8 +195,8 @@ const handleCategoryClick = (index) => {
  * 切换到下一个健康分类
  */
 const nextHealthy = () => {
-	if (selectedHealthyIndex.value < healthyCategories.length - 1) {
-		selectedHealthyIndex.value++
+	if (data.selectedHealthyIndex < data.healthyCategories.length - 1) {
+		data.selectedHealthyIndex++
 	}
 }
 
@@ -204,7 +204,7 @@ const nextHealthy = () => {
  * 直接选择指定的健康分类
  */
 const selectHealthy = (index) => {
-	selectedHealthyIndex.value = index
+	data.selectedHealthyIndex = index
 }
 
 // ============ 滚动动画 ============
@@ -240,9 +240,9 @@ onMounted(() => {
 
 // 组件卸载时清理定时器，防止内存泄漏
 onBeforeUnmount(() => {
-	if (clickTimer) {
-		clearTimeout(clickTimer)
-		clickTimer = null
+	if (data.clickTimer) {
+		clearTimeout(data.clickTimer)
+		data.clickTimer = null
 	}
 })
 </script>

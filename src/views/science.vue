@@ -7,8 +7,7 @@
 			</div>
 		</div>
 		<div class="science-pictures animate-on-scroll">
-			<div v-for="(picture, index) in data.sciencePictures" :key="picture.id" 
-				class="science-picture-item" 
+			<div v-for="(picture, index) in data.sciencePictures" :key="picture.id" class="science-picture-item"
 				:class="{ 'selected': data.selectedVideoIndex === index, 'unselected': data.selectedVideoIndex !== index }">
 				<div class="science-picture-wrapper" @click="selectCategory(index)">
 					<img :src="picture.src" :alt="picture.alt" class="science-picture" />
@@ -19,34 +18,31 @@
 					</div>
 					<!-- PC端播放暂停按钮 -->
 					<div v-if="data.selectedVideoIndex === index" class="pc-play-button">
-						<img :src="data.isPlaying ? pause : playVideo" alt="播放" class="pc-play-icon" />
+						<img :src="data.isPlaying ? data.images.pause : data.images.playVideo" alt="播放"
+							class="pc-play-icon" />
 					</div>
 				</div>
 				<!-- 当当前选中的分类索引对应这个图片时，显示video-category-section -->
-			<div v-if="data.selectedVideoIndex === index" class="video-category-section active" :style="{ backgroundImage: `url(${kepuPaopao})` }">
+				<div v-if="data.selectedVideoIndex === index" class="video-category-section active"
+					:style="{ backgroundImage: `url(${data.images.kepuPaopao})` }">
 					<div class="category-content">
 						<div class="category-text">
-							<h2 class="category-title">{{ data.sciencePictures[data.selectedVideoIndex]?.title || '' }}</h2>
-							<p class="category-subtitle">{{ data.sciencePictures[data.selectedVideoIndex]?.titleEn || '' }}</p>
+							<h2 class="category-title">{{ data.sciencePictures[data.selectedVideoIndex]?.title || '' }}
+							</h2>
+							<p class="category-subtitle">
+								{{ data.sciencePictures[data.selectedVideoIndex]?.titleEn || '' }}</p>
 						</div>
 						<button class="category-play-btn">
-							<img :src="data.isPlaying ? pause : playVideo" alt="播放" class="category-play-icon" />
+							<img :src="data.isPlaying ? data.images.pause : data.images.playVideo" alt="播放"
+								class="category-play-icon" />
 						</button>
 					</div>
 				</div>
 			</div>
 		</div>
-		<VideoPlayer
-			:video-src="data.currentVideo"
-			:video-title="data.currentVideoTitle"
-			:poster="data.currentVideoCover"
-			@video-ended="onVideoEnded"
-			@play="onPlay"
-			@pause="onPause"
-			@time-update="onTimeUpdate"
-			ref="videoPlayerRef"
-			id="video-player-section"
-		/>
+		<VideoPlayer :video-src="data.currentVideo" :video-title="data.currentVideoTitle"
+			:poster="data.currentVideoCover" @video-ended="onVideoEnded" @play="onPlay" @pause="onPause"
+			@time-update="onTimeUpdate" ref="videoPlayerRef" id="video-player-section" />
 		<div class="video-description" v-if="data.selectedVideoIndex === 0">
 			<p class="description-text animate-on-scroll" v-html="data.scienceContent.videoDescription"></p>
 		</div>
@@ -56,12 +52,14 @@
 			</div>
 		</div>
 		<div class="video-grid animate-on-scroll">
-			<div v-for="(video, index) in data.filteredVideoList.slice(data.currentPage * 9, data.currentPage * 9 + 9)" :key="video.id" class="video-item" @click="selectVideo(video)">
+			<div v-for="(video, index) in data.filteredVideoList.slice(data.currentPage * 9, data.currentPage * 9 + 9)"
+				:key="video.id" class="video-item" @click="selectVideo(video)">
 				<div class="video-cover">
 					<img :src="video.cover" :alt="video.title" class="cover-image" />
 					<div class="play-overlay">
 						<div class="play-icon-overlay">
-							<img :src="data.isPlaying && data.currentVideoIndex === (data.currentPage * 9 + index) ? pause : playVideo" alt="播放" class="play-icon-white" />
+							<img :src="data.isPlaying && data.currentVideoIndex === (data.currentPage * 9 + index) ? data.images.pause : data.images.playVideo"
+								alt="播放" class="play-icon-white" />
 						</div>
 					</div>
 				</div>
@@ -70,20 +68,15 @@
 				</div>
 			</div>
 		</div>
-		
+
 		<!-- 视频索引指示器 -->
 		<div class="video-index-indicator">
 			<div class="page-btn prev-btn" :class="{ 'disabled': data.currentPage === 0 }" @click="prevPage">
 				上一页
 			</div>
 			<div class="index-items">
-				<div 
-					v-for="pageNum in 3" 
-					:key="`page-${pageNum}`" 
-					class="index-item"
-					:class="{ 'active': data.currentPage === pageNum - 1 }"
-					@click="selectPage(pageNum - 1)"
-				>
+				<div v-for="pageNum in 3" :key="`page-${pageNum}`" class="index-item"
+					:class="{ 'active': data.currentPage === pageNum - 1 }" @click="selectPage(pageNum - 1)">
 					{{ String(pageNum).padStart(2, '0') }}
 				</div>
 			</div>
@@ -91,19 +84,14 @@
 				下一页
 			</div>
 		</div>
-		
+
 		<!-- 二维码显示区域 -->
 		<div v-if="data.showQRCode" class="qr-code-section">
 			<div class="qr-code-container">
 				<div class="qr-code-wrapper">
 					<div class="qr-code-image-container">
-						<img 
-							:src="data.qrCodeImage" 
-							alt="二维码" 
-							class="qr-code-image"
-							@longpress="saveQRCode"
-							@contextmenu.prevent="saveQRCode"
-						/>
+						<img :src="data.qrCodeImage" alt="二维码" class="qr-code-image" @longpress="saveQRCode"
+							@contextmenu.prevent="saveQRCode" />
 					</div>
 					<div class="qr-code-tip">
 						<div class="qr-code-tip-text">
@@ -114,7 +102,7 @@
 				</div>
 			</div>
 		</div>
-		
+
 		<div class="home-footer">
 			<Footer :isFixed="false"></Footer>
 		</div>
@@ -122,325 +110,299 @@
 </template>
 
 <script setup>
-	import { ref, reactive, onMounted, onUnmounted } from 'vue'
+	import {
+		ref,
+		reactive,
+		onMounted,
+		onUnmounted
+	} from 'vue'
 	import Footer from '@/components/footer/index.vue'
 	import VideoPlayer from '@/components/video-player/index.vue'
-	import { getImageUrl, getVideoUrl, getVideoCoverUrl } from '@/constants'
-	
-	// 图片和视频资源 URL
-	const factory1 = getImageUrl('knowCompany.png')
-	const kepu1 = getImageUrl('kepu1.png')
-	const kepu2 = getImageUrl('kepu2.png')
-	const kepu3 = getImageUrl('kepu3.png')
-	const kepu4 = getImageUrl('kepu4.png')
-	const posterPic = getImageUrl('aboutUs2.png')
-	const dachengVideo = getImageUrl('dachengVideo.mp4')
-	const kepuPaopao = getImageUrl('kepuPaopao.png')
-	const pause = getImageUrl('pause.png')
-	const playVideo = getImageUrl('playVideo.png')
+	import {
+		getImageUrl,
+		getVideoUrl,
+		getVideoCoverUrl
+	} from '@/constants'
 
-	// 统一数据管理
+	// ============ 统一数据管理 ============
 	const data = reactive({
+		// 图片资源配置
+		images: {
+			factory1: getImageUrl('knowCompany.png'),
+			kepu1: getImageUrl('kepu1.png'),
+			kepu2: getImageUrl('kepu2.png'),
+			kepu3: getImageUrl('kepu3.png'),
+			kepu4: getImageUrl('kepu4.png'),
+			posterPic: getImageUrl('aboutUs2.png'),
+			dachengVideo: getImageUrl('dachengVideo.mp4'),
+			kepuPaopao: getImageUrl('kepuPaopao.png'),
+			pause: getImageUrl('pause.png'),
+			playVideo: getImageUrl('playVideo.png')
+		},
+
 		// 科普图片数据
-		sciencePictures: [
-			{
-				id: 1,
-				src: kepu1,
-				alt: '科普图片1',
-				category: '儿童',
-				categoryEn: 'Children',
-				title: '儿童',
-				titleEn: 'Children'
-			},
-			{
-				id: 2,
-				src: kepu2,
-				alt: '科普图片2',
-				category: '孕妇',
-				categoryEn: 'Pregnant Women',
-				title: '孕妇',
-				titleEn: 'Pregnant Woman'
-			},
-			{
-				id: 3,
-				src: kepu3,
-			alt: '科普图片3',
-			category: '成年人',
-			categoryEn: 'Adults',
-			title: '成年人',
-			titleEn: 'Adults'
-			},
-			{
-				id: 4,
-				src: kepu4,
-				alt: '科普图片4',
-				category: '老年',
-				categoryEn: 'Old Age',
-				title: '老年',
-				titleEn: 'Old Age'
-			}
-		],
+		sciencePictures: [],
 		// 视频列表数据
 		videoList: [
 			// 儿童分类 - 9个视频
-{
-			id: 1,
-			title: '维生素D对小儿过敏性紫癜疗效研究',
-			titleEn: 'Children Vitamin D Supplementation',
-			cover: getVideoCoverUrl('children1_cover.jpg'),
-			src: getVideoUrl('category-children1.mp4'),
-			category: '儿童',
-			categoryEn: 'Children'
-		},
-{
-			id: 2,
-			title: '儿童毛细支气管炎治疗新视角：维生素D的关键作用',
-			titleEn: 'Children Growth and Development',
-			cover: getVideoCoverUrl('children2_cover.jpg'),
-			src: getVideoUrl('category-children2.mp4'),
-			category: '儿童',
-			categoryEn: 'Children'
-		},
-{
-			id: 3,
-			title: '维生素D：肥胖儿童糖脂代谢的“守护者”',
-			titleEn: 'Children Nutritional Needs',
-			cover: getVideoCoverUrl('children3_cover.jpg'),
-			src: getVideoUrl('category-children3.mp4'),
-			category: '儿童',
-			categoryEn: 'Children'
-		},
-{
-			id: 4,
-			title: '维生素D对儿童特应性皮炎的影响',
-			titleEn: 'Children Immunity Enhancement',
-			cover: getVideoCoverUrl('children4_cover.jpg'),
-			src: getVideoUrl('category-children4.mp4'),
-			category: '儿童',
-			categoryEn: 'Children'
-		},
-{
-			id: 5,
-			title: '维生素D——肥胖儿童脂肪肝的隐形守护者',
-			titleEn: 'Children Bone Development',
-			cover: getVideoCoverUrl('children5_cover.jpg'),
-			src: getVideoUrl('category-children5.mp4'),
-			category: '儿童',
-			categoryEn: 'Children'
-		},
-{
-			id: 6,
-			title: '维生素D辅助治疗儿童癫痫共病多动障碍',
-			titleEn: 'Children Vision Protection',
-			cover: getVideoCoverUrl('children6_cover.jpg'),
-			src: getVideoUrl('category-children6.mp4'),
-			category: '儿童',
-			categoryEn: 'Children'
-		},
-{
-			id: 7,
-			title: '维生素D联合细菌溶解产物胶囊治疗小儿咳嗽变异性哮喘',
-			titleEn: 'Children Mental Health',
-			cover: getVideoCoverUrl('children7_cover.jpg'),
-			src: getVideoUrl('category-children7.mp4'),
-			category: '儿童',
-			categoryEn: 'Children'
-		},
-{
-			id: 8,
-			title: '儿童保健身高促进治疗',
-			titleEn: 'Children Motor Development',
-			cover: getVideoCoverUrl('children8_cover.jpg'),
-			src: getVideoUrl('category-children8.mp4'),
-			category: '儿童',
-			categoryEn: 'Children'
-		},
-{
-			id: 9,
-			title: '维生素D在儿童哮喘治疗中的神奇作用',
-			titleEn: 'Children Sleep Management',
-			cover: getVideoCoverUrl('children9_cover.jpg'),
-			src: getVideoUrl('category-children9.mp4'),
+			{
+				id: 1,
+				title: '维生素D对小儿过敏性紫癜疗效研究',
+				titleEn: 'Children Vitamin D Supplementation',
+				cover: getVideoCoverUrl('children1_cover.jpg'),
+				src: getVideoUrl('category-children1.mp4'),
 				category: '儿童',
 				categoryEn: 'Children'
 			},
-{
-			id: 9.5,
-			title: '维生素D助力儿童呼吸健康',
-			titleEn: 'Children Health Management',
-			cover: getVideoCoverUrl('children10_cover.jpg'),
-			src: getVideoUrl('category-children10.mp4'),
+			{
+				id: 2,
+				title: '儿童毛细支气管炎治疗新视角：维生素D的关键作用',
+				titleEn: 'Children Growth and Development',
+				cover: getVideoCoverUrl('children2_cover.jpg'),
+				src: getVideoUrl('category-children2.mp4'),
 				category: '儿童',
 				categoryEn: 'Children'
 			},
-			
-		// 孕妇分类 - 3个视频
-		{
-			id: 10,
-			title: '孕期维生初产妇的"隐形护盾"如何击退子痫危机?',
-			titleEn: 'Vitamin D and Pregnancy Health',
-			cover: getVideoCoverUrl('preganent_cover1.jpg'),
-			src: getVideoUrl('category-pregnant1.mp4'),
-			category: '孕妇',
-			categoryEn: 'Pregnant Women'
-		},
-		{
-			id: 11,
-			title: '维生素D：孕前糖尿病孕妇的围产健康密钥',
-			titleEn: 'Pregnancy Weight Management',
-			cover: getVideoCoverUrl('preganent_cover2.jpg'),
-			src: getVideoUrl('category-pregnant2.mp4'),
-			category: '孕妇',
-			categoryEn: 'Pregnant Women'
-		},
-		{
-			id: 12,
-			title: '维生素D改善孕期胆汁淤积症',
-			titleEn: 'Pregnancy Exercise Guidance',
-			cover: getVideoCoverUrl('preganent_cover3.jpg'),
-			src: getVideoUrl('category-pregnant3.mp4'),
-			category: '孕妇',
-			categoryEn: 'Pregnant Women'
-		},
-			
-		// 成年人分类 - 11个视频
-		{
-			id: 13,
-			title: '补充维生素D治疗对糖尿病足溃疡患者的影响',
-			titleEn: 'Adults Vitamin D Requirements',
-			cover: getVideoCoverUrl('audit_cover1.jpg'),
-			src: getVideoUrl('category-adult1.mp4'),
-			category: '成年人',
-			categoryEn: 'Adults'
-		},
-		{
-			id: 14,
-			title: '维生素D助力慢性鼻-鼻窦炎治疗',
-			titleEn: 'Adults Bone Health',
-			cover: getVideoCoverUrl('audit_cover2.jpg'),
-			src: getVideoUrl('category-adult2.mp4'),
-			category: '成年人',
-			categoryEn: 'Adults'
-		},
-		{
-			id: 15,
-			title: '维生素D对于卒中后抑郁伴睡眠障碍患者的治疗影响',
-			titleEn: 'Adults Endocrine Regulation',
-			cover: getVideoCoverUrl('audit_cover3.jpg'),
-			src: getVideoUrl('category-adult3.mp4'),
-			category: '成年人',
-			categoryEn: 'Adults'
-		},
-		{
-			id: 16,
-			title: '口服维生素D治疗飞秒激光辅助LASIK术后干眼',
-			titleEn: 'Adults Immunity Enhancement',
-			cover: getVideoCoverUrl('audit_cover4.jpg'),
-			src: getVideoUrl('category-adult4.mp4'),
-			category: '成年人',
-			categoryEn: 'Adults'
-		},
-		{
-			id: 17,
-			title: '维生素D如何帮助改善多囊卵巢综合征（PCOS）?',
-			titleEn: 'Adults Cardiovascular Health',
-			cover: getVideoCoverUrl('audit_cover5.jpg'),
-			src: getVideoUrl('category-adult5.mp4'),
-			category: '成年人',
-			categoryEn: 'Adults'
-		},
-		{
-			id: 18,
-			title: '维生素D联合治疗绝经综合征的疗效',
-			titleEn: 'Adults Skin Care',
-			cover: getVideoCoverUrl('audit_cover6.jpg'),
-			src: getVideoUrl('category-adult6.mp4'),
-			category: '成年人',
-			categoryEn: 'Adults'
-		},
-		{
-			id: 19,
-			title: '联合维生素D治疗——减低子宫肌瘤术后复发的"双剑合璧"',
-			titleEn: 'Adults Mental Health',
-			cover: getVideoCoverUrl('audit_cover7.jpg'),
-			src: getVideoUrl('category-adult7.mp4'),
-			category: '成年人',
-			categoryEn: 'Adults'
-		},
-		{
-			id: 20,
-			title: '维生素D在慢性肾炎治疗中的影响',
-			titleEn: 'Adults Exercise Guidance',
-			cover: getVideoCoverUrl('audit_cover8.jpg'),
-			src: getVideoUrl('category-adult8.mp4'),
-			category: '成年人',
-			categoryEn: 'Adults'
-		},
-		{
-			id: 21,
-			title: '维生素D：慢阻肺患者的"隐形守护者"',
-			titleEn: 'Adults Nutritional Supplementation',
-			cover: getVideoCoverUrl('audit_cover9.jpg'),
-			src: getVideoUrl('category-adult9.mp4'),
-			category: '成年人',
-			categoryEn: 'Adults'
-		},
-		{
-			id: 22,
-			title: '维生素D辅助治疗子宫内膜息肉',
-			titleEn: 'Adults Sleep Management',
-			cover: getVideoCoverUrl('audit_cover10.jpg'),
-			src: getVideoUrl('category-adult10.mp4'),
-			category: '成年人',
-			categoryEn: 'Adults'
-		},
-		{
-			id: 23,
-			title: '维生素D对于不孕患者的"妊娠助力"',
-			titleEn: 'Adults Stress Management',
-			cover: getVideoCoverUrl('audit_cover11.jpg'),
-			src: getVideoUrl('category-adult11.mp4'),
-			category: '成年人',
-			categoryEn: 'Adults'
-		},
-			
-		// 老年分类 - 4个视频
-		{
-			id: 24,
-			title: '维生素D联合益生菌治疗老年痴呆',
-			titleEn: 'Elderly Vitamin D Supplementation',
-			cover: getVideoCoverUrl('oldman_cover1.jpg'),
-			src: getVideoUrl('category-oldMan1.mp4'),
-			category: '老年',
-			categoryEn: 'Old Age'
-		},
-		{
-			id: 25,
-			title: '补充维生素D对支气管扩张患者的影响',
-			titleEn: 'Elderly Bone Health',
-			cover: getVideoCoverUrl('oldman_cover2.jpg'),
-			src: getVideoUrl('category-oldMan2.mp4'),
-			category: '老年',
-			categoryEn: 'Old Age'
-		},
-		{
-			id: 26,
-			title: '维生素D：腹泻型肠易激综合征的"隐形守护者"',
-			titleEn: 'Elderly Cardiovascular Care',
-			cover: getVideoCoverUrl('oldman_cover3.jpg'),
-			src: getVideoUrl('category-oldMan3.mp4'),
-			category: '老年',
-			categoryEn: 'Old Age'
-		},
-		{
-			id: 27,
-			title: '维生素Ｄ对老年慢性肌肉骨骼疼痛患者抑郁症状的影响',
-			titleEn: 'Elderly Cognitive Function',
-			cover: getVideoCoverUrl('oldman_cover4.jpg'),
-			src: getVideoUrl('category-oldMan4.mp4'),
-			category: '老年',
-			categoryEn: 'Old Age'
-		}
+			{
+				id: 3,
+				title: '维生素D：肥胖儿童糖脂代谢的“守护者”',
+				titleEn: 'Children Nutritional Needs',
+				cover: getVideoCoverUrl('children3_cover.jpg'),
+				src: getVideoUrl('category-children3.mp4'),
+				category: '儿童',
+				categoryEn: 'Children'
+			},
+			{
+				id: 4,
+				title: '维生素D对儿童特应性皮炎的影响',
+				titleEn: 'Children Immunity Enhancement',
+				cover: getVideoCoverUrl('children4_cover.jpg'),
+				src: getVideoUrl('category-children4.mp4'),
+				category: '儿童',
+				categoryEn: 'Children'
+			},
+			{
+				id: 5,
+				title: '维生素D——肥胖儿童脂肪肝的隐形守护者',
+				titleEn: 'Children Bone Development',
+				cover: getVideoCoverUrl('children5_cover.jpg'),
+				src: getVideoUrl('category-children5.mp4'),
+				category: '儿童',
+				categoryEn: 'Children'
+			},
+			{
+				id: 6,
+				title: '维生素D辅助治疗儿童癫痫共病多动障碍',
+				titleEn: 'Children Vision Protection',
+				cover: getVideoCoverUrl('children6_cover.jpg'),
+				src: getVideoUrl('category-children6.mp4'),
+				category: '儿童',
+				categoryEn: 'Children'
+			},
+			{
+				id: 7,
+				title: '维生素D联合细菌溶解产物胶囊治疗小儿咳嗽变异性哮喘',
+				titleEn: 'Children Mental Health',
+				cover: getVideoCoverUrl('children7_cover.jpg'),
+				src: getVideoUrl('category-children7.mp4'),
+				category: '儿童',
+				categoryEn: 'Children'
+			},
+			{
+				id: 8,
+				title: '儿童保健身高促进治疗',
+				titleEn: 'Children Motor Development',
+				cover: getVideoCoverUrl('children8_cover.jpg'),
+				src: getVideoUrl('category-children8.mp4'),
+				category: '儿童',
+				categoryEn: 'Children'
+			},
+			{
+				id: 9,
+				title: '维生素D在儿童哮喘治疗中的神奇作用',
+				titleEn: 'Children Sleep Management',
+				cover: getVideoCoverUrl('children9_cover.jpg'),
+				src: getVideoUrl('category-children9.mp4'),
+				category: '儿童',
+				categoryEn: 'Children'
+			},
+			{
+				id: 9.5,
+				title: '维生素D助力儿童呼吸健康',
+				titleEn: 'Children Health Management',
+				cover: getVideoCoverUrl('children10_cover.jpg'),
+				src: getVideoUrl('category-children10.mp4'),
+				category: '儿童',
+				categoryEn: 'Children'
+			},
+
+			// 孕妇分类 - 3个视频
+			{
+				id: 10,
+				title: '孕期维生初产妇的"隐形护盾"如何击退子痫危机?',
+				titleEn: 'Vitamin D and Pregnancy Health',
+				cover: getVideoCoverUrl('preganent_cover1.jpg'),
+				src: getVideoUrl('category-pregnant1.mp4'),
+				category: '孕妇',
+				categoryEn: 'Pregnant Women'
+			},
+			{
+				id: 11,
+				title: '维生素D：孕前糖尿病孕妇的围产健康密钥',
+				titleEn: 'Pregnancy Weight Management',
+				cover: getVideoCoverUrl('preganent_cover2.jpg'),
+				src: getVideoUrl('category-pregnant2.mp4'),
+				category: '孕妇',
+				categoryEn: 'Pregnant Women'
+			},
+			{
+				id: 12,
+				title: '维生素D改善孕期胆汁淤积症',
+				titleEn: 'Pregnancy Exercise Guidance',
+				cover: getVideoCoverUrl('preganent_cover3.jpg'),
+				src: getVideoUrl('category-pregnant3.mp4'),
+				category: '孕妇',
+				categoryEn: 'Pregnant Women'
+			},
+
+			// 成年人分类 - 11个视频
+			{
+				id: 13,
+				title: '补充维生素D治疗对糖尿病足溃疡患者的影响',
+				titleEn: 'Adults Vitamin D Requirements',
+				cover: getVideoCoverUrl('audit_cover1.jpg'),
+				src: getVideoUrl('category-adult1.mp4'),
+				category: '成年人',
+				categoryEn: 'Adults'
+			},
+			{
+				id: 14,
+				title: '维生素D助力慢性鼻-鼻窦炎治疗',
+				titleEn: 'Adults Bone Health',
+				cover: getVideoCoverUrl('audit_cover2.jpg'),
+				src: getVideoUrl('category-adult2.mp4'),
+				category: '成年人',
+				categoryEn: 'Adults'
+			},
+			{
+				id: 15,
+				title: '维生素D对于卒中后抑郁伴睡眠障碍患者的治疗影响',
+				titleEn: 'Adults Endocrine Regulation',
+				cover: getVideoCoverUrl('audit_cover3.jpg'),
+				src: getVideoUrl('category-adult3.mp4'),
+				category: '成年人',
+				categoryEn: 'Adults'
+			},
+			{
+				id: 16,
+				title: '口服维生素D治疗飞秒激光辅助LASIK术后干眼',
+				titleEn: 'Adults Immunity Enhancement',
+				cover: getVideoCoverUrl('audit_cover4.jpg'),
+				src: getVideoUrl('category-adult4.mp4'),
+				category: '成年人',
+				categoryEn: 'Adults'
+			},
+			{
+				id: 17,
+				title: '维生素D如何帮助改善多囊卵巢综合征（PCOS）?',
+				titleEn: 'Adults Cardiovascular Health',
+				cover: getVideoCoverUrl('audit_cover5.jpg'),
+				src: getVideoUrl('category-adult5.mp4'),
+				category: '成年人',
+				categoryEn: 'Adults'
+			},
+			{
+				id: 18,
+				title: '维生素D联合治疗绝经综合征的疗效',
+				titleEn: 'Adults Skin Care',
+				cover: getVideoCoverUrl('audit_cover6.jpg'),
+				src: getVideoUrl('category-adult6.mp4'),
+				category: '成年人',
+				categoryEn: 'Adults'
+			},
+			{
+				id: 19,
+				title: '联合维生素D治疗——减低子宫肌瘤术后复发的"双剑合璧"',
+				titleEn: 'Adults Mental Health',
+				cover: getVideoCoverUrl('audit_cover7.jpg'),
+				src: getVideoUrl('category-adult7.mp4'),
+				category: '成年人',
+				categoryEn: 'Adults'
+			},
+			{
+				id: 20,
+				title: '维生素D在慢性肾炎治疗中的影响',
+				titleEn: 'Adults Exercise Guidance',
+				cover: getVideoCoverUrl('audit_cover8.jpg'),
+				src: getVideoUrl('category-adult8.mp4'),
+				category: '成年人',
+				categoryEn: 'Adults'
+			},
+			{
+				id: 21,
+				title: '维生素D：慢阻肺患者的"隐形守护者"',
+				titleEn: 'Adults Nutritional Supplementation',
+				cover: getVideoCoverUrl('audit_cover9.jpg'),
+				src: getVideoUrl('category-adult9.mp4'),
+				category: '成年人',
+				categoryEn: 'Adults'
+			},
+			{
+				id: 22,
+				title: '维生素D辅助治疗子宫内膜息肉',
+				titleEn: 'Adults Sleep Management',
+				cover: getVideoCoverUrl('audit_cover10.jpg'),
+				src: getVideoUrl('category-adult10.mp4'),
+				category: '成年人',
+				categoryEn: 'Adults'
+			},
+			{
+				id: 23,
+				title: '维生素D对于不孕患者的"妊娠助力"',
+				titleEn: 'Adults Stress Management',
+				cover: getVideoCoverUrl('audit_cover11.jpg'),
+				src: getVideoUrl('category-adult11.mp4'),
+				category: '成年人',
+				categoryEn: 'Adults'
+			},
+
+			// 老年分类 - 4个视频
+			{
+				id: 24,
+				title: '维生素D联合益生菌治疗老年痴呆',
+				titleEn: 'Elderly Vitamin D Supplementation',
+				cover: getVideoCoverUrl('oldman_cover1.jpg'),
+				src: getVideoUrl('category-oldMan1.mp4'),
+				category: '老年',
+				categoryEn: 'Old Age'
+			},
+			{
+				id: 25,
+				title: '补充维生素D对支气管扩张患者的影响',
+				titleEn: 'Elderly Bone Health',
+				cover: getVideoCoverUrl('oldman_cover2.jpg'),
+				src: getVideoUrl('category-oldMan2.mp4'),
+				category: '老年',
+				categoryEn: 'Old Age'
+			},
+			{
+				id: 26,
+				title: '维生素D：腹泻型肠易激综合征的"隐形守护者"',
+				titleEn: 'Elderly Cardiovascular Care',
+				cover: getVideoCoverUrl('oldman_cover3.jpg'),
+				src: getVideoUrl('category-oldMan3.mp4'),
+				category: '老年',
+				categoryEn: 'Old Age'
+			},
+			{
+				id: 27,
+				title: '维生素Ｄ对老年慢性肌肉骨骼疼痛患者抑郁症状的影响',
+				titleEn: 'Elderly Cognitive Function',
+				cover: getVideoCoverUrl('oldman_cover4.jpg'),
+				src: getVideoUrl('category-oldMan4.mp4'),
+				category: '老年',
+				categoryEn: 'Old Age'
+			}
 		],
 		// 视频播放相关数据
 		isPlaying: false,
@@ -463,12 +425,12 @@
 		currentPage: 0,
 		// 过滤后的视频列表
 		filteredVideoList: [],
-	// 二维码相关数据
-	showQRCode: false,
-	qrCodeImage: '', // 动态生成，初始为空
-	qrCodeUrl: '',
-	// 当前页面的基础URL
-	baseUrl: window.location.origin,
+		// 二维码相关数据
+		showQRCode: false,
+		qrCodeImage: '', // 动态生成，初始为空
+		qrCodeUrl: '',
+		// 当前页面的基础URL
+		baseUrl: window.location.origin,
 		// 大成科普文字内容
 		scienceContent: {
 			title: '大成科普',
@@ -477,6 +439,45 @@
 			moreVideosText: '更多相关视频'
 		}
 	})
+
+	// 初始化图片数据（需要在data定义后进行）
+	data.sciencePictures = [{
+			id: 1,
+			src: data.images.kepu1,
+			alt: '科普图片1',
+			category: '儿童',
+			categoryEn: 'Children',
+			title: '儿童',
+			titleEn: 'Children'
+		},
+		{
+			id: 2,
+			src: data.images.kepu2,
+			alt: '科普图片2',
+			category: '孕妇',
+			categoryEn: 'Pregnant Women',
+			title: '孕妇',
+			titleEn: 'Pregnant Woman'
+		},
+		{
+			id: 3,
+			src: data.images.kepu3,
+			alt: '科普图片3',
+			category: '成年人',
+			categoryEn: 'Adults',
+			title: '成年人',
+			titleEn: 'Adults'
+		},
+		{
+			id: 4,
+			src: data.images.kepu4,
+			alt: '科普图片4',
+			category: '老年',
+			categoryEn: 'Old Age',
+			title: '老年',
+			titleEn: 'Old Age'
+		}
+	]
 
 	// 视频播放器引用
 	const videoPlayerRef = ref(null)
@@ -524,17 +525,18 @@
 			// 生产环境，确保使用正确的域名
 			targetUrl = `${data.baseUrl}/#/science?category=${categoryIndex}`
 		}
-		
+
 		console.log('生成二维码URL:', targetUrl)
 		console.log('当前baseUrl:', data.baseUrl)
-		
+
 		// 使用在线二维码生成API动态生成二维码图片
 		// 使用qrserver.com API生成二维码，支持不同尺寸
-		const qrCodeApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(targetUrl)}&format=png&ecc=M&margin=10&color=000000&bgcolor=FFFFFF`
-		
+		const qrCodeApiUrl =
+			`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(targetUrl)}&format=png&ecc=M&margin=10&color=000000&bgcolor=FFFFFF`
+
 		data.qrCodeUrl = targetUrl
 		data.qrCodeImage = qrCodeApiUrl
-		
+
 		console.log('生成的二维码图片URL:', qrCodeApiUrl)
 		console.log('二维码包含的URL:', targetUrl)
 	}
@@ -547,58 +549,58 @@
 			console.error('选中的图片不存在')
 			return
 		}
-		
+
 		// 停止当前播放的视频
 		if (videoPlayerRef.value) {
 			videoPlayerRef.value.pause()
 		}
 		data.isPlaying = false
-		
+
 		// 更新当前选中的分类索引
 		data.currentCategoryIndex = categoryIndex
 		data.selectedVideoIndex = categoryIndex
-		
+
 		// 根据分类筛选视频
-		data.filteredVideoList = data.videoList.filter(video => 
+		data.filteredVideoList = data.videoList.filter(video =>
 			video.category === selectedPicture.category
 		)
-		
+
 		// 重置到第一页
 		data.currentPage = 0
-		
+
 		console.log('筛选后的视频列表:', data.filteredVideoList)
 		console.log('当前分类:', selectedPicture.category, selectedPicture.categoryEn)
-		
+
 		// 生成分类对应的二维码URL
 		generateQRCodeForCategory(selectedPicture.category, categoryIndex)
-		
+
 		// 显示二维码
 		data.showQRCode = true
-		
-	// 默认选中第一个视频，但不自动播放
-	if (data.filteredVideoList.length > 0) {
-		const firstVideo = data.filteredVideoList[0]
-		data.currentVideo = firstVideo.src
-		data.currentVideoTitle = firstVideo.title
-		data.currentVideoCover = firstVideo.cover
-		data.currentCategory = firstVideo.category
-		data.currentCategoryEn = firstVideo.categoryEn
-		data.currentVideoTitleDisplay = firstVideo.title
-		data.currentVideoTitleEn = firstVideo.titleEn
-		data.currentVideoIndex = 0
-		
-		// 加载视频但不播放
-		if (videoPlayerRef.value) {
-			videoPlayerRef.value.load()
+
+		// 默认选中第一个视频，但不自动播放
+		if (data.filteredVideoList.length > 0) {
+			const firstVideo = data.filteredVideoList[0]
+			data.currentVideo = firstVideo.src
+			data.currentVideoTitle = firstVideo.title
+			data.currentVideoCover = firstVideo.cover
+			data.currentCategory = firstVideo.category
+			data.currentCategoryEn = firstVideo.categoryEn
+			data.currentVideoTitleDisplay = firstVideo.title
+			data.currentVideoTitleEn = firstVideo.titleEn
+			data.currentVideoIndex = 0
+
+			// 加载视频但不播放
+			if (videoPlayerRef.value) {
+				videoPlayerRef.value.load()
+			}
+		} else {
+			// 如果没有视频，清空当前视频
+			data.currentVideo = ''
+			data.currentVideoTitle = ''
+			data.currentVideoCover = ''
+			data.currentVideoIndex = -1
 		}
-	} else {
-		// 如果没有视频，清空当前视频
-		data.currentVideo = ''
-		data.currentVideoTitle = ''
-		data.currentVideoCover = ''
-		data.currentVideoIndex = -1
 	}
-}
 
 	// 播放第一个视频
 	const playFirstVideo = () => {
@@ -639,26 +641,26 @@
 	const selectPage = (pageIndex) => {
 		// 更新当前页码，video-grid会自动刷新显示对应页的视频
 		data.currentPage = pageIndex
-		
+
 		// 滚动到video-grid，让视频可见
 		setTimeout(() => {
 			const videoGrid = document.querySelector('.video-grid')
 			const scrollContainer = document.querySelector('.el-main')
-			
+
 			if (videoGrid && scrollContainer) {
 				const isMobile = window.innerWidth <= 768
 				const headerOffset = isMobile ? 100 : 80
-				
+
 				// 计算video-grid的位置
 				const gridRect = videoGrid.getBoundingClientRect()
 				const containerRect = scrollContainer.getBoundingClientRect()
-				
+
 				// video-grid在滚动容器内的绝对位置
 				const gridAbsoluteTop = scrollContainer.scrollTop + (gridRect.top - containerRect.top)
-				
+
 				// 目标位置 = video-grid位置 - 偏移量
 				const targetScroll = Math.max(0, gridAbsoluteTop - headerOffset)
-				
+
 				// 滚动到目标位置
 				scrollContainer.scrollTo({
 					top: targetScroll,
@@ -672,17 +674,17 @@
 	const selectVideo = (video) => {
 		console.log('选择视频:', video.title)
 		switchVideo(video)
-		
+
 		// 滚动到视频播放区域
 		setTimeout(() => {
 			const videoPlayerElement = document.getElementById('video-player-section')
 			if (videoPlayerElement) {
 				const isMobile = window.innerWidth <= 768
-				
+
 				// 移动端：滚动到中间位置
 				// PC端：滚动到起始位置（避免遮挡菜单栏）
-				videoPlayerElement.scrollIntoView({ 
-					behavior: 'smooth', 
+				videoPlayerElement.scrollIntoView({
+					behavior: 'smooth',
 					block: 'center'
 				})
 			}
@@ -719,32 +721,32 @@
 			return
 		}
 		console.log('切换视频:', video.title, '分类:', video.category, video.categoryEn)
-		
+
 		// 检查是否是同一个视频（基于filteredVideoList中的索引）
 		const videoIndex = data.filteredVideoList.findIndex(v => v.id === video.id)
 		const isSameVideo = data.currentVideoIndex === videoIndex
-		
+
 		data.currentVideo = video.src
 		data.currentVideoTitle = video.title
 		data.currentVideoCover = video.cover
 		data.currentCategory = video.category
 		data.currentCategoryEn = video.categoryEn
-		
+
 		// 更新视频标题显示
 		data.currentVideoTitleDisplay = video.title
 		data.currentVideoTitleEn = video.titleEn
-		
+
 		// 更新当前视频索引（基于filteredVideoList中的索引）
 		data.currentVideoIndex = videoIndex
-		
+
 		console.log('当前分类已更新:', data.currentCategory, data.currentCategoryEn)
 		console.log('当前视频标题已更新:', data.currentVideoTitleDisplay, data.currentVideoTitleEn)
 		console.log('当前视频索引:', data.currentVideoIndex)
-		
+
 		// 使用VideoPlayer组件的方法
 		if (videoPlayerRef.value) {
 			videoPlayerRef.value.load()
-			
+
 			if (isSameVideo) {
 				// 如果是同一个视频，切换播放/暂停状态
 				if (data.isPlaying) {
@@ -771,14 +773,14 @@
 	const checkUrlParams = () => {
 		console.log('当前URL:', window.location.href)
 		console.log('当前hash:', window.location.hash)
-		
+
 		// 解析hash中的参数，格式为 #/science?category=0
 		const hashParts = window.location.hash.split('?')
 		if (hashParts.length > 1) {
 			const urlParams = new URLSearchParams(hashParts[1])
 			const categoryParam = urlParams.get('category')
 			console.log('解析到的category参数:', categoryParam)
-			
+
 			if (categoryParam !== null) {
 				const categoryIndex = parseInt(categoryParam)
 				console.log('解析到的categoryIndex:', categoryIndex)
@@ -789,16 +791,16 @@
 				}
 			}
 		}
-		
+
 		// 如果没有有效的URL参数，默认选择第一个分类
 		console.log('没有有效的URL参数，默认选择第一个分类')
 		selectCategory(0)
 	}
-	
+
 	// 保存二维码到手机
 	const saveQRCode = () => {
 		if (!data.qrCodeImage) return
-		
+
 		// 创建临时链接下载
 		const link = document.createElement('a')
 		link.href = data.qrCodeImage
@@ -806,11 +808,11 @@
 		document.body.appendChild(link)
 		link.click()
 		document.body.removeChild(link)
-		
+
 		// 显示提示信息
 		showSaveTip()
 	}
-	
+
 	// 显示保存提示
 	const showSaveTip = () => {
 		// 创建提示元素
@@ -830,7 +832,7 @@
 			pointer-events: none;
 		`
 		document.body.appendChild(tip)
-		
+
 		// 2秒后移除提示
 		setTimeout(() => {
 			if (document.body.contains(tip)) {
@@ -846,9 +848,9 @@
 	const initScrollAnimation = () => {
 		const observerOptions = {
 			threshold: 0,
-			rootMargin: '0px 0px 150px 0px'  // 提前150px触发动画
+			rootMargin: '0px 0px 150px 0px' // 提前150px触发动画
 		}
-		
+
 		const observer = new IntersectionObserver((entries) => {
 			entries.forEach(entry => {
 				if (entry.isIntersecting) {
@@ -856,7 +858,7 @@
 				}
 			})
 		}, observerOptions)
-		
+
 		// 观察所有需要动画的元素
 		const animateElements = document.querySelectorAll('.animate-on-scroll')
 		animateElements.forEach(el => observer.observe(el))
@@ -866,7 +868,7 @@
 	onMounted(() => {
 		// 检查URL参数并选择对应分类
 		checkUrlParams()
-		
+
 		// 初始化滚动动画
 		setTimeout(() => {
 			initScrollAnimation()
@@ -932,7 +934,7 @@
 		.science-title {
 			font-size: 1.4rem !important;
 		}
-		
+
 		.science-subtitle {
 			font-size: 1.1rem !important;
 		}
@@ -946,7 +948,7 @@
 		.science-title {
 			font-size: 1.6rem !important;
 		}
-		
+
 		.science-subtitle {
 			font-size: 1rem !important;
 		}
@@ -977,7 +979,7 @@
 		flex-shrink: 0;
 		width: 100%;
 	}
-	
+
 	.video-player {
 		margin: 2rem auto;
 		width: 100%;
@@ -985,7 +987,7 @@
 		flex-shrink: 0;
 		background: transparent;
 	}
-	
+
 	.video-grid {
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
@@ -1078,11 +1080,11 @@
 		height: 100%;
 		cursor: pointer;
 		transition: transform 0.3s ease;
-		
+
 		&:hover {
 			transform: scale(1.05);
 		}
-		
+
 		&:active {
 			transform: scale(0.95);
 		}
@@ -1162,8 +1164,8 @@
 		opacity: 0;
 		transform: translateY(50px) scale(0.95);
 		transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
-		            transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-		
+			transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+
 		&.visible {
 			opacity: 1;
 			transform: translateY(0) scale(1);
@@ -1296,11 +1298,14 @@
 	}
 
 	@keyframes pulse {
-		0%, 100% {
+
+		0%,
+		100% {
 			transform: scale(1.2);
 		}
+
 		50% {
-		transform: scale(1.25);
+			transform: scale(1.25);
 		}
 	}
 
@@ -1461,7 +1466,7 @@
 		justify-content: space-between;
 		align-items: center;
 		padding: 0.8rem 2rem;
-		background:transparent;
+		background: transparent;
 		position: absolute;
 		top: 0;
 		left: 0;
@@ -1634,12 +1639,29 @@
 	}
 
 	// 图标样式
-	.icon-play::before { content: '▶'; }
-	.icon-pause::before { content: '⏸'; }
-	.icon-backward::before { content: '⏪'; }
-	.icon-forward::before { content: '⏩'; }
-	.icon-maximize::before { content: '⛶'; }
-	.icon-minimize::before { content: '⛷'; }
+	.icon-play::before {
+		content: '▶';
+	}
+
+	.icon-pause::before {
+		content: '⏸';
+	}
+
+	.icon-backward::before {
+		content: '⏪';
+	}
+
+	.icon-forward::before {
+		content: '⏩';
+	}
+
+	.icon-maximize::before {
+		content: '⛶';
+	}
+
+	.icon-minimize::before {
+		content: '⛷';
+	}
 
 	.home-footer {
 		width: 100%;
@@ -1655,76 +1677,77 @@
 			display: flex;
 			flex-direction: column;
 		}
-		
+
 		.science-bg {
 			height: 15vh;
 			min-height: 120px;
 		}
-		
+
 		.science-text {
 			position: absolute;
 			top: 60px;
 			text-align: center;
 			z-index: 2;
 		}
-		
+
 		.science-title {
 			font-size: 1.6rem !important;
 		}
-		.science-subtitle{
+
+		.science-subtitle {
 			margin-top: 1rem !important;
 		}
-		
+
 		.video-title-item {
 			font-size: 0.9rem !important;
 			color: #9D9D9D;
 		}
-		
+
 		.science-image {
 			width: 60%;
 			max-width: 600px;
 			height: auto;
 			aspect-ratio: 2.5/1;
 		}
-		
+
 		.science-pictures {
 			margin: 3rem auto;
 			max-width: 1200px;
 			width: 95%;
 		}
-		
+
 		.science-picture-item {
 			height: 8rem;
 			min-height: 120px;
 			background: transparent;
 		}
-		
+
 		.science-picture-item.selected {
 			flex: 0 0 25rem;
 			height: 10rem;
 		}
-		
+
 		.science-picture-item.unselected {
 			flex: 0.8;
 			height: 9rem;
 		}
-		
+
 		.science-picture {
 			object-fit: contain;
 		}
-		
+
 		.video-category-section {
 			width: 14rem;
 			height: 5rem;
 			display: none;
 		}
-		
+
 		.video-category-section[style*="display: block"],
 		.video-category-section[style*="display: flex"] {
 			width: 14rem !important;
 			height: 5rem !important;
 		}
-		
+
 		.pc-play-button {
 			position: absolute;
 			top: 50%;
@@ -1740,39 +1763,39 @@
 			transition: all 0.3s ease;
 			z-index: 10;
 		}
-		
+
 		.pc-play-button:hover {
 			transform: translateY(-50%) scale(1.1);
 		}
-		
+
 		.pc-play-icon {
 			width: 30px;
 			height: 30px;
 			object-fit: contain;
 		}
-		
+
 		.video-player {
 			margin: 2rem auto;
 			max-width: 1200px;
 			width: 95%;
 			background: transparent;
 		}
-		
-	.video-container {
-		margin: 0 1rem;
-		background: transparent;
-	}
-		
+
+		.video-container {
+			margin: 0 1rem;
+			background: transparent;
+		}
+
 		.video-content {
 			height: 800px;
 		}
-		
+
 		.video-description {
 			margin: 2rem auto;
 			max-width: 1200px;
 			width: 95%;
 		}
-		
+
 		.description-text {
 			display: -webkit-box;
 			-webkit-line-clamp: 3;
@@ -1785,62 +1808,62 @@
 			font-size: 0.9rem;
 			line-height: 2.5 !important;
 		}
-		
+
 		.video-grid {
 			margin: 3rem auto 0;
 			max-width: 1000px;
 			width: 90%;
 			gap: 2rem;
 		}
-		
+
 		.video-item {
 			margin-bottom: 0rem;
 		}
-		
+
 		.video-cover {
 			height: 9rem;
 			border-radius: 12px;
 			margin-bottom: 0.5rem;
 		}
-		
+
 		.cover-image {
 			object-fit: cover;
 			border-radius: 12px;
 		}
-		
+
 		.divider-line {
 			margin: 3rem auto 0;
 			max-width: 1200px;
 			width: 95%;
 		}
-		
+
 		.more-videos-btn {
 			width: 120px;
 			height: 35px;
 			font-size: 0.8rem;
 		}
-		
+
 		.more-videos-text {
 			font-size: 0.9rem !important;
 		}
-		
+
 		.video-index-indicator {
 			margin: 2rem auto;
 			max-width: 1200px;
 			width: 95%;
 		}
-		
+
 		.index-dot {
 			width: 12px;
 			height: 12px;
 		}
-		
+
 		.index-item {
 			width: 24px;
 			height: 24px;
 			font-size: 12px;
 		}
-		
+
 		.qr-code-section {
 			margin: 3rem auto 6rem auto !important;
 			max-width: 1200px;
@@ -1848,82 +1871,82 @@
 			display: flex;
 			justify-content: center;
 		}
-		
+
 		.description-text {
 			font-size: 1.0rem;
 			line-height: 1.6rem;
 		}
 	}
-	
+
 	@media (min-width: 1600px) {
 		.science-container {
 			min-height: 100vh;
 		}
-		
+
 		.science-bg {
 			height: 18vh;
 			min-height: 150px;
 		}
-		
+
 		.science-text {
 			position: absolute;
 			top: 80px;
 			text-align: center;
 			z-index: 2;
 		}
-		
+
 		.science-title {
 			font-size: 1.6rem !important;
 		}
-		
+
 		.video-title-item {
 			font-size: 0.9rem !important;
 			color: #9D9D9D;
 		}
-		
+
 		.science-image {
 			width: 50%;
 			max-width: 800px;
 			height: auto;
 			aspect-ratio: 2.2/1;
 		}
-		
+
 		.science-pictures {
 			max-width: 1400px;
 			width: 90%;
 		}
-		
+
 		.science-picture-item {
 			height: 9rem;
 			min-height: 140px;
 			background: transparent;
 		}
-		
+
 		.science-picture-item.selected {
 			flex: 0 0 30rem;
 			height: 12rem;
 		}
-		
+
 		.science-picture-item.unselected {
 			height: 10rem;
 		}
-		
+
 		.science-picture {
 			object-fit: contain;
 		}
-		
+
 		.video-category-section {
 			width: 14rem;
 			height: 5rem;
 			display: none;
 		}
-		
+
 		.video-category-section[style*="display: block"],
 		.video-category-section[style*="display: flex"] {
 			width: 14rem !important;
 			height: 5rem !important;
 		}
-		
+
 		.pc-play-button {
 			position: absolute;
 			top: 50%;
@@ -1939,38 +1962,38 @@
 			transition: all 0.3s ease;
 			z-index: 10;
 		}
-		
+
 		.pc-play-button:hover {
 			transform: translateY(-50%) scale(1.1);
 		}
-		
+
 		.pc-play-icon {
 			width: 30px;
 			height: 30px;
 			object-fit: contain;
 		}
-		
+
 		.video-player {
 			max-width: 1400px;
 			width: 90%;
 			background: transparent;
 		}
-		
-	.video-container {
-		margin: 0 1rem;
-		background: transparent;
-	}
-		
+
+		.video-container {
+			margin: 0 1rem;
+			background: transparent;
+		}
+
 		.video-content {
 			height: 900px;
 		}
-		
+
 		.video-description {
 			margin: 2rem auto;
 			max-width: 1400px;
 			width: 90%;
 		}
-		
+
 		.description-text {
 			display: -webkit-box;
 			-webkit-line-clamp: 3;
@@ -1983,47 +2006,47 @@
 			font-size: 1.1rem;
 			line-height: 2.5 !important;
 		}
-		
+
 		.video-grid {
 			margin: 3rem auto 0;
 			max-width: 1100px;
 			width: 85%;
 			gap: 3rem;
 		}
-		
+
 		.video-cover {
 			height: 10rem;
 			border-radius: 12px;
 			margin-bottom: 0.5rem;
 		}
-		
+
 		.cover-image {
 			object-fit: cover;
 			border-radius: 12px;
 		}
-		
+
 		.divider-line {
 			max-width: 1400px;
 			width: 90%;
 		}
-		
+
 		.video-index-indicator {
 			margin: 2rem auto;
 			max-width: 1400px;
 			width: 90%;
 		}
-		
+
 		.index-dot {
 			width: 14px;
 			height: 14px;
 		}
-		
+
 		.index-item {
 			width: 28px;
 			height: 28px;
 			font-size: 14px;
 		}
-		
+
 		// 二维码区域样式 - PC端
 		.qr-code-section {
 			margin: 3rem auto 6rem auto !important;
@@ -2032,7 +2055,7 @@
 			display: flex;
 			justify-content: center;
 		}
-		
+
 		.qr-code-container {
 			background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
 			border-radius: 20px;
@@ -2043,7 +2066,7 @@
 			position: relative;
 			overflow: hidden;
 		}
-		
+
 		.qr-code-container::before {
 			content: '';
 			position: absolute;
@@ -2054,12 +2077,17 @@
 			background: linear-gradient(45deg, transparent, rgba(110, 186, 68, 0.1), transparent);
 			animation: shimmer 3s infinite;
 		}
-		
+
 		@keyframes shimmer {
-			0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
-			100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+			0% {
+				transform: translateX(-100%) translateY(-100%) rotate(45deg);
+			}
+
+			100% {
+				transform: translateX(100%) translateY(100%) rotate(45deg);
+			}
 		}
-		
+
 		.qr-code-wrapper {
 			background: white;
 			border-radius: 15px;
@@ -2069,12 +2097,12 @@
 			z-index: 1;
 			display: inline-block;
 		}
-		
+
 		.qr-code-image-container {
 			position: relative;
 			display: inline-block;
 		}
-		
+
 		.qr-code-image {
 			width: 140px;
 			height: 140px;
@@ -2084,25 +2112,25 @@
 			cursor: pointer;
 			user-select: none;
 		}
-		
+
 		.qr-code-image:hover {
 			transform: scale(1.05);
 		}
-		
+
 		.qr-code-image:active {
 			transform: scale(0.98);
 		}
-		
+
 		.qr-code-tip {
 			margin-top: 1rem !important;
 			text-align: center;
 		}
-		
+
 		.qr-code-tip-text {
 			text-align: center;
 			line-height: 1.2;
 		}
-		
+
 		.qr-code-tip-line1 {
 			font-size: 1.2rem;
 			color: #6EBA44;
@@ -2110,14 +2138,14 @@
 			letter-spacing: 0.5px;
 			margin-bottom: 0.8rem;
 		}
-		
+
 		.qr-code-tip-line2 {
 			font-size: 1.1rem;
 			color: #6f6f6f;
 			font-weight: 400;
 			letter-spacing: 0.3px;
 		}
-		
+
 	}
 
 	/* Redmi 14C 等设备适配 - 更精确的断点 */
@@ -2126,12 +2154,13 @@
 			overflow-x: hidden;
 			min-height: auto;
 		}
+
 		.home-footer {
 			width: 100%;
 			margin-top: 0.3rem;
 			padding: 0;
 		}
-		
+
 		.science-pictures {
 			margin: 0.2rem 2rem;
 			max-width: calc(100vw - 4rem);
@@ -2152,15 +2181,15 @@
 		.video-category-section.active .category-content {
 			transform: translateY(-10px);
 		}
-		
+
 		.pc-play-button {
 			display: none;
 		}
-		
+
 		.category-play-btn {
 			display: block;
 		}
-		
+
 		.category-content {
 			display: flex;
 			align-items: center;
@@ -2169,7 +2198,7 @@
 			padding: 0.5rem;
 			transition: transform 0.3s ease;
 		}
-		
+
 		.category-text {
 			align-items: flex-start;
 			text-align: left;
@@ -2254,6 +2283,7 @@
 			overflow-x: hidden;
 			min-height: auto;
 		}
+
 		.home-footer {
 			width: 100%;
 			margin-top: 0.5rem;
@@ -2293,11 +2323,11 @@
 			height: 45px;
 			z-index: 10;
 		}
-		
+
 		.pc-play-button {
 			display: none;
 		}
-		
+
 		.category-play-btn {
 			display: block;
 		}
@@ -2381,14 +2411,14 @@
 		}
 
 
-	.video-description {
-		margin-top: 0rem !important;
-		margin-bottom: 0;
-		width: calc(100vw - 2rem);
-		margin-left: 1rem;
-		margin-right: 1rem;
-		text-align: center;
-	}
+		.video-description {
+			margin-top: 0rem !important;
+			margin-bottom: 0;
+			width: calc(100vw - 2rem);
+			margin-left: 1rem;
+			margin-right: 1rem;
+			text-align: center;
+		}
 
 		.description-text {
 			font-size: 0.8rem !important;
@@ -2479,10 +2509,10 @@
 			overflow: hidden;
 		}
 
-	.video-title-item {
-		font-size: 0.65rem !important;
-		color: #9D9D9D;
-	}
+		.video-title-item {
+			font-size: 0.65rem !important;
+			color: #9D9D9D;
+		}
 
 		.play-icon-overlay {
 			width: 30px;
@@ -2577,7 +2607,7 @@
 			display: flex;
 			justify-content: center;
 		}
-		
+
 		.qr-code-container {
 			background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
 			border-radius: 16px;
@@ -2588,7 +2618,7 @@
 			position: relative;
 			overflow: hidden;
 		}
-		
+
 		.qr-code-container::before {
 			content: '';
 			position: absolute;
@@ -2599,7 +2629,7 @@
 			background: linear-gradient(45deg, transparent, rgba(110, 186, 68, 0.08), transparent);
 			animation: shimmer 3s infinite;
 		}
-		
+
 		.qr-code-wrapper {
 			background: white;
 			border-radius: 12px;
@@ -2609,12 +2639,12 @@
 			z-index: 1;
 			display: inline-block;
 		}
-		
+
 		.qr-code-image-container {
 			position: relative;
 			display: inline-block;
 		}
-		
+
 		.qr-code-image {
 			width: 120px;
 			height: 120px;
@@ -2624,25 +2654,25 @@
 			cursor: pointer;
 			user-select: none;
 		}
-		
+
 		.qr-code-image:hover {
 			transform: scale(1.05);
 		}
-		
+
 		.qr-code-image:active {
 			transform: scale(0.98);
 		}
-		
+
 		.qr-code-tip {
 			margin-top: 0.5rem;
 			text-align: center;
 		}
-		
+
 		.qr-code-tip-text {
 			text-align: center;
 			line-height: 1.2;
 		}
-		
+
 		.qr-code-tip-line1 {
 			font-size: 0.9rem;
 			color: #6EBA44;
@@ -2650,14 +2680,14 @@
 			letter-spacing: 0.5px;
 			margin-bottom: 0.3rem;
 		}
-		
+
 		.qr-code-tip-line2 {
 			font-size: 0.8rem;
 			color: #6f6f6f;
 			font-weight: 400;
 			letter-spacing: 0.3px;
 		}
-		
+
 		/* 强制手机端更多相关视频字体大小 */
 		.science-container .divider-line .more-videos-btn .more-videos-text {
 			font-size: 0.75rem !important;
@@ -2700,11 +2730,11 @@
 		.video-category-section.active .category-content {
 			transform: translateY(-10px);
 		}
-		
+
 		.pc-play-button {
 			display: none;
 		}
-		
+
 		.category-play-btn {
 			display: block;
 		}
@@ -2794,11 +2824,11 @@
 		}
 
 
-	.video-description {
-		margin: 0.5rem 1rem;
-		max-width: calc(100vw - 2rem);
-		text-align: center;
-	}
+		.video-description {
+			margin: 0.5rem 1rem;
+			max-width: calc(100vw - 2rem);
+			text-align: center;
+		}
 
 		.description-text {
 			font-size: 0.7rem;
@@ -2988,7 +3018,7 @@
 			display: flex;
 			justify-content: center;
 		}
-		
+
 		.qr-code-container {
 			background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
 			border-radius: 14px;
@@ -2999,7 +3029,7 @@
 			position: relative;
 			overflow: hidden;
 		}
-		
+
 		.qr-code-container::before {
 			content: '';
 			position: absolute;
@@ -3010,7 +3040,7 @@
 			background: linear-gradient(45deg, transparent, rgba(110, 186, 68, 0.06), transparent);
 			animation: shimmer 3s infinite;
 		}
-		
+
 		.qr-code-wrapper {
 			background: white;
 			border-radius: 10px;
@@ -3020,12 +3050,12 @@
 			z-index: 1;
 			display: inline-block;
 		}
-		
+
 		.qr-code-image-container {
 			position: relative;
 			display: inline-block;
 		}
-		
+
 		.qr-code-image {
 			width: 100px;
 			height: 100px;
@@ -3035,25 +3065,25 @@
 			cursor: pointer;
 			user-select: none;
 		}
-		
+
 		.qr-code-image:hover {
 			transform: scale(1.05);
 		}
-		
+
 		.qr-code-image:active {
 			transform: scale(0.98);
 		}
-		
+
 		.qr-code-tip {
 			margin-top: 0.4rem;
 			text-align: center;
 		}
-		
+
 		.qr-code-tip-text {
 			text-align: center;
 			line-height: 1.2;
 		}
-		
+
 		.qr-code-tip-line1 {
 			font-size: 0.8rem;
 			color: #6EBA44;
@@ -3061,18 +3091,18 @@
 			letter-spacing: 0.3px;
 			margin-bottom: 0.25rem;
 		}
-		
+
 		.qr-code-tip-line2 {
 			font-size: 0.7rem;
 			color: #6f6f6f;
 			font-weight: 400;
 			letter-spacing: 0.2px;
 		}
-		
+
 		/* 强制手机端更多相关视频字体大小 */
 		.science-container .divider-line .more-videos-btn .more-videos-text {
 			font-size: 0.75rem !important;
 		}
-		
+
 	}
 </style>
