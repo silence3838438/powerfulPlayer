@@ -434,7 +434,7 @@ onUnmounted(() => {
 
 .tab-content {
 	min-height: 300px;
-	margin-top: 3rem;
+	margin-top: 3.5rem;
 }
 
 .content-item {
@@ -523,8 +523,8 @@ onUnmounted(() => {
 	}
 	
 	.content-item .paragraph {
-		font-size: 1.1rem;
-		line-height: 1.8rem;
+		font-size: 1.2rem;
+		line-height: 3rem;
 		
 		&.secondary {
 			margin-top: 3rem !important;
@@ -569,17 +569,17 @@ onUnmounted(() => {
 	}
 	
 	.product-table {
-		margin: 26rem auto 100px auto;
+		margin: 20rem auto 100px auto;
 	}
 	
 	.tab-item {
 		padding: 2rem 4.5rem;
-		font-size: 1.3rem;
+		font-size: 1.5rem;
 	}
 	
 	.content-item .paragraph {
 		font-size: 1.1rem;
-		line-height: 2rem;
+		line-height: 3rem;
 		
 		&.secondary {
 			margin-top: 3.5rem !important;
@@ -674,6 +674,10 @@ onUnmounted(() => {
 		flex-shrink: 0;
 	}
 	
+	.tab-content {
+		margin-top: 1.5rem;
+	}
+	
 	.content-item .paragraph {
 		font-size: 0.8rem !important;
 		line-height: 1.6;
@@ -729,7 +733,7 @@ onUnmounted(() => {
 	}
 	
 	.product-table {
-		margin: 10rem 0 1rem 0 !important;
+		margin: 12rem 0 1rem 0 !important;
 		width: 100vw;
 		margin-left: calc(-50vw + 50%);
 	}
@@ -745,21 +749,21 @@ onUnmounted(() => {
 	}
 	
 	.tab-item {
-		padding: 0.5rem 0.6rem;
-		font-size: 0.65rem;
+		padding: 0.5rem 0.8rem;
+		font-size: 1rem;
 		min-width: 80px;
 		white-space: nowrap;
 		flex-shrink: 0;
 	}
 	
 	.tab-content {
-		min-height: 200px;
-		padding: 1rem 0;
+		padding: 0;
+		margin-top: 3rem;
 	}
 	
 	.content-item .paragraph {
 		font-size: 0.8rem !important;
-		line-height: 1.6;
+		line-height: 2;
 		padding: 0 2rem;
 		text-align: center;
 		word-break: keep-all;

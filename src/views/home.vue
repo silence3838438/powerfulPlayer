@@ -34,8 +34,9 @@
 				</div>
 			</div>
 
-			<!-- 人群分类卡片 -->
-			<div class="people-category animate-on-scroll">
+		<!-- 人群分类卡片 -->
+		<div class="people-category-wrapper animate-on-scroll">
+			<div class="people-category">
 				<div 
 					v-for="(category, index) in data.peopleCategories" 
 					:key="index" 
@@ -50,6 +51,7 @@
 					</div>
 				</div>
 			</div>
+		</div>
 
 			<!-- 沙滩场景图 -->
 			<div class="beach-view animate-on-scroll" :style="{ backgroundImage: `url(${data.images.home2})` }"></div>
@@ -361,14 +363,22 @@ onBeforeUnmount(() => {
 }
 
 // ============ 人群分类卡片 ============
+// 人群分类外层容器
+.people-category-wrapper {
+	overflow: hidden;
+	width: 100%;
+	position: relative;
+	margin: 2rem auto 0 auto;
+	padding: 0 0rem;
+}
+
 .people-category {
 	display: flex;
 	flex-direction: row;
-	justify-content: space-between;
 	align-items: center;
-	margin: 10px 10px 0 10px;
+	justify-content: center;
 	gap: 10px;
-	@include gpu-acceleration;
+	width: 100%;
 }
 
 .category-item {
@@ -630,6 +640,10 @@ onBeforeUnmount(() => {
 		min-height: 90vh;
 	}
 	
+	.people-category-wrapper {
+		padding: 0 2rem;
+	}
+	
 	.healthy-title {
 		font-size: 0.8rem;
 	}
@@ -664,10 +678,7 @@ onBeforeUnmount(() => {
 	
 	// 人群分类
 	.people-category {
-		margin: 20px auto 0 auto;
-		gap: 1.5rem;
-		max-width: 1000px;
-		justify-content: center;
+		gap: 2.5rem !important;
 	}
 	
 	.category-item {
@@ -770,11 +781,12 @@ onBeforeUnmount(() => {
 		font-size: 1rem !important;
 	}
 	
+	.people-category-wrapper {
+		margin: 35px auto 0 auto;
+	}
+	
 	.people-category {
-		margin: 20px auto 0 auto;
 		gap: 2rem;
-		max-width: 1200px;
-		justify-content: center;
 	}
 	
 	.category-item {
@@ -844,6 +856,196 @@ onBeforeUnmount(() => {
 	}
 }
 
+// 中等手机适配  
+@media (max-width: 1000px) {
+	.home-container {
+		overflow-x: hidden;
+		width: 100%;
+	}
+	
+	.carousel-view {
+		height: 45vh !important;
+		width: 100vw;
+		margin-left: calc(-50vw + 50%);
+		margin-right: calc(-50vw + 50%);
+		
+		&:hover {
+			transform: scale(1.05) translateZ(0);
+		}
+		
+		&:active {
+			transform: scale(1.08) translateZ(0);
+		}
+	}
+	
+	:deep(.el-carousel),
+	:deep(.el-carousel__container),
+	:deep(.el-carousel-item) {
+		width: 100vw !important;
+		height: 45vh !important;
+		position: relative !important;
+	}
+	
+	:deep(.el-image) {
+		width: 100vw !important;
+		height: 45vh !important;
+		object-fit: contain;
+		object-position: center;
+	}
+	
+	.home-part {
+		height: 30vh;
+		padding-top: 3rem;
+		margin-top: -1rem;
+		width: 100vw;
+		position: relative;
+		z-index: 5;
+		border-radius: 25px;
+		-webkit-border-radius: 25px;
+		
+		&:hover {
+			transform: scale(1.03) translateZ(0);
+		}
+		
+		&:active {
+			transform: scale(1.06) translateZ(0);
+		}
+	}
+	
+	.applicable-population {
+		margin: 1rem 0 2rem 0;
+		width: 100%;
+		position: relative;
+		z-index: 10;
+	}
+	
+	.people-category-wrapper {
+		margin: 1rem 0 0 0;
+		padding: 0 20px;
+		overflow: hidden;
+		box-sizing: border-box;
+	}
+	
+	.people-category {
+		gap: 8px;
+		justify-content: space-between;
+	}
+	
+	.category-item {
+		flex: 1;
+		height: 10rem;
+		min-height: 128px;
+		
+		&:hover {
+			transform: scale(1.05) translateZ(0);
+		}
+		
+		&:active {
+			transform: scale(1.08) translateZ(0);
+		}
+	}
+	
+	.category-title-overlay {
+		bottom: 1rem;
+	}
+	
+	.category-title-chinese {
+		font-size: 0.9rem;
+		margin-bottom: 0.1rem;
+	}
+	
+	.category-title-english {
+		font-size: 0.7rem;
+	}
+	
+	.beach-view {
+		height: 15rem;
+		margin: 1rem 0;
+		width: 100vw;
+	}
+	
+	.healthy-view {
+		width: 94%;
+		height: 22rem;
+		margin: -6rem auto 2rem auto;
+		padding: 2.5rem 1.5rem;
+		position: relative;
+	}
+	
+	.healthy-category {
+		flex-direction: row;
+		gap: 0.5rem;
+		width: 100%;
+		padding: 0;
+		justify-content: space-between;
+	}
+	
+	.healthy-item {
+		flex: 1;
+		padding: 0;
+		margin: 0;
+	}
+	
+	.healthy-image {
+		width: 95%;
+		height: 150px;
+	}
+	
+	.healthy-title {
+		font-size: 0.8rem;
+	}
+	
+	.healthy-subtitle {
+		font-size: 0.6rem;
+	}
+	
+	.healthy-top-people .description {
+		margin-top: 8px !important;
+	}
+	
+	.home-footer {
+		width: 100vw;
+		margin-top: 2rem;
+	}
+	
+	// 轮播图指示器
+	:deep(.el-carousel__indicators) {
+		position: absolute !important;
+		bottom: 10px !important;
+		left: 50% !important;
+		transform: translateX(-50%) !important;
+		z-index: 30 !important;
+		width: auto !important;
+		height: auto !important;
+		display: flex !important;
+		gap: 8px !important;
+	}
+	
+	:deep(.el-carousel__indicator) {
+		width: 10px !important;
+		height: 10px !important;
+		margin: 0 3px !important;
+		
+		.el-carousel__button {
+			width: 8px !important;
+			height: 8px !important;
+			border-radius: 50% !important;
+			background-color: #ccc !important;
+			border: none !important;
+			transition: all 0.3s ease !important;
+		}
+		
+		&.is-active .el-carousel__button {
+			background-color: #6FBA45 !important;
+			transform: scale(1.2) !important;
+		}
+		
+		&:hover .el-carousel__button {
+			background-color: #999 !important;
+		}
+	}
+}
+
 // 小屏手机适配
 @media (max-width: 480px) {
 	.home-container {
@@ -908,16 +1110,23 @@ onBeforeUnmount(() => {
 		z-index: 10;
 	}
 	
+	.people-category-wrapper {
+		margin: 1rem 0 0 0;
+		padding: 0 15px;
+		overflow: hidden;
+		margin: 1rem 0.5rem !important;
+		width: calc(100% - 10px);
+	}
+	
 	.people-category {
-		margin: 1rem 23px 0 23px;
-		gap: 5px;
+		gap: 6px;
+		justify-content: space-between;
 	}
 	
 	.category-item {
-		flex: 0 0 25%;
+		flex: 1;
 		height: 8rem;
 		min-height: 128px;
-		max-width: 25%;
 		
 		&:hover {
 			transform: scale(1.05) translateZ(0);
@@ -948,17 +1157,17 @@ onBeforeUnmount(() => {
 	}
 	
 	.healthy-view {
-		width: 95%;
-		height: 20rem;
-		margin: -8rem auto 2rem auto;
-		padding: 1.5rem 1.2rem;
+		width: 96%;
+		height: 19rem;
+		margin: -8rem auto 0rem auto;
+		padding: 1.5rem 0.8rem;
 		position: relative;
 		z-index: 5;
 	}
 	
 	.healthy-category {
 		flex-direction: row;
-		gap: 0.5rem;
+		gap:0rem !important;
 		width: 100%;
 		padding: 0;
 		justify-content: space-between;
@@ -968,19 +1177,26 @@ onBeforeUnmount(() => {
 		flex: 1;
 		padding: 0;
 		margin: 0;
+		border-radius: 8px;
+		overflow: hidden;
 	}
 	
 	.healthy-image {
-		width: 100%;
-		height: 120px;
+		width: 90% !important;
+		height: 130px;
+		object-fit: cover;
 	}
 	
 	.healthy-title {
-		font-size: 0.8rem;
+		font-size: 0.75rem;
+		padding: 0.3rem 0.2rem 0.1rem 0.2rem;
+		margin: 0;
 	}
 	
 	.healthy-subtitle {
-		font-size: 0.6rem;
+		font-size: 0.55rem;
+		padding: 0 0.2rem 0.3rem 0.2rem;
+		margin: 0;
 	}
 	
 	.healthy-top-people .description {
@@ -989,193 +1205,9 @@ onBeforeUnmount(() => {
 	
 	.home-footer {
 		width: 100vw;
-		margin-top: 2rem;
+		margin-top: 0rem;
 		position: relative;
 		z-index: 1;
-	}
-	
-	// 轮播图指示器
-	:deep(.el-carousel__indicators) {
-		position: absolute !important;
-		bottom: 10px !important;
-		left: 50% !important;
-		transform: translateX(-50%) !important;
-		z-index: 30 !important;
-		width: auto !important;
-		height: auto !important;
-		display: flex !important;
-		gap: 8px !important;
-	}
-	
-	:deep(.el-carousel__indicator) {
-		width: 10px !important;
-		height: 10px !important;
-		margin: 0 3px !important;
-		
-		.el-carousel__button {
-			width: 8px !important;
-			height: 8px !important;
-			border-radius: 50% !important;
-			background-color: #ccc !important;
-			border: none !important;
-			transition: all 0.3s ease !important;
-		}
-		
-		&.is-active .el-carousel__button {
-			background-color: #6FBA45 !important;
-			transform: scale(1.2) !important;
-		}
-		
-		&:hover .el-carousel__button {
-			background-color: #999 !important;
-		}
-	}
-}
-
-// 中等手机适配
-@media (max-width: 720px) {
-	.home-container {
-		overflow-x: hidden;
-		width: 100%;
-	}
-	
-	.carousel-view {
-		height: 45vh !important;
-		width: 100vw;
-		margin-left: calc(-50vw + 50%);
-		margin-right: calc(-50vw + 50%);
-		
-		&:hover {
-			transform: scale(1.05) translateZ(0);
-		}
-		
-		&:active {
-			transform: scale(1.08) translateZ(0);
-		}
-	}
-	
-	:deep(.el-carousel),
-	:deep(.el-carousel__container),
-	:deep(.el-carousel-item) {
-		width: 100vw !important;
-		height: 45vh !important;
-		position: relative !important;
-	}
-	
-	:deep(.el-image) {
-		width: 100vw !important;
-		height: 45vh !important;
-		object-fit: contain;
-		object-position: center;
-	}
-	
-	.home-part {
-		height: 30vh;
-		padding-top: 3rem;
-		margin-top: -1rem;
-		width: 100vw;
-		position: relative;
-		z-index: 5;
-		border-radius: 25px;
-		-webkit-border-radius: 25px;
-		
-		&:hover {
-			transform: scale(1.03) translateZ(0);
-		}
-		
-		&:active {
-			transform: scale(1.06) translateZ(0);
-		}
-	}
-	
-	.applicable-population {
-		margin: 1rem 0 2rem 0;
-		width: 100%;
-		position: relative;
-		z-index: 10;
-	}
-	
-	.people-category {
-		margin: 1rem 23px 0 23px;
-		gap: 5px;
-	}
-	
-	.category-item {
-		flex: 0 0 25%;
-		height: 8rem;
-		min-height: 128px;
-		max-width: 25%;
-		
-		&:hover {
-			transform: scale(1.05) translateZ(0);
-		}
-		
-		&:active {
-			transform: scale(1.08) translateZ(0);
-		}
-	}
-	
-	.category-title-overlay {
-		bottom: 1rem;
-	}
-	
-	.category-title-chinese {
-		font-size: 0.9rem;
-		margin-bottom: 0.1rem;
-	}
-	
-	.category-title-english {
-		font-size: 0.7rem;
-	}
-	
-	.beach-view {
-		height: 15rem;
-		margin: 1rem 0;
-		width: 100vw;
-	}
-	
-	.healthy-view {
-		width: 94%;
-		height: 22rem;
-		margin: -6rem auto 2rem auto;
-		padding: 2.5rem 1.5rem;
-		position: relative;
-	}
-	
-	.healthy-category {
-		flex-direction: row;
-		gap: 0.5rem;
-		width: 100%;
-		padding: 0;
-		justify-content: space-between;
-	}
-	
-	.healthy-item {
-		flex: 1;
-		padding: 0;
-		margin: 0;
-	}
-	
-	.healthy-image {
-		width: 95%;
-		height: 160px;
-	}
-	
-	.healthy-title {
-		font-size: 0.8rem;
-	}
-	
-	.healthy-subtitle {
-		font-size: 0.6rem;
-	}
-	
-	.healthy-top-people .description {
-		margin-top: 8px !important;
-	}
-	
-	.home-footer {
-		width: 100vw;
-		margin-top: 2rem;
 	}
 	
 	// 轮播图指示器

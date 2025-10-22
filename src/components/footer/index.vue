@@ -452,7 +452,7 @@ onMounted(() => {
 
 @media (min-width: 1200px) {
     .info-title {
-        font-size: 1.3rem !important;
+        font-size: 1.4rem !important;
     }
 }
 
@@ -539,9 +539,9 @@ onMounted(() => {
 }
 
 .qr-image {
-    width: 60px;
-    height: 60px;
-    object-fit: contain;
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
     cursor: pointer;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -1157,7 +1157,7 @@ onMounted(() => {
 
 	.footer-info-section {
 		flex: 1;
-		margin: 40px 0 0 30px;
+		margin: 40px 0 0 10px;
 		flex-direction: column;
 		gap: 25px;
 	}
@@ -1234,8 +1234,8 @@ onMounted(() => {
 	
 
 	.qr-image {
-		width: 60px;
-		height: 60px;
+		width: 70px;
+		height: 70px;
 	}
 
 	.qr-name {

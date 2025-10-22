@@ -950,6 +950,21 @@
 		justify-content: center;
 	}
 
+	.qr-code-tip-line1 {
+		font-size: 1.5rem;
+		color: #6EBA44;
+		font-weight: 500;
+		letter-spacing: 0.5px;
+		margin-bottom: 0.8rem;
+	}
+
+	.qr-code-tip-line2 {
+		font-size: 1.3rem;
+		color: #6f6f6f;
+		font-weight: 400;
+		letter-spacing: 0.3px;
+	}
+
 	@media (min-width: 1200px) {
 		.science-title {
 			font-size: 1.4rem !important;
@@ -1892,6 +1907,95 @@
 			justify-content: center;
 		}
 
+		.qr-code-container {
+			background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+			border-radius: 18px;
+			padding: 1.8rem;
+			text-align: center;
+			box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1), 0 4px 12px rgba(0, 0, 0, 0.07);
+			border: 3px solid #6EBA44;
+			position: relative;
+			overflow: hidden;
+		}
+
+		.qr-code-container::before {
+			content: '';
+			position: absolute;
+			top: -50%;
+			left: -50%;
+			width: 200%;
+			height: 200%;
+			background: linear-gradient(45deg, transparent, rgba(110, 186, 68, 0.1), transparent);
+			animation: shimmer 3s infinite;
+		}
+
+		@keyframes shimmer {
+			0% {
+				transform: translateX(-100%) translateY(-100%) rotate(45deg);
+			}
+			100% {
+				transform: translateX(100%) translateY(100%) rotate(45deg);
+			}
+		}
+
+		.qr-code-wrapper {
+			background: white;
+			border-radius: 14px;
+			padding: 1.3rem;
+			box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+			position: relative;
+			z-index: 1;
+			display: inline-block;
+		}
+
+		.qr-code-image-container {
+			position: relative;
+			display: inline-block;
+		}
+
+		.qr-code-image {
+			width: 130px;
+			height: 130px;
+			object-fit: contain;
+			border-radius: 10px;
+			transition: transform 0.3s ease;
+			cursor: pointer;
+			user-select: none;
+		}
+
+		.qr-code-image:hover {
+			transform: scale(1.05);
+		}
+
+		.qr-code-image:active {
+			transform: scale(0.98);
+		}
+
+		.qr-code-tip {
+			margin-top: 1.5rem !important;
+			text-align: center;
+		}
+
+		.qr-code-tip-text {
+			text-align: center;
+			line-height: 1.2;
+		}
+
+		.qr-code-tip-line1 {
+			font-size: 1.5rem;
+			color: #6EBA44;
+			font-weight: 500;
+			letter-spacing: 0.5px;
+			margin-bottom: 0.8rem;
+		}
+
+		.qr-code-tip-line2 {
+			font-size: 1.3rem;
+			color: #6f6f6f;
+			font-weight: 400;
+			letter-spacing: 0.3px;
+		}
+
 		.description-text {
 			font-size: 1.0rem;
 			line-height: 1.6rem;
@@ -2142,7 +2246,7 @@
 		}
 
 		.qr-code-tip {
-			margin-top: 1rem !important;
+			margin-top: 1.8rem !important;
 			text-align: center;
 		}
 
@@ -2152,7 +2256,7 @@
 		}
 
 		.qr-code-tip-line1 {
-			font-size: 1.2rem;
+			font-size: 1.5rem;
 			color: #6EBA44;
 			font-weight: 500;
 			letter-spacing: 0.5px;
@@ -2160,7 +2264,7 @@
 		}
 
 		.qr-code-tip-line2 {
-			font-size: 1.1rem;
+			font-size: 1.3rem;
 			color: #6f6f6f;
 			font-weight: 400;
 			letter-spacing: 0.3px;
@@ -2708,10 +2812,6 @@
 			letter-spacing: 0.3px;
 		}
 
-		/* 强制手机端更多相关视频字体大小 */
-		.science-container .divider-line .more-videos-btn .more-videos-text {
-			font-size: 0.75rem !important;
-		}
 
 	}
 
@@ -2863,12 +2963,12 @@
 		}
 
 		.more-videos-btn {
-			padding: 0.3rem 1rem;
-			transform: translate(-62%, -50%);
+			padding: 0.5rem 1rem;
+			transform: translate(-54%, -50%);
 		}
 
 		.more-videos-btn .more-videos-text {
-			font-size: 0.75rem !important;
+			font-size: 0.9rem !important;
 			color: rgba(255, 255, 255, 0.8);
 			text-align: center;
 			display: flex;
@@ -2904,8 +3004,8 @@
 		}
 
 		.index-item {
-			width: 16px;
-			height: 16px;
+			width: 25px;
+			height: 25px;
 			background-color: #6EBA44;
 			font-size: 9px;
 			-webkit-tap-highlight-color: transparent;
@@ -2929,7 +3029,7 @@
 		}
 
 		.video-title-item {
-			font-size: 0.65rem !important;
+			font-size: 0.8rem !important;
 			color: #9D9D9D;
 		}
 
@@ -2939,8 +3039,8 @@
 		}
 
 		.play-icon-white {
-			width: 20px;
-			height: 20px;
+			width: 30px;
+			height:30px;
 		}
 
 		.video-container {
@@ -3119,10 +3219,6 @@
 			letter-spacing: 0.2px;
 		}
 
-		/* 强制手机端更多相关视频字体大小 */
-		.science-container .divider-line .more-videos-btn .more-videos-text {
-			font-size: 0.75rem !important;
-		}
 
 	}
 </style>

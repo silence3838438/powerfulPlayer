@@ -129,11 +129,14 @@ const handleSelect = (key, keyPath) => {
 
 .main {
     width: 100%;
+    max-width: 100vw;
     height: 60px; /* 固定高度，与App.vue中的el-header高度一致 */
     position: fixed;
     top: 0;
     left: 0;
     z-index: 1004; /* 确保在轮播图之上 */
+    overflow-x: hidden;
+    box-sizing: border-box;
     /* 背景色由App.vue动态控制，不在这里设置 */
 }
 
@@ -142,11 +145,16 @@ const handleSelect = (key, keyPath) => {
     background-color: transparent !important;
     border-bottom: none !important;
     height: 60px !important; /* 确保菜单高度正确 */
+    max-width: 100vw !important;
+    box-sizing: border-box !important;
 }
 
 .main .el-menu--horizontal {
     background-color: transparent !important;
     height: 60px !important; /* 确保水平菜单高度正确 */
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
 }
 
 .main .el-menu--horizontal .el-menu-item {
@@ -236,8 +244,11 @@ const handleSelect = (key, keyPath) => {
 
 .el-menu {
     width: 100%;
+    max-width: 100vw;
     height: 100%;
     background: transparent !important;
+    box-sizing: border-box;
+    overflow-x: hidden;
 }
 
 
@@ -248,8 +259,8 @@ const handleSelect = (key, keyPath) => {
 }
 
 .el-menu--horizontal .el-menu-item {
-    padding: 0 1.5rem;
-    font-size: 1rem;
+    padding: 0 1.6rem;
+    font-size: 1.2rem;
 }
 
 .el-menu--horizontal .el-menu-item.is-active {
@@ -266,7 +277,7 @@ const handleSelect = (key, keyPath) => {
 }
 
 .el-menu--horizontal .el-menu-item:last-child {
-    margin-right: 2rem;
+    margin-right: 2.5rem;
 }
 
 .el-menu--horizontal.el-menu {
@@ -274,7 +285,7 @@ const handleSelect = (key, keyPath) => {
 }
 
 .logo-menu-item {
-    margin-left: 2rem !important;
+    margin-left: 1.5rem !important;
     
     &::before, &::after { 
         display: none !important; 
@@ -341,7 +352,7 @@ const handleSelect = (key, keyPath) => {
     }
     
     .el-menu--horizontal .el-menu-item:last-child {
-        margin-right: 1.5rem;
+        margin-right: 0.5rem;
     }
     
     .logo-menu-item {
