@@ -291,7 +291,7 @@ const handleSelect = (key, keyPath) => {
 
 @media (max-width: 720px) {
     .el-menu--horizontal .el-menu-item {
-        padding: 0 0.6rem;
+        padding: 0 0.8rem;
         font-size: 0.88rem;
     }
     
@@ -309,7 +309,7 @@ const handleSelect = (key, keyPath) => {
     }
     
     .el-menu--horizontal .el-menu-item:last-child {
-        margin-right: 1.5rem;
+        margin-right: 2.5rem;
     }
     
     .logo-menu-item {
@@ -323,7 +323,7 @@ const handleSelect = (key, keyPath) => {
 
 @media (max-width: 480px) {
     .el-menu--horizontal .el-menu-item {
-        padding: 0 0.3rem;
+        padding: 0 0.5rem;
         font-size: 0.88rem;
     }
     
@@ -341,7 +341,7 @@ const handleSelect = (key, keyPath) => {
     }
     
     .el-menu--horizontal .el-menu-item:last-child {
-        margin-right: 1rem;
+        margin-right: 1.5rem;
     }
     
     .logo-menu-item {

@@ -30,7 +30,7 @@
 			<div class="section-header top-people animate-on-scroll">
 				<div class="header-content">
 					<span class="title">适用人群</span>
-					<span class="description description-text">口感消新、居冢必苗，老人孩子都发喝</span>
+					<span class="description description-text">口感清新、居冢必备，老人孩子都爱喝</span>
 				</div>
 			</div>
 
@@ -59,7 +59,7 @@
 				<!-- 健康区标题 -->
 				<div class="section-header healthy-top-people">
 					<div class="header-content">
-						<span class="title">随时随D健康加D</span>
+						<span class="title">随时随D 健康加D</span>
 						<span class="description">每天喝一杯，补充维生素D，变得超享受</span>
 					</div>
 					<div class="arrow-buttons">
@@ -156,7 +156,7 @@ const data = reactive({
 		{
 			image: getImageUrl('home-healthy.png'),
 			title: '运动健身',
-			subTitle: 'Sports and Fitness'
+			subTitle: 'Exercise and Fitness'
 		},
 		{
 			image: getImageUrl('home-meetting.png'),
@@ -1136,7 +1136,7 @@ onBeforeUnmount(() => {
 	
 	.healthy-view {
 		width: 94%;
-		height: 23rem;
+		height: 22rem;
 		margin: -6rem auto 2rem auto;
 		padding: 2.5rem 1.5rem;
 		position: relative;
@@ -1157,8 +1157,8 @@ onBeforeUnmount(() => {
 	}
 	
 	.healthy-image {
-		width: 100%;
-		height: 180px;
+		width: 95%;
+		height: 160px;
 	}
 	
 	.healthy-title {

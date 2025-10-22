@@ -80,7 +80,7 @@
 <script setup>
 import { reactive, ref, onMounted, onUnmounted, watch, nextTick } from 'vue'
 import Footer from '@/components/footer/index.vue'
-import { getImageUrl } from '@/constants'
+import { getImageUrl,getVideoUrl } from '@/constants'
 
 // ============ 统一数据管理 ============
 const data = reactive({
@@ -91,19 +91,19 @@ const data = reactive({
 		product3: getImageUrl('product3.png')
 	},
 	
-	videoUrl: getImageUrl('paotengpian.mp4'),
+	videoUrl: getVideoUrl('paotengpian.mp4'),
 	
 	// 标签数据
 	tabs: [
 		{ title: '维生素D2' },
 		{ title: '产品介绍' },
-		{ title: '适应人群' }
+		{ title: '适宜人群' }
 	],
 	
 	// 产品内容数据
 	productContent: {
 		tab0: {
-			paragraph1: '维生素D2是维生素D的一种重要形式，对维持人体正常生理功能至关重要。<br>它参与钙磷代谢，促进骨骼发育和维持骨密度，对预防骨质疏松具有重要作用。<br>同时，维生素D2还参与免疫调节、心血管健康等多个方面，是人体不可或缺的营养素。',
+			paragraph1: '维生素D2是维生素D的一种重要形式，对维持人体正常生理功能至关重要。<br>它参与钙磷代谢，促进骨骼发育和维持骨密度，对预防骨质疏松具有重要作用。<br>同时维生素D2还参与免疫调节、心血管健康等多个方面，是人体不可或缺的营养素。',
 			paragraph2: '金手宝维生素D2泡腾片充分考虑了不同年龄段人群的需求，采用科学配方和工艺设计，确保产品适合各年龄段人群食用。<br>无论是儿童、青少年、成年人还是老年人，都能通过这款产品获得充足的维生素D2，满足身体健康的需求。'
 		},
 		tab1: {
@@ -679,9 +679,14 @@ onUnmounted(() => {
 		line-height: 1.6;
 		padding: 0 2rem;
 		text-align: center;
+		word-break: keep-all;
+		word-wrap: break-word;
+		text-align-last: center;
 		
 		&:first-child {
 			margin-top: 0.2rem !important;
+			padding: 0 2rem;
+			text-justify: inter-ideograph;
 		}
 		
 		&.secondary {
@@ -724,7 +729,7 @@ onUnmounted(() => {
 	}
 	
 	.product-table {
-		margin: 10rem 0 1rem 0;
+		margin: 10rem 0 1rem 0 !important;
 		width: 100vw;
 		margin-left: calc(-50vw + 50%);
 	}
@@ -757,9 +762,14 @@ onUnmounted(() => {
 		line-height: 1.6;
 		padding: 0 2rem;
 		text-align: center;
+		word-break: keep-all;
+		word-wrap: break-word;
+		text-align-last: center;
 		
 		&:first-child {
 			margin-top: 0.1rem !important;
+			padding: 0 2rem;
+			text-justify: inter-ideograph;
 		}
 		
 		&.secondary {

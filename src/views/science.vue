@@ -43,8 +43,8 @@
 		<VideoPlayer :video-src="data.currentVideo" :video-title="data.currentVideoTitle"
 			:poster="data.currentVideoCover" @video-ended="onVideoEnded" @play="onPlay" @pause="onPause"
 			@time-update="onTimeUpdate" ref="videoPlayerRef" id="video-player-section" />
-		<div class="video-description" v-if="data.selectedVideoIndex === 0">
-			<p class="description-text animate-on-scroll" v-html="data.scienceContent.videoDescription"></p>
+		<div class="video-description" v-if="data.currentVideoDescription" :key="`desc-${data.selectedVideoIndex}`">
+			<p class="description-text animate-on-scroll" v-html="data.currentVideoDescription"></p>
 		</div>
 		<div class="divider-line animate-on-scroll">
 			<div class="more-videos-btn">
@@ -429,15 +429,25 @@
 		showQRCode: false,
 		qrCodeImage: '', // 动态生成，初始为空
 		qrCodeUrl: '',
-		// 当前页面的基础URL
-		baseUrl: window.location.origin,
+	// 当前页面的基础URL
+	baseUrl: window.location.origin,
 		// 大成科普文字内容
 		scienceContent: {
 			title: '大成科普',
 			subtitle: 'SCIENCE POPULARIZATION',
-			videoDescription: '儿童的健康成长是每个家庭最关心的问题。维生素D在儿童生长发育、免疫力提升、骨骼健康等方面发挥着重要作用。研究表明，维生素D不仅能促进钙的吸收，还能辅助治疗多种儿童常见疾病，如过敏性紫癜、哮喘、特应性皮炎等。科学补充维生素D，为孩子的健康成长保驾护航。',
 			moreVideosText: '更多相关视频'
-		}
+		},
+		
+		// 各分类视频描述（索引对应分类：0-儿童，1-孕妇，2-成年人，3-老年）
+		videoDescriptions: [
+			'儿童的健康成长是每个家庭最关心的问题。维生素D在儿童生长发育、免疫力提升、骨骼健康等方面发挥着重要作用。研究表明，维生素D不仅能促进钙的吸收，还能辅助治疗多种儿童常见疾病，如过敏性紫癜、哮喘、特应性皮炎等。科学补充维生素D，为孩子的健康成长保驾护航。',
+			'', // 孕妇分类描述暂时为空
+			'', // 成年人分类描述暂时为空
+			''  // 老年分类描述暂时为空
+		],
+		
+		// 当前显示的视频描述（默认显示儿童分类的描述）
+		currentVideoDescription: '儿童的健康成长是每个家庭最关心的问题。维生素D在儿童生长发育、免疫力提升、骨骼健康等方面发挥着重要作用。研究表明，维生素D不仅能促进钙的吸收，还能辅助治疗多种儿童常见疾病，如过敏性紫癜、哮喘、特应性皮炎等。科学补充维生素D，为孩子的健康成长保驾护航。'
 	})
 
 	// 初始化图片数据（需要在data定义后进行）
@@ -549,16 +559,21 @@
 			console.error('选中的图片不存在')
 			return
 		}
-
+		
 		// 停止当前播放的视频
 		if (videoPlayerRef.value) {
 			videoPlayerRef.value.pause()
 		}
 		data.isPlaying = false
-
+		
 		// 更新当前选中的分类索引
 		data.currentCategoryIndex = categoryIndex
 		data.selectedVideoIndex = categoryIndex
+		
+		// 更新当前视频描述
+		data.currentVideoDescription = data.videoDescriptions[categoryIndex] || ''
+		console.log('更新视频描述 - categoryIndex:', categoryIndex)
+		console.log('更新视频描述 - currentVideoDescription:', data.currentVideoDescription)
 
 		// 根据分类筛选视频
 		data.filteredVideoList = data.videoList.filter(video =>
@@ -600,6 +615,11 @@
 			data.currentVideoCover = ''
 			data.currentVideoIndex = -1
 		}
+		
+		// 重新初始化滚动动画（延迟执行以确保DOM已更新）
+		setTimeout(() => {
+			initScrollAnimation()
+		}, 50)
 	}
 
 	// 播放第一个视频
@@ -2453,7 +2473,7 @@
 		.video-grid {
 			grid-template-columns: repeat(3, 1fr);
 			gap: 0.5rem;
-			margin: 2.5rem auto 1rem auto !important;
+			margin: 3rem auto 1rem auto !important;
 			padding: 0 1rem;
 			width: calc(100vw - 2.5rem) !important;
 			max-width: 100vw !important;
@@ -2860,7 +2880,7 @@
 		.video-grid {
 			grid-template-columns: repeat(3, 1fr);
 			gap: 0.4rem;
-			margin: 1.5rem auto !important;
+			margin: 2.5rem auto !important;
 			padding: 0 1rem;
 			width: 100vw !important;
 			max-width: 100vw !important;
