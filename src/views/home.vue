@@ -30,7 +30,7 @@
 			<div class="section-header top-people animate-on-scroll">
 				<div class="header-content">
 					<span class="title">适用人群</span>
-					<span class="description description-text">口感清新、居冢必备，老人孩子都爱喝</span>
+					<span class="description description-text">口感清新、居家必备，老人孩子都爱喝</span>
 				</div>
 			</div>
 
