@@ -2,7 +2,7 @@
 	<div class="about-container">
 		<!-- 公司介绍区 -->
 		<div class="aboutUs-lou">
-			<img :src="data.images.aboutUs1" alt="关于华大康成" class="aboutUs-image" />
+			<img :src="data.images.aboutUs1" alt="关于华大康成" class="aboutUs-image animate-on-scroll" />
 			<div class="aboutUs-text animate-on-scroll" v-html="data.content.companyIntro"></div>
 		</div>
 
@@ -10,8 +10,8 @@
 		<div class="aboutUs-tech">
 			<div class="leadHealthy animate-on-scroll" v-html="data.content.leadHealthy"></div>
 			<div class="leadHealthy-introduce animate-on-scroll" v-html="data.content.teamIntro"></div>
-			<div class="tech-image animate-on-scroll">
-				<img :src="data.images.aboutUs2" alt="技术团队" class="aboutUs-image" />
+			<div class="tech-image">
+				<img :src="data.images.aboutUs2" alt="技术团队" class="aboutUs-image animate-on-scroll" />
 			</div>
 			<div class="tech-introduce animate-on-scroll" v-html="data.content.techIntro"></div>
 		</div>
