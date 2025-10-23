@@ -403,7 +403,7 @@
 	}
 
 	.factory-title {
-		font-size: 1.1rem;
+		font-size: 1.3rem;
 		font-weight: bold;
 		color: #333;
 		margin: 0 0 5px 0;
@@ -420,7 +420,7 @@
 		max-width: calc(100% - 9rem);
 		max-height: 100%;
 		object-fit: contain;
-		margin-top: 200px;
+		margin-top: 220px;
 		@include hover-scale;
 	}
 
@@ -562,8 +562,8 @@
 	}
 
 	.icon-item {
-		width: 20px;
-		height: 20px;
+		width: 30px;
+		height: 30px;
 		cursor: pointer;
 		transition: transform 0.3s ease;
 
@@ -584,7 +584,7 @@
 		top: 10rem;
 		right: 6rem;
 		color: #333;
-		font-size: 0.75rem;
+		font-size: 0.8rem;
 		line-height: 1.8rem;
 		text-align: right;
 		max-width: 450px;
@@ -655,7 +655,7 @@
 
 		.zizhi-text {
 			text-align: center;
-			font-size: 0.8rem;
+			font-size: 1.1rem;
 			color: #333;
 			margin: 0.5rem 0 0 0;
 			line-height: 1.2;

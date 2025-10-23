@@ -910,7 +910,7 @@
 	}
 
 	.science-bg {
-		height: 12vh;
+		height: 15vh;
 		min-height: 100px;
 		display: flex;
 		flex-direction: column;
@@ -928,7 +928,7 @@
 	}
 
 	.science-title {
-		font-size: 1rem;
+		font-size: 1.3rem;
 		font-weight: bold;
 		color: #333;
 		margin: 0 0 5px 0;
@@ -936,9 +936,9 @@
 	}
 
 	.science-subtitle {
-		font-size: 0.6rem;
+		font-size: 1rem;
 		color: #999;
-		margin: 0;
+		margin: 1rem 0px 0px 0px;
 	}
 
 	// 默认二维码区域样式 - 适用于所有PC端
@@ -1156,7 +1156,7 @@
 	// 选中状态的图片样式
 	.science-picture-item.selected {
 		flex: 0 0 20rem;
-		height: 14rem;
+		height: 9rem;
 	}
 
 	// 未选中状态的图片样式
@@ -1303,15 +1303,15 @@
 	}
 
 	.index-item {
-		width: 16px;
-		height: 16px;
+		width: 26px;
+		height: 26px;
 		background-color: #6EBA44;
 		color: white;
 		border-radius: 50%;
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		font-size: 8px;
+		font-size: 0.8rem;
 		font-weight: bold;
 		cursor: pointer;
 		transition: all 0.3s ease;

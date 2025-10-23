@@ -368,7 +368,7 @@ onBeforeUnmount(() => {
 	overflow: hidden;
 	width: 100%;
 	position: relative;
-	margin: 2rem auto 0 auto;
+	margin: 2rem auto 0 0rem;
 	padding: 0 0rem;
 }
 
@@ -377,7 +377,7 @@ onBeforeUnmount(() => {
 	flex-direction: row;
 	align-items: center;
 	justify-content: center;
-	gap: 10px;
+	gap: 1rem;
 	width: 100%;
 }
 
@@ -387,7 +387,8 @@ onBeforeUnmount(() => {
 	cursor: pointer;
 	transition: all 0.6s ease;
 	flex: 1;
-	height: 18rem;
+	height: 20rem;
+	max-width: 210px;
 	min-width: 0;
 	min-height: 200px;
 	background-size: cover;
@@ -463,7 +464,7 @@ onBeforeUnmount(() => {
 	left: 48%;
 	transform: translateX(-50%);
 	width: 85%;
-	height: 31rem;
+	height: 33rem;
 	background-color: white;
 	border-radius: 25px;
 	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
@@ -499,7 +500,7 @@ onBeforeUnmount(() => {
 	justify-content: space-between;
 	align-items: center;
 	margin-top: 20px;
-	gap: 0;
+	gap: 0rem;
 	padding: 0 0.5rem;
 }
 
@@ -533,7 +534,7 @@ onBeforeUnmount(() => {
 
 .healthy-image {
 	width: 85%;
-	height: 18rem;
+	height: 20rem;
 	object-fit: cover;
 	display: block;
 	max-width: 100%;
@@ -677,15 +678,21 @@ onBeforeUnmount(() => {
 	}
 	
 	// 人群分类
+	.people-category-wrapper {
+		padding: 0 3rem 0 0rem !important;
+	}
+	
 	.people-category {
-		gap: 2.5rem !important;
+		gap: 2rem !important;
+		padding-bottom: 2rem;
+		box-sizing: border-box;
 	}
 	
 	.category-item {
 		height: 25rem;
 		min-height: 300px;
-		flex: 0 0 300px;
-		max-width: 300px;
+		flex: 1;
+		max-width: 260px;
 		
 		&:hover {
 			transform: scale(1.1) translateZ(0);
@@ -712,7 +719,7 @@ onBeforeUnmount(() => {
 	// 沙滩视图
 	.beach-view {
 		height: 65rem;
-		margin-top: 4rem;
+		margin-top: 3rem;
 	}
 	
 	// 健康分类区

@@ -1041,8 +1041,8 @@ onMounted(() => {
 	}
 
 	.qr-image {
-		width: 50px;
-		height: 50px;
+		width: 70px;
+		height: 70px;
 	}
 
 	.qr-name {
