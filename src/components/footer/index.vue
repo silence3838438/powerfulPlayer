@@ -101,6 +101,7 @@
 
 <script setup>
 import { reactive, ref, onMounted } from 'vue'
+import { ElMessageBox } from 'element-plus'
 
 // 定义props
 const props = defineProps({
@@ -206,6 +207,17 @@ const partnerImages = ref([
 
 // 跳转到合作伙伴网站
 const openPartnerWebsite = (url) => {
+    // 判断是否为大成医药的URL
+    if (url === 'http://61.132.73.60:99/') {
+        ElMessageBox.alert('官网维护中！', '提示', {
+            confirmButtonText: '确定',
+            type: 'warning',
+            center: true,
+            customClass: 'custom-maintenance-alert'
+        })
+        return
+    }
+    // 其他合作伙伴正常跳转
     window.open(url, '_blank')
 }
 
@@ -1323,4 +1335,106 @@ onMounted(() => {
 	}
 }
 
+</style>
+
+<style>
+/* 自定义维护提示对话框样式 */
+.custom-maintenance-alert {
+	width: 480px !important;
+	border-radius: 16px !important;
+	padding: 20px !important;
+}
+
+.custom-maintenance-alert .el-message-box__header {
+	padding: 20px 20px 15px !important;
+}
+
+.custom-maintenance-alert .el-message-box__title {
+	font-size: 20px !important;
+	font-weight: 600 !important;
+	color: #303133 !important;
+}
+
+.custom-maintenance-alert .el-message-box__content {
+	padding: 20px 30px !important;
+}
+
+.custom-maintenance-alert .el-message-box__message {
+	font-size: 32px !important;
+	font-weight: bold !important;
+	color: #E6A23C !important;
+	text-align: center !important;
+	line-height: 1.6 !important;
+	letter-spacing: 2px !important;
+	padding: 0 !important;
+}
+
+.custom-maintenance-alert .el-message-box__status {
+	font-size: 36px !important;
+	margin-right: 0 !important;
+	position: relative !important;
+	top: 2px !important;
+}
+
+.custom-maintenance-alert .el-message-box__btns {
+	padding: 15px 20px 20px !important;
+}
+
+.custom-maintenance-alert .el-message-box__btns .el-button {
+	font-size: 16px !important;
+	padding: 14px 50px !important;
+	border-radius: 8px !important;
+	font-weight: 600 !important;
+	transition: all 0.3s ease !important;
+}
+
+.custom-maintenance-alert .el-message-box__btns .el-button--primary {
+	background-color: #72B84A !important;
+	border-color: #72B84A !important;
+}
+
+.custom-maintenance-alert .el-message-box__btns .el-button--primary:hover {
+	background-color: #66a642 !important;
+	border-color: #66a642 !important;
+	transform: translateY(-2px) !important;
+	box-shadow: 0 4px 12px rgba(114, 184, 74, 0.4) !important;
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+	.custom-maintenance-alert {
+		width: 340px !important;
+		padding: 15px !important;
+	}
+	
+	.custom-maintenance-alert .el-message-box__header {
+		padding: 15px 15px 10px !important;
+	}
+	
+	.custom-maintenance-alert .el-message-box__title {
+		font-size: 18px !important;
+	}
+	
+	.custom-maintenance-alert .el-message-box__content {
+		padding: 15px 20px !important;
+	}
+	
+	.custom-maintenance-alert .el-message-box__message {
+		font-size: 26px !important;
+		letter-spacing: 1px !important;
+	}
+	
+	.custom-maintenance-alert .el-message-box__status {
+		font-size: 30px !important;
+	}
+	
+	.custom-maintenance-alert .el-message-box__btns {
+		padding: 10px 15px 15px !important;
+	}
+	
+	.custom-maintenance-alert .el-message-box__btns .el-button {
+		font-size: 15px !important;
+		padding: 12px 40px !important;
+	}
+}
 </style>
