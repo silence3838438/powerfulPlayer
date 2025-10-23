@@ -210,7 +210,7 @@ const openPartnerWebsite = (url) => {
     // 判断是否为大成医药的URL
     if (url === 'http://61.132.73.60:99/') {
         ElMessageBox.alert('官网维护中！', '提示', {
-            confirmButtonText: '确定',
+            confirmButtonText: '关闭',
             type: 'warning',
             center: true,
             customClass: 'custom-maintenance-alert'
