@@ -255,17 +255,26 @@
 				category: '孕妇',
 				categoryEn: 'Pregnant Women'
 			},
-			{
-				id: 12,
-				title: '维生素D改善孕期胆汁淤积症',
-				titleEn: 'Pregnancy Exercise Guidance',
-				cover: getVideoCoverUrl('preganent_cover3.jpg'),
-				src: getVideoUrl('category-pregnant3.mp4'),
-				category: '孕妇',
-				categoryEn: 'Pregnant Women'
-			},
+		{
+			id: 12,
+			title: '维生素D改善孕期胆汁淤积症',
+			titleEn: 'Pregnancy Exercise Guidance',
+			cover: getVideoCoverUrl('preganent_cover3.jpg'),
+			src: getVideoUrl('category-pregnant3.mp4'),
+			category: '孕妇',
+			categoryEn: 'Pregnant Women'
+		},
+		{
+			id: 12.5,
+			title: '维生素D助力子痫前期治疗 -- 母婴!安全新突破',
+			titleEn: 'Vitamin D Supplementation During Pregnancy',
+			cover: getVideoCoverUrl('preganent_cover4.jpg'),
+			src: getVideoUrl('category-pregnant4.mp4'),
+			category: '孕妇',
+			categoryEn: 'Pregnant Women'
+		},
 
-			// 成年人分类 - 11个视频
+		// 成年人分类 - 11个视频
 			{
 				id: 13,
 				title: '补充维生素D治疗对糖尿病足溃疡患者的影响',
@@ -441,9 +450,9 @@
 		// 各分类视频描述（索引对应分类：0-儿童，1-孕妇，2-成年人，3-老年）
 		videoDescriptions: [
 			'儿童的健康成长是每个家庭最关心的问题。维生素D在儿童生长发育、免疫力提升、骨骼健康等方面发挥着重要作用。研究表明，维生素D不仅能促进钙的吸收，还能辅助治疗多种儿童常见疾病，如过敏性紫癜、哮喘、特应性皮炎等。科学补充维生素D，为孩子的健康成长保驾护航。',
-			'', // 孕妇分类描述暂时为空
-			'', // 成年人分类描述暂时为空
-			''  // 老年分类描述暂时为空
+			'维生素D对孕妇的健康和胎儿的正常发育至关重要。它能显著促进钙的吸收，有效预防孕妇因钙流失而出现的抽筋、骨质疏松等问题，并为胎儿骨骼和牙齿的构建提供坚实基础，降低宝宝未来患佝偻病的风险。此外，充足的维生素D还有助于调节免疫功能，可能降低妊娠期糖尿病、先兆子痫和早产等并发症的风险。', // 孕妇分类描述暂时为空
+			'维生素D是维持成年人整体健康不可或缺的营养素。它最核心的作用是促进钙质吸收，是强健骨骼和牙齿的基石，能有效预防骨质疏松症和骨折风险。此外，它还在调节免疫功能中扮演关键角色，帮助身体抵御感染。近年研究还发现，充足的维生素D水平与维持良好心情、支持肌肉功能、以及可能降低某些慢性疾病（如心血管疾病、自身免疫性疾病）的风险相关。', // 成年人分类描述暂时为空
+			'维生素D是维持晚年健康和生活质量的关键营养素。它通过强力促进钙吸收，直接对抗因年龄增长导致的骨量流失，是预防和延缓骨质疏松症、降低骨折风险的核心保障。同时，维生素D对增强肌力、维持身体平衡至关重要，能显著减少因肌肉无力导致的跌倒意外。此外，它还能有效调节免疫功能，帮助老年人抵御感染，并与维护认知健康、降低某些慢性病风险相关。由于老年人皮肤合成维生素D的效率大幅降低且日常摄入常不足，在医生指导下进行科学补充显得尤为重要。'  // 老年分类描述暂时为空
 		],
 		
 		// 当前显示的视频描述（默认显示儿童分类的描述）
