@@ -200,7 +200,7 @@ const partnerImages = ref([
     { 
         image: dazhoujiyeIcon, 
         name: '大洲基业', 
-        url: 'http://www.dazsec.com' 
+        url: 'https://www.dazsec.com' 
     }
 ])
 
