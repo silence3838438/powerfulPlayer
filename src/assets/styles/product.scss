@@ -382,7 +382,7 @@
 	}
 	
 	.product-table {
-		margin: 2rem 0 2rem 0;
+		margin: 10.5rem 0 2rem 0;
 		padding: 0;
 		width: 100vw;
 		margin-left: calc(-50vw + 50%);
@@ -392,17 +392,18 @@
 	
 	.tab-container {
 		flex-direction: row;
-		gap: 3px;
+		gap: 5px;
 		justify-content: center;
 		flex-wrap: nowrap;
 		overflow-x: auto;
 		-webkit-overflow-scrolling: touch;
-		padding: 0 1rem;
+		padding: 1rem 1rem;
+		margin-bottom: 2rem;
 	}
 	
 	.tab-item {
-		padding: 0.6rem 0.8rem;
-		font-size: 0.9rem;
+		padding: 0.7rem 1rem;
+		font-size: 0.95rem;
 		text-align: center;
 		min-width: 100px;
 		white-space: nowrap;
@@ -410,7 +411,7 @@
 	}
 	
 	.tab-content {
-		margin-top: 1.5rem;
+		margin-top: 0.8rem;
 	}
 	
 	.content-item .paragraph {
@@ -468,23 +469,24 @@
 	}
 	
 	.product-table {
-		margin: 12rem 0 1rem 0 !important;
+		margin: 10.5rem 0 1rem 0 !important;
 		width: 100vw;
 		margin-left: calc(-50vw + 50%);
 	}
 	
 	.tab-container {
 		flex-direction: row;
-		gap: 3px;
+		gap: 5px;
 		flex-wrap: nowrap;
 		overflow-x: auto;
 		-webkit-overflow-scrolling: touch;
 		justify-content: center;
-		padding: 0 1rem;
+		padding: 1rem 1rem;
+		margin-bottom: 2rem;
 	}
 	
 	.tab-item {
-		padding: 0.5rem 0.8rem;
+		padding: 0.7rem 1rem;
 		font-size: 1rem;
 		min-width: 80px;
 		white-space: nowrap;
@@ -493,7 +495,7 @@
 	
 	.tab-content {
 		padding: 0;
-		margin-top: 3rem;
+		margin-top: 1rem;
 	}
 	
 	.content-item .paragraph {

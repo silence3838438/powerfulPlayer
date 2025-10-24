@@ -98,7 +98,7 @@
 	}
 	
 	.title {
-		font-size: 1.1rem;
+		font-size: 1rem;
 		font-weight: bold;
 	}
 	
@@ -236,8 +236,8 @@
 
 .arrow-left,
 .arrow-right {
-	width: 15px;
-	height: 15px;
+	width: 16px;
+	height: 16px;
 	cursor: pointer;
 	transition: transform 0.3s ease;
 	
@@ -293,6 +293,7 @@
 	border-radius: 1rem;
 	-webkit-object-fit: contain;
 	-webkit-transform: translateZ(0);
+	transform: translateZ(0);
 }
 
 .healthy-text {
@@ -622,7 +623,7 @@
 	}
 	
 	.carousel-view {
-		height: 45vh !important;
+		height: 50vh !important;
 		width: 100vw;
 		margin-left: calc(-50vw + 50%);
 		margin-right: calc(-50vw + 50%);
@@ -640,14 +641,14 @@
 	:deep(.el-carousel__container),
 	:deep(.el-carousel-item) {
 		width: 100vw !important;
-		height: 45vh !important;
+		height: 50vh !important;
 		position: relative !important;
 	}
 	
 	:deep(.el-image) {
 		width: 100vw !important;
-		height: 45vh !important;
-		object-fit: contain;
+		height: 50vh !important;
+		object-fit: cover;
 		object-position: center;
 	}
 	
@@ -682,6 +683,7 @@
 		padding: 0 20px;
 		overflow: hidden;
 		box-sizing: border-box;
+		padding-bottom: 1rem;
 	}
 	
 	.people-category {
@@ -813,7 +815,7 @@
 	}
 	
 	.carousel-view {
-		height: 45vh !important;
+		height: 50vh !important;
 		width: 100vw;
 		margin-left: calc(-50vw + 50%);
 		margin-right: calc(-50vw + 50%);
@@ -831,14 +833,14 @@
 	:deep(.el-carousel__container),
 	:deep(.el-carousel-item) {
 		width: 100vw !important;
-		height: 45vh !important;
+		height: 50vh !important;
 		position: relative !important;
 	}
 	
 	:deep(.el-image) {
 		width: 100vw !important;
-		height: 45vh !important;
-		object-fit: contain;
+		height: 50vh !important;
+		object-fit: cover;
 		object-position: center;
 	}
 	
@@ -872,8 +874,9 @@
 		margin: 1rem 0 0 0;
 		padding: 0 15px;
 		overflow: hidden;
-		margin: 1rem 0.5rem !important;
+		margin: 1.5rem 0.5rem 0rem 0.5rem !important;
 		width: calc(100% - 10px);
+		padding-bottom: 1rem;
 	}
 	
 	.people-category {
@@ -918,7 +921,7 @@
 		width: 96%;
 		height: 19rem;
 		margin: -8rem auto 0rem auto;
-		padding: 1.5rem 0.8rem;
+		padding: 1.5rem 1rem;
 		position: relative;
 		z-index: 5;
 	}

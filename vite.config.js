@@ -2,17 +2,15 @@ import { fileURLToPath, URL } from 'node:url'
 
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
-import vueDevTools from 'vite-plugin-vue-devtools'
+// import vueDevTools from 'vite-plugin-vue-devtools'
 import AutoImport from 'unplugin-auto-import/vite'
 import Components from 'unplugin-vue-components/vite'
 import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
     vue(),
-    // vueDevTools 在 macOS + Node 22 上可能导致 EPIPE 错误，按需启用
-    // 如需启用 DevTools，取消下面的注释
-    // vueDevTools(),
     AutoImport({
       resolvers: [ElementPlusResolver()],
     }),
@@ -61,17 +59,25 @@ export default defineConfig({
   },
   // 开发服务器配置
   server: {
-    // 启用gzip压缩
-    compress: true,
-    // 配置主机地址，避免 IPv6 相关问题
-    host: '127.0.0.1',
+    // 配置主机地址，0.0.0.0 允许局域网访问
+    host: '0.0.0.0',
     // 设置端口
     port: 5173,
-    // 严格端口模式，如果端口被占用则报错而不是自动使用下一个端口
+    // 严格端口模式
     strictPort: false,
-    // WebSocket配置，提高稳定性
+    // WebSocket 配置，提高稳定性
     hmr: {
+      // 显示错误提示
       overlay: true,
+      // 设置协议
+      protocol: 'ws',
+    },
+    // 监听文件变化配置
+    watch: {
+      // 忽略 node_modules 以提高性能
+      ignored: ['**/node_modules/**', '**/.git/**'],
+      // 使用轮询代替文件系统事件（更稳定但性能稍低）
+      usePolling: false,
     },
   },
 })

@@ -335,7 +335,7 @@ const handleSelect = (key, keyPath) => {
 @media (max-width: 480px) {
     .el-menu--horizontal .el-menu-item {
         padding: 0 0.5rem;
-        font-size: 0.9rem;
+        font-size: 0.95rem;
     }
     
     .el-menu--horizontal .el-menu-item.is-active {

@@ -284,6 +284,7 @@
 	.video-description {
 		margin: 2rem 2rem;
 		max-width: calc(100vw - 4rem);
+		width: 100%;
 	}
 
 	.description-text {
@@ -292,6 +293,9 @@
 		color: #666666;
 		margin: 0 0 1.2rem 0;
 		text-align: center;
+		white-space: normal;
+		word-break: break-word;
+		overflow-wrap: break-word;
 	}
 
 	.description-text:last-child {
@@ -938,6 +942,7 @@
 		.description-text {
 			display: -webkit-box;
 			-webkit-line-clamp: 3;
+			line-clamp: 3;
 			-webkit-box-orient: vertical;
 			overflow: hidden;
 			text-overflow: ellipsis;
@@ -1225,6 +1230,7 @@
 		.description-text {
 			display: -webkit-box;
 			-webkit-line-clamp: 3;
+			line-clamp: 3;
 			-webkit-box-orient: vertical;
 			overflow: hidden;
 			text-overflow: ellipsis;
@@ -1640,20 +1646,36 @@
 
 
 		.video-description {
-			margin-top: 0rem !important;
-			margin-bottom: 0;
+			margin: 0.5rem auto !important;
+			max-width: calc(100vw - 2rem);
 			width: calc(100vw - 2rem);
-			margin-left: 1rem;
-			margin-right: 1rem;
 			text-align: center;
+			overflow: visible !important;
+			flex-shrink: 0;
+			box-sizing: border-box;
 		}
 
 		.description-text {
 			font-size: 0.8rem !important;
-			line-height: 2;
-			padding: 0;
-			text-align: center;
-			word-break: keep-all;
+			line-height: 1.8 !important;
+			padding: 0 0.5rem !important;
+			text-align: justify !important;
+			text-align-last: center !important;
+			word-break: break-word !important;
+			overflow-wrap: break-word !important;
+			white-space: normal !important;
+			display: block !important;
+			-webkit-line-clamp: unset !important;
+			line-clamp: unset !important;
+			-webkit-box-orient: unset !important;
+			box-orient: unset !important;
+			overflow: visible !important;
+			text-overflow: unset !important;
+			max-height: none !important;
+			height: auto !important;
+			margin: 0 !important;
+			width: 100% !important;
+			box-sizing: border-box !important;
 		}
 
 		.divider-line {
@@ -2049,17 +2071,36 @@
 
 
 		.video-description {
-			margin: 0.5rem 1rem;
+			margin: 0.5rem auto;
 			max-width: calc(100vw - 2rem);
+			width: calc(100vw - 2rem);
 			text-align: center;
+			overflow: visible !important;
+			flex-shrink: 0;
+			box-sizing: border-box;
 		}
 
 		.description-text {
-			font-size: 0.7rem;
-			line-height: 1.8;
-			padding: 0;
-			text-align: center;
-			// word-break: keep-all;
+			font-size: 0.8rem !important;
+			line-height: 1.8 !important;
+			padding: 0 0.5rem !important;
+			text-align: justify !important;
+			text-align-last: center !important;
+			word-break: break-word !important;
+			overflow-wrap: break-word !important;
+			white-space: normal !important;
+			display: block !important;
+			-webkit-line-clamp: unset !important;
+			line-clamp: unset !important;
+			-webkit-box-orient: unset !important;
+			box-orient: unset !important;
+			overflow: visible !important;
+			text-overflow: unset !important;
+			max-height: none !important;
+			height: auto !important;
+			margin: 0 !important;
+			width: 100% !important;
+			box-sizing: border-box !important;
 		}
 
 		.divider-line {

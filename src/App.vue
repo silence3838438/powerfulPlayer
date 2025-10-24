@@ -46,10 +46,18 @@ const headerBackgroundColor = computed(() => {
 
 body, html {
   background-color: transparent;
+  /* 禁用文字大小调整但不影响滚动 */
+  -webkit-text-size-adjust: 100%;
+  /* iOS 优化滚动性能 */
+  -webkit-overflow-scrolling: touch;
+  /* 确保滚动流畅 */
+  overscroll-behavior-y: contain;
 }
 
 #app {
   background-color: transparent;
+  /* iOS 滚动优化 */
+  -webkit-overflow-scrolling: touch;
 }
 
 
@@ -76,6 +84,10 @@ body, html {
   overflow-y: auto;
   overflow-x: hidden;
   height: calc(100vh);
+  /* iOS 滚动优化 */
+  -webkit-overflow-scrolling: touch;
+  /* 防止滚动卡顿 */
+  will-change: scroll-position;
 }
 
 .el-container {

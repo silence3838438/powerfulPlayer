@@ -1319,6 +1319,13 @@ onMounted(() => {
 
 	.qr-container {
 		width: 100%;
+		gap: 20px;
+		justify-content: flex-start;
+		flex-wrap: wrap;
+	}
+	.qr-image {
+		width: 60px;
+		height: 60px;
 	}
 }
 

@@ -637,7 +637,7 @@
 
 	.tab-item {
 		padding: 0.6rem 0.8rem;
-		font-size: 1rem;
+		font-size: 1.1rem;
 		text-align: center;
 		min-width: 100px;
 	}
@@ -747,7 +747,7 @@
 
 	.tab-item {
 		padding: 0.5rem 0.6rem;
-		font-size: 0.9rem;
+		font-size: 1.05rem;
 		min-width: 80px;
 	}
 
@@ -769,9 +769,10 @@
 	.zizhi-picture {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
-		gap: 8px;
-		padding: 1rem;
+		gap: 9px;
+		padding: 0rem 0.5rem !important;
 		margin-top: -0.5rem;
+		margin-left: -1rem;
 	}
 
 	.zizhi-image-item {

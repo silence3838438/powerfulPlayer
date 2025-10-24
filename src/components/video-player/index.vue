@@ -19,8 +19,16 @@
           @timeupdate="updateProgress"
           @loadedmetadata="updateDuration"
           @ended="onVideoEnded"
+          @error="onVideoError"
+          @canplay="onVideoCanPlay"
           :poster="poster"
           class="video-element"
+          preload="metadata"
+          playsinline
+          webkit-playsinline
+          x-webkit-airplay="allow"
+          x5-video-player-type="h5"
+          x5-video-orientation="portraint"
         ></video>
         <div class="video-overlay">
           <div class="play-button">
@@ -122,11 +130,26 @@ const togglePlay = () => {
     if (isPlaying.value) {
       videoPlayer.value.pause()
       emit('pause')
+      isPlaying.value = false
     } else {
-      videoPlayer.value.play()
-      emit('play')
+      // iOS 兼容性：使用 Promise 处理 play() 
+      const playPromise = videoPlayer.value.play()
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            console.log('视频播放成功')
+            isPlaying.value = true
+            emit('play')
+          })
+          .catch((error) => {
+            console.warn('视频播放失败:', error)
+            isPlaying.value = false
+          })
+      } else {
+        isPlaying.value = true
+        emit('play')
+      }
     }
-    isPlaying.value = !isPlaying.value
   }
 }
 
@@ -149,6 +172,15 @@ const toggleSmallScreen = () => {
 // 全屏切换
 const toggleFullScreen = () => {
   if (!isFullscreen.value) {
+    // iOS 需要直接在 video 元素上调用 webkitEnterFullscreen
+    if (videoPlayer.value && videoPlayer.value.webkitEnterFullscreen) {
+      console.log('使用 iOS webkitEnterFullscreen')
+      videoPlayer.value.webkitEnterFullscreen()
+      isFullscreen.value = true
+      return
+    }
+    
+    // 其他浏览器使用容器全屏
     const container = document.querySelector('.video-container')
     if (container.requestFullscreen) {
       container.requestFullscreen()
@@ -161,6 +193,15 @@ const toggleFullScreen = () => {
     }
     isFullscreen.value = true
   } else {
+    // iOS 退出全屏
+    if (videoPlayer.value && videoPlayer.value.webkitExitFullscreen) {
+      console.log('使用 iOS webkitExitFullscreen')
+      videoPlayer.value.webkitExitFullscreen()
+      isFullscreen.value = false
+      return
+    }
+    
+    // 其他浏览器退出全屏
     if (document.exitFullscreen) {
       document.exitFullscreen()
     } else if (document.webkitExitFullscreen) {
@@ -176,36 +217,52 @@ const toggleFullScreen = () => {
 
 // 快进
 const seekForward = () => {
-  if (videoPlayer.value) {
+  if (videoPlayer.value && duration.value > 0) {
     const oldTime = videoPlayer.value.currentTime
-    videoPlayer.value.currentTime += 15
-    console.log(`快进: ${oldTime.toFixed(2)}s -> ${videoPlayer.value.currentTime.toFixed(2)}s`)
+    const newTime = Math.min(duration.value, videoPlayer.value.currentTime + 15)
+    videoPlayer.value.currentTime = newTime
+    // 手动更新进度显示
+    updateProgress()
+    console.log(`快进: ${oldTime.toFixed(2)}s -> ${newTime.toFixed(2)}s (${progressPercentage.value.toFixed(1)}%)`)
+  } else {
+    console.warn('无法快进: videoPlayer:', !!videoPlayer.value, 'duration:', duration.value)
   }
 }
 
 // 快退
 const seekBackward = () => {
-  if (videoPlayer.value) {
+  if (videoPlayer.value && duration.value > 0) {
     const oldTime = videoPlayer.value.currentTime
-    videoPlayer.value.currentTime = Math.max(0, videoPlayer.value.currentTime - 15)
-    console.log(`快退: ${oldTime.toFixed(2)}s -> ${videoPlayer.value.currentTime.toFixed(2)}s`)
+    const newTime = Math.max(0, videoPlayer.value.currentTime - 15)
+    videoPlayer.value.currentTime = newTime
+    // 手动更新进度显示
+    updateProgress()
+    console.log(`快退: ${oldTime.toFixed(2)}s -> ${newTime.toFixed(2)}s (${progressPercentage.value.toFixed(1)}%)`)
+  } else {
+    console.warn('无法快退: videoPlayer:', !!videoPlayer.value, 'duration:', duration.value)
   }
 }
 
 // 进度条点击
 const seekTo = (event) => {
-  if (videoPlayer.value) {
+  if (videoPlayer.value && duration.value > 0) {
     const progressBar = event.currentTarget
     const rect = progressBar.getBoundingClientRect()
     const clickX = event.clientX - rect.left
-    const percentage = clickX / rect.width
-    videoPlayer.value.currentTime = percentage * duration.value
+    const percentage = Math.max(0, Math.min(1, clickX / rect.width))
+    const newTime = percentage * duration.value
+    videoPlayer.value.currentTime = newTime
+    // 手动更新进度显示
+    updateProgress()
+    console.log(`跳转到: ${newTime.toFixed(2)}s (进度: ${progressPercentage.value.toFixed(1)}%)`)
+  } else {
+    console.warn('无法跳转: videoPlayer:', !!videoPlayer.value, 'duration:', duration.value, 'event:', event)
   }
 }
 
 // 更新进度
 const updateProgress = () => {
-  if (videoPlayer.value) {
+  if (videoPlayer.value && duration.value > 0) {
     currentTime.value = videoPlayer.value.currentTime
     progressPercentage.value = (currentTime.value / duration.value) * 100
     emit('timeUpdate', currentTime.value)
@@ -216,6 +273,10 @@ const updateProgress = () => {
 const updateDuration = () => {
   if (videoPlayer.value) {
     duration.value = videoPlayer.value.duration
+    console.log('视频时长已加载:', duration.value, 'videoSrc:', props.videoSrc)
+    if (isNaN(duration.value) || duration.value === 0) {
+      console.error('视频时长无效，请检查视频源')
+    }
   }
 }
 
@@ -225,6 +286,20 @@ const onVideoEnded = () => {
   currentTime.value = 0
   progressPercentage.value = 0
   emit('videoEnded')
+}
+
+// 视频加载错误
+const onVideoError = (event) => {
+  console.error('视频加载错误:', event)
+  console.error('视频源:', props.videoSrc)
+  if (videoPlayer.value && videoPlayer.value.error) {
+    console.error('错误详情:', videoPlayer.value.error.message, '错误代码:', videoPlayer.value.error.code)
+  }
+}
+
+// 视频可以播放
+const onVideoCanPlay = () => {
+  console.log('视频已准备好播放, duration:', videoPlayer.value?.duration)
 }
 
 // 格式化时间显示
@@ -245,6 +320,18 @@ const handleFullscreenChange = () => {
   )
 }
 
+// iOS 进入全屏监听
+const handleWebkitBeginFullscreen = () => {
+  console.log('iOS 进入全屏')
+  isFullscreen.value = true
+}
+
+// iOS 退出全屏监听
+const handleWebkitEndFullscreen = () => {
+  console.log('iOS 退出全屏')
+  isFullscreen.value = false
+}
+
 // 监听视频源变化
 watch(() => props.videoSrc, (newSrc) => {
   if (videoPlayer.value && newSrc) {
@@ -258,6 +345,12 @@ onMounted(() => {
   document.addEventListener('webkitfullscreenchange', handleFullscreenChange)
   document.addEventListener('mozfullscreenchange', handleFullscreenChange)
   document.addEventListener('MSFullscreenChange', handleFullscreenChange)
+  
+  // iOS 全屏事件监听
+  if (videoPlayer.value) {
+    videoPlayer.value.addEventListener('webkitbeginfullscreen', handleWebkitBeginFullscreen)
+    videoPlayer.value.addEventListener('webkitendfullscreen', handleWebkitEndFullscreen)
+  }
 })
 
 // 组件卸载时移除事件监听
@@ -266,14 +359,31 @@ onUnmounted(() => {
   document.removeEventListener('webkitfullscreenchange', handleFullscreenChange)
   document.removeEventListener('mozfullscreenchange', handleFullscreenChange)
   document.removeEventListener('MSFullscreenChange', handleFullscreenChange)
+  
+  // 移除 iOS 全屏事件监听
+  if (videoPlayer.value) {
+    videoPlayer.value.removeEventListener('webkitbeginfullscreen', handleWebkitBeginFullscreen)
+    videoPlayer.value.removeEventListener('webkitendfullscreen', handleWebkitEndFullscreen)
+  }
 })
 
 // 暴露方法给父组件
 defineExpose({
   play: () => {
     if (videoPlayer.value) {
-      videoPlayer.value.play()
-      isPlaying.value = true
+      const playPromise = videoPlayer.value.play()
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            isPlaying.value = true
+          })
+          .catch((error) => {
+            console.warn('暴露方法播放失败:', error)
+            isPlaying.value = false
+          })
+      } else {
+        isPlaying.value = true
+      }
     }
   },
   pause: () => {
@@ -316,7 +426,7 @@ defineExpose({
   right: 0;
   height: 2rem;
   background: linear-gradient(transparent, rgba(0, 0, 0, 0.1));
-  pointer-events: none;
+  pointer-events: none; /* 确保不阻止控制按钮点击 */
   z-index: 1;
 }
 
@@ -472,6 +582,8 @@ defineExpose({
   padding: 0.3rem;
   border-radius: 4px;
   transition: all 0.2s ease;
+  position: relative;
+  z-index: 20; /* 确保按钮在最上层 */
 }
 
 .control-btn:hover {
@@ -503,11 +615,33 @@ defineExpose({
   border-radius: 1.5px;
   cursor: pointer;
   position: relative;
+  z-index: 12;
+}
+
+/* 使用伪元素增加点击区域，不影响视觉高度 */
+.progress-bar::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  bottom: -10px;
+  cursor: pointer;
+}
+
+/* hover 效果：进度条变粗 */
+.progress-bar:hover {
+  height: 4px;
+}
+
+.progress-bar:hover .progress-bg,
+.progress-bar:hover .progress-fill {
+  height: 4px;
 }
 
 .progress-bg {
   width: 100%;
-  height: 100%;
+  height: 2px;
   background: rgba(255, 255, 255, 0.3);
   border-radius: 2px;
 }
@@ -516,7 +650,7 @@ defineExpose({
   position: absolute;
   top: 0;
   left: 0;
-  height: 100%;
+  height: 2px;
   background: #16af4f;
   border-radius: 2px;
   transition: width 0.1s ease;
@@ -535,6 +669,7 @@ defineExpose({
   display: flex;
   justify-content: space-between;
   z-index: 15;
+  pointer-events: none; /* 让点击事件穿透，不阻止进度条点击 */
 }
 
 .current-time,
