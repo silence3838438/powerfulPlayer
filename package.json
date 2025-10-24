@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
+    "dev:stable": "vite --host 127.0.0.1",
     "dev:test": "vite --mode test",
     "dev:prod": "vite --mode production",
     "build": "vite build",
