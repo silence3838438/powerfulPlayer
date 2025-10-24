@@ -10,7 +10,9 @@ import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 export default defineConfig({
   plugins: [
     vue(),
-    vueDevTools(),
+    // vueDevTools 在 macOS + Node 22 上可能导致 EPIPE 错误，按需启用
+    // 如需启用 DevTools，取消下面的注释
+    // vueDevTools(),
     AutoImport({
       resolvers: [ElementPlusResolver()],
     }),
@@ -61,5 +63,15 @@ export default defineConfig({
   server: {
     // 启用gzip压缩
     compress: true,
+    // 配置主机地址，避免 IPv6 相关问题
+    host: '127.0.0.1',
+    // 设置端口
+    port: 5173,
+    // 严格端口模式，如果端口被占用则报错而不是自动使用下一个端口
+    strictPort: false,
+    // WebSocket配置，提高稳定性
+    hmr: {
+      overlay: true,
+    },
   },
 })
