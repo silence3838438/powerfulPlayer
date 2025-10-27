@@ -5,7 +5,6 @@ import ScienceView from '@/views/science.vue' // 大成科普页面
 import FactoryView from '@/views/factory.vue' // 工厂页面
 import AboutUsView from '@/views/aboutUs.vue' // 关于我们页面
 import FooterView from '@/components/footer/index.vue' // 页脚组件
-import ApiDemoView from '@/views/ApiDemo.vue' // API演示页面
 
 const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
@@ -39,11 +38,6 @@ const router = createRouter({
       path: '/footer',
       name: 'footer',
       component: FooterView,
-    },
-    {
-      path: '/api-demo',
-      name: 'api-demo',
-      component: ApiDemoView,
     }
   ],
 })

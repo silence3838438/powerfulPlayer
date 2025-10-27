@@ -108,6 +108,7 @@
 import { reactive, onMounted, onBeforeUnmount } from 'vue'
 import Footer from '@/components/footer/index.vue'
 import { getImageUrl } from '@/constants'
+// import { getHomePageData } from '@/api'
 
 // ============ 数据管理 ============
 const data = reactive({
@@ -232,8 +233,27 @@ const initScrollAnimation = () => {
 	animateElements.forEach(el => observer.observe(el))
 }
 
+// ============ API调用 ============
+/**
+ * 获取首页数据
+ * 注意：目前仅调用API不赋值，继续使用写死的数据，方便后续接口联调
+ */
+// const fetchHomeData = async () => {
+// 	try {
+// 		const response = await getHomePageData()
+// 		console.log('✅ 首页API调用成功，返回数据：', response)
+// 		// TODO: 后续接口联调时，将response.data赋值给data.pageData
+// 		// data.pageData = response.data
+// 	} catch (error) {
+// 		console.error('❌ 首页API调用失败：', error)
+// 	}
+// }
+
 // ============ 生命周期 ============
 onMounted(() => {
+	// 调用首页数据接口（不赋值，继续使用写死数据）
+	// fetchHomeData()
+	
 	// 初始化滚动动画
 	setTimeout(() => {
 		initScrollAnimation()

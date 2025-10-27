@@ -123,6 +123,7 @@
 		getVideoUrl,
 		getVideoCoverUrl
 	} from '@/constants'
+	// import { getSciencePageData } from '@/api'
 
 	// ============ 数据管理 ============
 	const data = reactive({
@@ -876,8 +877,27 @@
 		animateElements.forEach(el => observer.observe(el))
 	}
 
+	// ============ API调用 ============
+	/**
+	 * 获取大成科普页面数据
+	 * 注意：目前仅调用API不赋值，继续使用写死的数据，方便后续接口联调
+	 */
+	// const fetchScienceData = async () => {
+	// 	try {
+	// 		const response = await getSciencePageData()
+	// 		console.log('✅ 大成科普页面API调用成功，返回数据：', response)
+	// 		// TODO: 后续接口联调时，将response.data赋值给data.pageData
+	// 		// data.pageData = response.data
+	// 	} catch (error) {
+	// 		console.error('❌ 大成科普页面API调用失败：', error)
+	// 	}
+	// }
+
 	// 初始化
 	onMounted(() => {
+		// 调用大成科普页面数据接口（不赋值，继续使用写死数据）
+		// fetchScienceData()
+		
 		// 检查URL参数并选择对应分类
 		checkUrlParams()
 

@@ -90,7 +90,8 @@
 <script setup>
 import { reactive, ref, onMounted, onUnmounted, watch, nextTick } from 'vue'
 import Footer from '@/components/footer/index.vue'
-import { getImageUrl,getVideoUrl } from '@/constants'
+import { getImageUrl, getVideoUrl } from '@/constants'
+// import { getProductPageData } from '@/api'
 
 // ============ 数据管理 ============
 const data = reactive({
@@ -258,8 +259,27 @@ const initVideoListeners = () => {
 	}
 }
 
+// ============ API调用 ============
+/**
+ * 获取产品页面数据
+ * 注意：目前仅调用API不赋值，继续使用写死的数据，方便后续接口联调
+ */
+// const fetchProductData = async () => {
+// 	try {
+// 		const response = await getProductPageData()
+// 		console.log('✅ 产品页面API调用成功，返回数据：', response)
+// 		// TODO: 后续接口联调时，将response.data赋值给data.pageData
+// 		// data.pageData = response.data
+// 	} catch (error) {
+// 		console.error('❌ 产品页面API调用失败：', error)
+// 	}
+// }
+
 // ============ 生命周期 ============
 onMounted(() => {
+	// 调用产品页面数据接口（不赋值，继续使用写死数据）
+	// fetchProductData()
+	
 	// 添加全屏状态监听
 	document.addEventListener('fullscreenchange', handleFullscreenChange)
 	document.addEventListener('webkitfullscreenchange', handleFullscreenChange)

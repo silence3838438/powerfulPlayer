@@ -89,6 +89,7 @@
 	import { reactive, watch, nextTick, onMounted } from 'vue'
 	import Footer from '@/components/footer/index.vue'
 	import { getImageUrl } from '@/constants'
+	// import { getFactoryPageData } from '@/api'
 
 	// ============ 数据管理 ============
 	const data = reactive({
@@ -249,8 +250,27 @@
 		})
 	})
 
+	// ============ API调用 ============
+	/**
+	 * 获取工厂页面数据
+	 * 注意：目前仅调用API不赋值，继续使用写死的数据，方便后续接口联调
+	 */
+	// const fetchFactoryData = async () => {
+	// 	try {
+	// 		const response = await getFactoryPageData()
+	// 		console.log('✅ 工厂页面API调用成功，返回数据：', response)
+	// 		// TODO: 后续接口联调时，将response.data赋值给data.pageData
+	// 		// data.pageData = response.data
+	// 	} catch (error) {
+	// 		console.error('❌ 工厂页面API调用失败：', error)
+	// 	}
+	// }
+
 	// ============ 生命周期 ============
 	onMounted(() => {
+		// 调用工厂页面数据接口（不赋值，继续使用写死数据）
+		// fetchFactoryData()
+		
 		// 初始化滚动动画
 		setTimeout(() => {
 			initScrollAnimation()
