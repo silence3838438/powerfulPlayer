@@ -1,39 +1,39 @@
 <template>
 	<div class="science-container">
-		<div :class="data.sections[0].className">
+		<div class="science-bg">
 			<div class="science-text">
-				<h1 class="science-title" v-html="data.sections[0].title"></h1>
-				<p class="science-subtitle" v-html="data.sections[0].subtitle"></p>
+				<h1 class="science-title" v-html="data.pageData.header.title"></h1>
+				<p class="science-subtitle" v-html="data.pageData.header.subtitle"></p>
 			</div>
 		</div>
-		<div :class="[data.sections[1].className, 'animate-on-scroll']">
-			<div v-for="(picture, index) in data.sections[1].items" :key="picture.id" class="science-picture-item"
+		<div class="science-pictures animate-on-scroll">
+			<div v-for="(category, index) in data.pageData.categories" :key="category.id" class="science-picture-item"
 				:class="{ 'selected': data.selectedVideoIndex === index, 'unselected': data.selectedVideoIndex !== index }">
 				<div class="science-picture-wrapper" @click="selectCategory(index)">
-					<img :src="picture.src" :alt="picture.alt" class="science-picture" />
+					<img :src="category.image" :alt="category.name" class="science-picture" />
 					<!-- 分类名称和英文 -->
 					<div class="category-title-overlay">
-						<div class="category-title-chinese">{{ picture.title }}</div>
-						<div class="category-title-english">{{ picture.titleEn }}</div>
+						<div class="category-title-chinese">{{ category.name }}</div>
+						<div class="category-title-english">{{ category.nameEn }}</div>
 					</div>
 					<!-- PC端播放暂停按钮 -->
 					<div v-if="data.selectedVideoIndex === index" class="pc-play-button">
-						<img :src="data.isPlaying ? data.sections[1].icons[0].src : data.sections[1].icons[1].src" alt="播放"
+						<img :src="data.isPlaying ? data.pageData.icons.pause : data.pageData.icons.play" alt="播放"
 							class="pc-play-icon" />
 					</div>
 				</div>
 				<!-- 当当前选中的分类索引对应这个图片时，显示video-category-section -->
 				<div v-if="data.selectedVideoIndex === index" class="video-category-section active"
-					:style="{ backgroundImage: `url(${data.sections[1].backgroundImage})` }">
+					:style="{ backgroundImage: `url(${data.pageData.icons.bubble})` }">
 					<div class="category-content">
 						<div class="category-text">
-							<h2 class="category-title">{{ data.sections[1].items[data.selectedVideoIndex]?.title || '' }}
+							<h2 class="category-title">{{ data.pageData.categories[data.selectedVideoIndex]?.name || '' }}
 							</h2>
 							<p class="category-subtitle">
-								{{ data.sections[1].items[data.selectedVideoIndex]?.titleEn || '' }}</p>
+								{{ data.pageData.categories[data.selectedVideoIndex]?.nameEn || '' }}</p>
 						</div>
 						<button class="category-play-btn">
-							<img :src="data.isPlaying ? data.sections[1].icons[0].src : data.sections[1].icons[1].src" alt="播放"
+							<img :src="data.isPlaying ? data.pageData.icons.pause : data.pageData.icons.play" alt="播放"
 								class="category-play-icon" />
 						</button>
 					</div>
@@ -46,9 +46,9 @@
 		<div class="video-description" v-if="data.currentVideoDescription" :key="`desc-${data.selectedVideoIndex}`">
 			<p class="description-text animate-on-scroll" v-html="data.currentVideoDescription"></p>
 		</div>
-		<div :class="[data.sections[3].className, 'animate-on-scroll']">
+		<div class="divider-line animate-on-scroll">
 			<div class="more-videos-btn">
-				<span class="more-videos-text" v-html="data.sections[3].content"></span>
+				<span class="more-videos-text" v-html="data.pageData.dividerText"></span>
 			</div>
 		</div>
 		<div class="video-grid animate-on-scroll">
@@ -58,7 +58,7 @@
 					<img :src="video.cover" :alt="video.title" class="cover-image" />
 					<div class="play-overlay">
 						<div class="play-icon-overlay">
-							<img :src="data.isPlaying && data.currentVideoIndex === (data.currentPage * 9 + index) ? data.sections[1].icons[0].src : data.sections[1].icons[1].src"
+							<img :src="data.isPlaying && data.currentVideoIndex === (data.currentPage * 9 + index) ? data.pageData.icons.pause : data.pageData.icons.play"
 								alt="播放" class="play-icon-white" />
 						</div>
 					</div>
@@ -124,69 +124,58 @@
 		getVideoCoverUrl
 	} from '@/constants'
 
-	// ============ 统一数据管理 ============
+	// ============ 数据管理 ============
 	const data = reactive({
-		// 页面内容区块（统一格式，便于API返回）
-		sections: [
-			// 1. 顶部标题区
-			{
-				type: 'pageHeader',
-				className: 'science-bg',
+		// 接口返回的页面数据（后端API返回此结构）
+		pageData: {
+			// 顶部标题
+			header: {
 				title: '大成科普',
-				subtitle: 'SCIENCE POPULARIZATION',
-				content: '',
-				backgroundImage: '',
-				items: [],
-				icons: []
+				subtitle: 'SCIENCE POPULARIZATION'
 			},
-			// 2. 分类图片区
-			{
-				type: 'categoryPictures',
-				className: 'science-pictures',
-				title: '',
-				subtitle: '',
-				content: '',
-				backgroundImage: getImageUrl('kepuPaopao.png'),
-				items: [
-					{ id: 1, src: getImageUrl('kepu1.png'), alt: '科普图片1', category: '儿童', categoryEn: 'Children', title: '儿童', titleEn: 'Children' },
-					{ id: 2, src: getImageUrl('kepu2.png'), alt: '科普图片2', category: '孕妇', categoryEn: 'Pregnant Women', title: '孕妇', titleEn: 'Pregnant Woman' },
-					{ id: 3, src: getImageUrl('kepu3.png'), alt: '科普图片3', category: '成年人', categoryEn: 'Adults', title: '成年人', titleEn: 'Adults' },
-					{ id: 4, src: getImageUrl('kepu4.png'), alt: '科普图片4', category: '老年', categoryEn: 'Old Age', title: '老年', titleEn: 'Old Age' }
-				],
-				icons: [
-					{ id: 1, src: getImageUrl('pause.png'), alt: '暂停' },
-					{ id: 2, src: getImageUrl('playVideo.png'), alt: '播放' }
-				]
-			},
-			// 3. 分类视频描述
-			{
-				type: 'categoryDescriptions',
-				className: '',
-				title: '',
-				subtitle: '',
-				content: '',
-				backgroundImage: '',
-				items: [
-					{ id: 1, category: '儿童', description: '儿童的健康成长是每个家庭最关心的问题。维生素D在儿童生长发育、免疫力提升、骨骼健康等方面发挥着重要作用。研究表明，维生素D不仅能促进钙的吸收，还能辅助治疗多种儿童常见疾病，如过敏性紫癜、哮喘、特应性皮炎等。科学补充维生素D，为孩子的健康成长保驾护航。' },
-					{ id: 2, category: '孕妇', description: '维生素D对孕妇的健康和胎儿的正常发育至关重要。它能显著促进钙的吸收，有效预防孕妇因钙流失而出现的抽筋、骨质疏松等问题，并为胎儿骨骼和牙齿的构建提供坚实基础，降低宝宝未来患佝偻病的风险。此外，充足的维生素D还有助于调节免疫功能，可能降低妊娠期糖尿病、先兆子痫和早产等并发症的风险。' },
-					{ id: 3, category: '成年人', description: '维生素D是维持成年人整体健康不可或缺的营养素。它最核心的作用是促进钙质吸收，是强健骨骼和牙齿的基石，能有效预防骨质疏松症和骨折风险。此外，它还在调节免疫功能中扮演关键角色，帮助身体抵御感染。近年研究还发现，充足的维生素D水平与维持良好心情、支持肌肉功能、以及可能降低某些慢性疾病（如心血管疾病、自身免疫性疾病）的风险相关。' },
-					{ id: 4, category: '老年', description: '维生素D是维持晚年健康和生活质量的关键营养素。它通过强力促进钙吸收，直接对抗因年龄增长导致的骨量流失，是预防和延缓骨质疏松症、降低骨折风险的核心保障。同时，维生素D对增强肌力、维持身体平衡至关重要，能显著减少因肌肉无力导致的跌倒意外。此外，它还能有效调节免疫功能，帮助老年人抵御感染，并与维护认知健康、降低某些慢性病风险相关。由于老年人皮肤合成维生素D的效率大幅降低且日常摄入常不足，在医生指导下进行科学补充显得尤为重要。' }
-				],
-				icons: []
-			},
-			// 4. 更多视频分割线
-			{
-				type: 'divider',
-				className: 'divider-line',
-				title: '',
-				subtitle: '',
-				content: '更多相关视频',
-				backgroundImage: '',
-				items: [],
-				icons: []
-			}
-		],
+			
+			// 分类数据
+			categories: [
+				{ 
+					id: 1, 
+					name: '儿童', 
+					nameEn: 'Children',
+					image: getImageUrl('kepu1.png'),
+					description: '儿童的健康成长是每个家庭最关心的问题。维生素D在儿童生长发育、免疫力提升、骨骼健康等方面发挥着重要作用。研究表明，维生素D不仅能促进钙的吸收，还能辅助治疗多种儿童常见疾病，如过敏性紫癜、哮喘、特应性皮炎等。科学补充维生素D，为孩子的健康成长保驾护航。'
+				},
+				{ 
+					id: 2, 
+					name: '孕妇', 
+					nameEn: 'Pregnant Woman',
+					image: getImageUrl('kepu2.png'),
+					description: '维生素D对孕妇的健康和胎儿的正常发育至关重要。它能显著促进钙的吸收，有效预防孕妇因钙流失而出现的抽筋、骨质疏松等问题，并为胎儿骨骼和牙齿的构建提供坚实基础，降低宝宝未来患佝偻病的风险。此外，充足的维生素D还有助于调节免疫功能，可能降低妊娠期糖尿病、先兆子痫和早产等并发症的风险。'
+				},
+				{ 
+					id: 3, 
+					name: '成年人', 
+					nameEn: 'Adults',
+					image: getImageUrl('kepu3.png'),
+					description: '维生素D是维持成年人整体健康不可或缺的营养素。它最核心的作用是促进钙质吸收，是强健骨骼和牙齿的基石，能有效预防骨质疏松症和骨折风险。此外，它还在调节免疫功能中扮演关键角色，帮助身体抵御感染。近年研究还发现，充足的维生素D水平与维持良好心情、支持肌肉功能、以及可能降低某些慢性疾病（如心血管疾病、自身免疫性疾病）的风险相关。'
+				},
+				{ 
+					id: 4, 
+					name: '老年', 
+					nameEn: 'Old Age',
+					image: getImageUrl('kepu4.png'),
+					description: '维生素D是维持晚年健康和生活质量的关键营养素。它通过强力促进钙吸收，直接对抗因年龄增长导致的骨量流失，是预防和延缓骨质疏松症、降低骨折风险的核心保障。同时，维生素D对增强肌力、维持身体平衡至关重要，能显著减少因肌肉无力导致的跌倒意外。此外，它还能有效调节免疫功能，帮助老年人抵御感染，并与维护认知健康、降低某些慢性病风险相关。由于老年人皮肤合成维生素D的效率大幅降低且日常摄入常不足，在医生指导下进行科学补充显得尤为重要。'
+				}
+			],
+			
+			// 图标资源
+			icons: {
+			pause: getImageUrl('pause.png'),
+				play: getImageUrl('playVideo.png'),
+				bubble: getImageUrl('kepuPaopao.png')
+		},
 
+			// 分割线文字
+			dividerText: '更多相关视频',
+			
 		// 视频列表数据
 		videoList: [
 			// 儿童分类 - 9个视频
@@ -457,8 +446,10 @@
 				category: '老年',
 				categoryEn: 'Old Age'
 			}
-		],
-		// 视频播放相关数据
+			]
+		},
+		
+		// 状态管理（前端交互状态，不从接口获取）
 		isPlaying: false,
 		currentVideo: getVideoUrl('category-children1.mp4'),
 		currentVideoTitle: '维生素D对小儿过敏性紫癜疗效研究',
@@ -487,8 +478,8 @@
 	baseUrl: window.location.origin
 	})
 
-	// 初始化当前视频描述（从sections[2]获取）
-	data.currentVideoDescription = data.sections[2].items[0].description
+	// 初始化当前视频描述
+	data.currentVideoDescription = data.pageData.categories[0].description
 
 	// 视频播放器引用
 	const videoPlayerRef = ref(null)
@@ -555,9 +546,9 @@
 	// 选择分类
 	const selectCategory = (categoryIndex) => {
 		console.log('选择分类:', categoryIndex)
-		const selectedPicture = data.sections[1].items[categoryIndex]
-		if (!selectedPicture) {
-			console.error('选中的图片不存在')
+		const selectedCategory = data.pageData.categories[categoryIndex]
+		if (!selectedCategory) {
+			console.error('选中的分类不存在')
 			return
 		}
 		
@@ -572,23 +563,23 @@
 		data.selectedVideoIndex = categoryIndex
 		
 		// 更新当前视频描述
-		data.currentVideoDescription = data.sections[2].items[categoryIndex]?.description || ''
+		data.currentVideoDescription = data.pageData.categories[categoryIndex]?.description || ''
 		console.log('更新视频描述 - categoryIndex:', categoryIndex)
 		console.log('更新视频描述 - currentVideoDescription:', data.currentVideoDescription)
 
 		// 根据分类筛选视频
-		data.filteredVideoList = data.videoList.filter(video =>
-			video.category === selectedPicture.category
+		data.filteredVideoList = data.pageData.videoList.filter(video =>
+			video.category === selectedCategory.name
 		)
 
 		// 重置到第一页
 		data.currentPage = 0
 
 		console.log('筛选后的视频列表:', data.filteredVideoList)
-		console.log('当前分类:', selectedPicture.category, selectedPicture.categoryEn)
+		console.log('当前分类:', selectedCategory.name, selectedCategory.nameEn)
 
 		// 生成分类对应的二维码URL
-		generateQRCodeForCategory(selectedPicture.category, categoryIndex)
+		generateQRCodeForCategory(selectedCategory.name, categoryIndex)
 
 		// 显示二维码
 		data.showQRCode = true
@@ -805,7 +796,7 @@
 			if (categoryParam !== null) {
 				const categoryIndex = parseInt(categoryParam)
 				console.log('解析到的categoryIndex:', categoryIndex)
-				if (categoryIndex >= 0 && categoryIndex < data.sections[1].items.length) {
+				if (categoryIndex >= 0 && categoryIndex < data.pageData.categories.length) {
 					console.log('从URL参数选择分类:', categoryIndex)
 					selectCategory(categoryIndex)
 					return
@@ -825,7 +816,7 @@
 		// 创建临时链接下载
 		const link = document.createElement('a')
 		link.href = data.qrCodeImage
-		link.download = `华大康成二维码_${data.sections[1].items[data.selectedCategoryIndex]?.category || '科普'}.png`
+		link.download = `华大康成二维码_${data.pageData.categories[data.selectedVideoIndex]?.name || '科普'}.png`
 		document.body.appendChild(link)
 		link.click()
 		document.body.removeChild(link)

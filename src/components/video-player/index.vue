@@ -147,7 +147,7 @@ const togglePlay = () => {
           })
       } else {
         isPlaying.value = true
-        emit('play')
+      emit('play')
       }
     }
   }
@@ -382,7 +382,7 @@ defineExpose({
             isPlaying.value = false
           })
       } else {
-        isPlaying.value = true
+      isPlaying.value = true
       }
     }
   },

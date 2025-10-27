@@ -1,0 +1,864 @@
+// ============ Footer 组件样式 ============
+
+// 主容器样式
+.footer-container {
+    width: 100%;
+	min-height: 40vh;
+    position: fixed;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	z-index: 1000;
+}
+
+.footer-relative {
+    position: relative !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+    z-index: auto !important;
+}
+
+// Footer 顶部区域
+.footer-top {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0;
+    width: 100%;
+    background-color: #ffffff;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+	padding-top: 2rem;
+	padding-bottom: 2rem !important;
+	padding-left: 2rem;
+	padding-right: 2rem;
+}
+
+.footer-section {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding: 0 20px;
+}
+
+.footer-divider {
+    width: 1px;
+    background-color: lightgray;
+    height: 200px;
+	margin-top: 1.5rem;
+    flex-shrink: 0;
+    align-self: flex-start;
+}
+
+/* 第一部分：Logo区域 (15%) */
+.footer-logo-section {
+    width: 11%;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 200px;
+	margin-top: 3rem;
+	margin-right: 3rem;
+}
+
+.footer-logo {
+    width: 200px;
+    height: auto;
+    object-fit: contain;
+    max-width: 100%;
+    display: block;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.footer-logo:hover {
+    transform: scale(1.1);
+}
+
+.footer-logo:active {
+    transform: scale(0.95);
+}
+
+/* 第二部分：联系信息 (55%) */
+.footer-info-section {
+    width: 30%;
+    align-items: flex-start;
+	margin: 1.5rem 0px 0px 0.5rem;
+    flex-direction: row;
+    gap: 0px;
+}
+
+.footer-left-info {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    width: 25rem;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+    align-items: flex-start;
+}
+
+.info-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin: 0;
+}
+
+@media (min-width: 1200px) {
+    .info-title {
+        font-size: 1.4rem !important;
+    }
+}
+
+@media (min-width: 1600px) {
+    .info-title {
+        font-size: 1.3rem !important;
+    }
+}
+
+.info-label {
+    font-size: 16px;
+    color: #666;
+    font-weight: 500;
+}
+
+.info-value {
+    font-size: 16px;
+    color: #333;
+    line-height: 1.4;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.info-value:hover {
+    color: #007bff;
+}
+
+/* PC端公司地址不换行 */
+@media (min-width: 1025px) {
+    .address-item .info-value {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+/* 第三部分：二维码 (30%) */
+.footer-links-section {
+    width: 40%;
+    align-items: flex-start;
+	margin-left: 1rem;
+	margin-top: 1.5rem;
+}
+
+.qr-section {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    align-items: flex-start;
+}
+
+.qr-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin: -0.5rem 0 0 0;
+}
+
+@media (min-width: 1200px) {
+    .qr-title {
+        font-size: 1.3rem !important;
+    }
+}
+
+@media (min-width: 1600px) {
+    .qr-title {
+        font-size: 1.3rem !important;
+    }
+}
+
+.qr-container {
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.qr-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.qr-image {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.qr-image:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.qr-name {
+    font-size: 0.9rem;
+    color: #666;
+    text-align: center;
+    line-height: 1.2;
+    max-width: 60px;
+	margin-top: 0.5rem;
+}
+
+/* APP下载按钮样式 */
+.app-download-section {
+    margin-top: 15px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.app-download-container {
+    display: flex;
+    gap: 5rem;
+    align-items: center;
+}
+
+.app-download-btn {
+    height: 40px;
+    width: auto;
+    cursor: pointer;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    object-fit: contain;
+}
+
+.app-download-btn:hover {
+    transform: scale(1.05);
+    opacity: 0.8;
+}
+
+// Footer 底部区域
+.footer-bottom {
+    position: relative;
+    width: 100vw;
+    background-color: #72B84A;
+    padding: 30px 0;
+    margin-top: 0;
+}
+
+/* 合作伙伴图片区域 */
+.partner-section {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.partner-images {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.partner-item {
+    cursor: pointer;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 60px;
+}
+
+.partner-item:hover {
+    transform: scale(1.1);
+    opacity: 0.8;
+}
+
+.partner-image {
+    height: 25px;
+    width: auto;
+    object-fit: contain;
+}
+
+// 版权信息
+.footer-copyright {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+	padding: 10px 0 5px 0;
+	margin-top: 10px;
+}
+
+.copyright-text {
+    text-align: center;
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 1.4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 20px;
+}
+
+.copyright-text span {
+    margin: 0 10px;
+}
+
+.icp-info {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.icp-info:hover {
+    opacity: 0.8;
+}
+
+.icp-icon {
+    width: 15px;
+    height: 15px;
+    object-fit: contain;
+}
+
+.footer-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+// ============ 响应式设计 ============
+
+/* PC端适配 */
+@media (min-width: 1200px) {
+    .footer-bottom {
+        padding: 35px 0;
+        width: 100vw;
+    }
+    
+    .copyright-text {
+        font-size: 14px;
+        gap: 25px;
+    }
+    
+    .icp-icon {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+@media (min-width: 1600px) {
+    .footer-bottom {
+        padding: 40px 0;
+        width: 100vw;
+    }
+    
+    .copyright-text {
+        font-size: 16px;
+        gap: 30px;
+    }
+    
+    .icp-icon {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+// 平板适配
+@media (max-width: 1024px) {
+	.footer-container {
+		min-height: auto;
+		width: 100vw;
+		left: 0;
+		right: 0;
+		bottom: 0;
+	}
+
+	.footer-top {
+		flex-direction: row !important;
+		gap: 0 !important;
+		width: 100% !important;
+		margin: 0 !important;
+		min-height: 120px;
+	}
+
+	.footer-section {
+		width: auto;
+		padding: 0 8px;
+		margin: 0;
+	}
+
+	.footer-divider {
+		display: none;
+	}
+
+	.footer-logo-section {
+		width: 13%;
+		align-items: center;
+		justify-content: center;
+		margin: 0;
+	}
+
+	.footer-logo {
+		width: 75px;
+		height: 75px;
+		object-fit: contain;
+		transition: transform 0.3s ease;
+		cursor: pointer;
+	}
+
+	.footer-logo:hover {
+		transform: scale(1.1);
+	}
+
+	.footer-logo:active {
+		transform: scale(0.95);
+	}
+
+	.footer-info-section {
+		width: 52%;
+		margin: 40px 0 0 50px;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.footer-left-info {
+		width: 100%;
+		align-items: flex-start;
+		gap: 12px;
+	}
+
+	.info-item {
+		flex-direction: row;
+		gap: 3px;
+		align-items: flex-start;
+	}
+
+	.info-title {
+		font-size: 1rem;
+	}
+	
+	.info-label {
+		font-size: 0.8rem;
+	}
+	
+	.info-value {
+		font-size: 0.8rem;
+	}
+	
+	.address-item {
+		flex-direction: row !important;
+		align-items: flex-start !important;
+		max-width: 100% !important;
+		width: 100% !important;
+		gap: 3px !important;
+	}
+	
+	.address-item .info-label {
+		white-space: nowrap !important;
+		flex-shrink: 0 !important;
+	}
+	
+	.address-item .info-value {
+		display: inline-block !important;
+		line-height: 1.2 !important;
+		word-break: break-all !important;
+		flex: 1 !important;
+		font-size: 0.8rem !important;
+		white-space: normal !important;
+		overflow: visible !important;
+		text-overflow: clip !important;
+	}
+
+	.footer-links-section {
+		width: 100vw;
+		margin: 20px 0 0 0;
+		align-items: flex-start;
+		margin-left: calc(-50vw + 50%);
+	}
+
+	.qr-section {
+		align-items: flex-start;
+		gap: 10px;
+	}
+
+	.qr-title {
+		font-size: 1rem;
+		margin-top: -0.5rem;
+	}
+
+	.qr-container {
+		gap: 25px;
+		justify-content: flex-start;
+		flex-wrap: wrap;
+		width: 100%;
+	}
+	
+	.qr-item {
+		flex: 0 0 auto;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		min-width: 60px;
+	}
+	
+	.qr-item:first-child,
+	.qr-item:nth-child(4) {
+		margin-left: 0;
+	}
+
+	.qr-image {
+		width: 70px;
+		height: 70px;
+	}
+
+	.qr-name {
+		font-size: 0.8rem;
+		margin-top: 0.2rem;
+		line-height: 1.2;
+	}
+
+	/* 移动端APP下载按钮样式 */
+	.app-download-section {
+		margin-top: 10px;
+	}
+
+	.app-download-container {
+		gap: 25px;
+	}
+
+	.app-download-btn {
+		height: 30px;
+	}
+
+	.footer-bottom {
+		padding: 15px 0;
+		width: 100vw;
+	}
+
+	.copyright-text {
+		font-size: 10px;
+		flex-direction: column;
+		gap: 3px;
+		text-align: center;
+	}
+
+	.copyright-text span {
+		font-size: 0.7rem !important;
+	}
+
+	.icp-info {
+		gap: 3px;
+	}
+
+	.icp-icon {
+		width: 10px;
+		height: 10px;
+	}
+
+	.qr-container {
+		width: 100%;
+	}
+
+	.footer-info-section {
+		margin: 40px 0 0 10px;
+	}
+
+	.address-item {
+		max-width: 100%;
+	}
+}
+
+// 手机端适配
+@media (max-width: 768px) {
+	.footer-container {
+		height: 20vh;
+		min-height: auto;
+		width: 100vw;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		border-top-left-radius: 20px;
+		border-top-right-radius: 20px;
+	}
+
+	.footer-top {
+		flex-direction: row !important;
+		flex-wrap: wrap !important;
+		gap: 0 !important;
+		width: 100% !important;
+		margin: 0 !important;
+		margin-bottom: 0 !important;
+		min-height: 150px;
+		padding: 0rem 5px 1rem 5px;
+	}
+
+	.footer-section {
+		width: auto !important;
+		padding: 0 8px;
+		margin: 0;
+	}
+
+	.footer-section:not(:last-child)::after {
+		display: none;
+	}
+
+	.footer-divider {
+		display: none;
+	}
+
+	.footer-logo-section {
+		width: 80px !important;
+		align-items: flex-end;
+		justify-content: center;
+		margin: -10px 0 0 1rem;
+	}
+
+	.footer-logo {
+		width: 60px !important;
+		height: 80px !important;
+		object-fit: contain;
+		transition: transform 0.3s ease;
+		cursor: pointer;
+	}
+
+	.footer-logo:hover {
+		transform: scale(1.1);
+	}
+
+	.footer-logo:active {
+		transform: scale(0.95);
+	}
+
+	.footer-info-section {
+		flex: 1;
+		margin: 40px 0 0 10px;
+		flex-direction: column;
+		gap: 25px;
+	}
+
+	.footer-left-info {
+		width: 100%;
+		align-items: flex-start;
+		gap: 12px;
+	}
+
+	.info-item {
+		flex-direction: row;
+		gap: 3px;
+		align-items: flex-start;
+	}
+
+	.info-title {
+		font-size: 1rem;
+	}
+	
+	.info-label {
+		font-size: 0.8rem !important;
+	}
+	
+	.info-value {
+		font-size: 0.8rem !important;
+	}
+	
+	.address-item {
+		flex-direction: row !important;
+		align-items: flex-start !important;
+		max-width: 100% !important;
+		width: 100% !important;
+		gap: 3px !important;
+		justify-content: flex-start !important;
+	}
+	
+	.address-item .info-label {
+		white-space: nowrap !important;
+		flex-shrink: 0 !important;
+		text-align: left !important;
+	}
+	
+	.address-item .info-value {
+		display: inline-block !important;
+		line-height: 1.2 !important;
+		word-break: break-all !important;
+		max-width: 190px !important;
+		font-size: 0.8rem !important;
+		white-space: normal !important;
+		width: auto !important;
+		text-align: left !important;
+		overflow: visible !important;
+		text-overflow: clip !important;
+	}
+
+	.footer-links-section {
+		width: 100vw;
+		margin: 10px 0 0 0;
+		align-items: flex-start;
+		margin-left: 1rem;
+	}
+
+	.qr-section {
+		align-items: flex-start;
+		gap: 10px;
+	}
+
+	.qr-title {
+		font-size: 1rem;
+		margin-top: -0.5rem;
+	}
+
+	.qr-container {
+		gap: 10px;
+		justify-content: flex-start;
+		flex-wrap: wrap;
+		width: 100%;
+	}
+
+	.qr-image {
+		width: 50px;
+		height: 50px;
+	}
+
+	.qr-name {
+		font-size: 0.8rem;
+		max-width: 50px;
+		margin-top: 0.2rem;
+		line-height: 1.2;
+	}
+
+	/* 移动端APP下载按钮样式 */
+	.app-download-section {
+		margin-top: 10px;
+	}
+
+	.app-download-container {
+		gap: 25px;
+	}
+
+	.app-download-btn {
+		height: 30px;
+	}
+
+	.footer-bottom {
+		position: relative;
+		width: 100%;
+		padding: 10px 0;
+		margin-top: 0;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+	}
+	
+	.partner-images {
+		gap: 25px;
+		justify-content: center;
+		flex-wrap: wrap;
+	}
+	
+	.partner-image {
+		height: 20px;
+	}
+
+	.footer-bottomIcons {
+		gap: 25px;
+		margin-bottom: 10px;
+	}
+
+	.footer-bottom-icon {
+		width: 80px;
+		height: 12px;
+	}
+
+	.footer-copyright {
+		padding: 5px 0;
+		margin-top: 5px;
+	}
+
+	.copyright-text {
+		font-size: 10px;
+		flex-direction: row;
+		gap: 5px;
+		flex-wrap: nowrap;
+		justify-content: center;
+		text-align: center;
+	}
+
+	.copyright-text span {
+		margin: 0;
+		font-size: 0.7rem !important;
+	}
+
+	.icp-info {
+		gap: 3px;
+	}
+
+	.icp-icon {
+		width: 10px;
+		height: 10px;
+	}
+}
+
+@media (max-width: 480px) {
+	.info-title {
+		font-size: 1rem;
+	}
+	
+	.info-label,
+	.info-value {
+		font-size: 0.8rem;
+	}
+
+	.address-item .info-value {
+		font-size: 0.8rem !important;
+		white-space: normal !important;
+		word-break: break-all !important;
+		overflow: visible !important;
+		text-overflow: clip !important;
+	}
+
+	.qr-container {
+		width: 100%;
+		gap: 20px;
+		justify-content: flex-start;
+		flex-wrap: wrap;
+	}
+	.qr-image {
+		width: 60px;
+		height: 60px;
+	}
+}
+
+// ============ 滚动动画效果 ============
+.animate-on-scroll {
+	opacity: 0;
+	transform: translateY(50px) scale(0.95);
+	transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+	            transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+	
+	&.visible {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+

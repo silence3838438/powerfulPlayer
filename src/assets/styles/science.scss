@@ -1646,9 +1646,10 @@
 
 
 		.video-description {
-			margin: 0.5rem auto !important;
-			max-width: calc(100vw - 2rem);
-			width: calc(100vw - 2rem);
+			margin: 0.5rem 0 !important;
+			padding: 0 2rem !important;
+			max-width: 100%;
+			width: 100%;
 			text-align: center;
 			overflow: visible !important;
 			flex-shrink: 0;
@@ -1658,9 +1659,8 @@
 		.description-text {
 			font-size: 0.8rem !important;
 			line-height: 1.8 !important;
-			padding: 0 0.5rem !important;
-			text-align: justify !important;
-			text-align-last: center !important;
+			padding: 0 !important;
+			text-align: center !important;
 			word-break: break-word !important;
 			overflow-wrap: break-word !important;
 			white-space: normal !important;
@@ -2071,9 +2071,10 @@
 
 
 		.video-description {
-			margin: 0.5rem auto;
-			max-width: calc(100vw - 2rem);
-			width: calc(100vw - 2rem);
+			margin: 0.5rem 0 !important;
+			padding: 0 2rem !important;
+			max-width: 100%;
+			width: 100%;
 			text-align: center;
 			overflow: visible !important;
 			flex-shrink: 0;
@@ -2083,9 +2084,8 @@
 		.description-text {
 			font-size: 0.8rem !important;
 			line-height: 1.8 !important;
-			padding: 0 0.5rem !important;
-			text-align: justify !important;
-			text-align-last: center !important;
+			padding: 0 !important;
+			text-align: center !important;
 			word-break: break-word !important;
 			overflow-wrap: break-word !important;
 			white-space: normal !important;

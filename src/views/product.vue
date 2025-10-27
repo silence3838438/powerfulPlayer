@@ -13,17 +13,17 @@
 					<div class="video-content">
 						<video 
 							ref="videoPlayer"
-							:src="data.videoUrl"
-						:poster="data.videoPoster"
+							:src="data.pageData.video.videoUrl"
+							:poster="data.pageData.video.videoPoster"
 							class="video-element"
 							autoplay
 							muted
 							playsinline
 							webkit-playsinline
-						x-webkit-airplay="allow"
-						x5-video-player-type="h5"
-						x5-video-orientation="portraint"
-						preload="auto"
+							x-webkit-airplay="allow"
+							x5-video-player-type="h5"
+							x5-video-orientation="portraint"
+							preload="auto"
 							loop
 						></video>
 					</div>
@@ -36,7 +36,7 @@
 			<!-- 标签导航 -->
 			<div class="tab-container">
 				<div 
-					v-for="(tab, index) in data.tabs" 
+					v-for="(tab, index) in data.pageData.tabs" 
 					:key="tab.id"
 					class="tab-item"
 					:class="{ active: data.activeTab === index }"
@@ -50,30 +50,32 @@
 			<div class="tab-content">
 				<!-- 使用 v-for 循环渲染各个标签内容 -->
 				<div 
-					v-for="(tab, index) in data.tabs" 
+					v-for="(tab, index) in data.pageData.tabs" 
 					:key="tab.id"
 					v-show="data.activeTab === index"
 					class="content-item"
 				>
-				<!-- 循环渲染每个标签的内容区块 -->
-				<template v-for="(section, sectionIndex) in tab.sections" :key="sectionIndex">
-					<!-- 段落内容 -->
+					<!-- 顶部文字 -->
 					<p 
-						v-if="section.type === 'paragraph'"
-						:class="[section.className, 'animate-on-scroll']"
-						v-html="section.content"
+						class="paragraph animate-on-scroll"
+						v-html="tab.topText"
 					></p>
-					<!-- 图片内容 -->
-					<template v-else-if="section.type === 'images'">
-						<img 
-							v-for="image in section.items"
-							:key="image.src"
-							:src="image.src"
-							:alt="image.alt"
-							class="content-bg-image"
-						/>
-					</template>
-				</template>
+					
+					<!-- 产品图片 -->
+					<img 
+						v-for="image in tab.images"
+						:key="image.src"
+						:src="image.src"
+						:alt="image.alt"
+						class="content-bg-image"
+					/>
+					
+					<!-- 底部文字（可选） -->
+					<p 
+						v-if="tab.bottomText"
+						class="paragraph secondary animate-on-scroll"
+						v-html="tab.bottomText"
+					></p>
 				</div>
 			</div>
 		</div>
@@ -90,121 +92,48 @@ import { reactive, ref, onMounted, onUnmounted, watch, nextTick } from 'vue'
 import Footer from '@/components/footer/index.vue'
 import { getImageUrl,getVideoUrl } from '@/constants'
 
-// ============ 统一数据管理 ============
+// ============ 数据管理 ============
 const data = reactive({
-	// 图片和视频资源
-	videoUrl: getVideoUrl('paotengpian.mp4'),
-	videoPoster: getImageUrl('product1.png'),
-	
-	// 标签数据（统一格式，所有section字段一致，便于API返回）
-	tabs: [
-		{
-			id: 0,
-			title: '维生素D2',
-			sections: [
-				{
-					type: 'paragraph',
-					className: 'paragraph',
-					content: '维生素D2是维生素D的一种重要形式，对维持人体正常生理功能至关重要。<br>它参与钙磷代谢，促进骨骼发育和维持骨密度，对预防骨质疏松具有重要作用。<br>同时维生素D2还参与免疫调节、心血管健康等多个方面，是人体不可或缺的营养素。',
-					title: '',
-					subtitle: '',
-					backgroundImage: '',
-					items: [],
-					icons: []
-				},
-				{
-					type: 'images',
-					className: '',
-					content: '',
-					title: '',
-					subtitle: '',
-					backgroundImage: '',
-					items: [
-						{ src: getImageUrl('product2.png'), alt: '产品图片' }
-					],
-					icons: []
-				},
-				{
-					type: 'paragraph',
-					className: 'paragraph secondary',
-					content: '金手宝维生素D2泡腾片充分考虑了不同年龄段人群的需求，采用科学配方和工艺设计，确保产品适合各年龄段人群食用。<br>无论是儿童、青少年、成年人还是老年人，都能通过这款产品获得充足的维生素D2，满足身体健康的需求。',
-					title: '',
-					subtitle: '',
-					backgroundImage: '',
-					items: [],
-					icons: []
-				}
-			]
+	// 接口返回的页面数据（后端API返回此结构）
+	pageData: {
+		// 视频资源
+		video: {
+			videoUrl: getVideoUrl('paotengpian.mp4'),
+			videoPoster: getImageUrl('product1.png')
 		},
-		{
-			id: 1,
-			title: '产品介绍',
-			sections: [
-				{
-					type: 'paragraph',
-					className: 'paragraph',
-					content: '【主要原料】维生素D2<br>【辅料】乳糖、碳酸氢钠、柠檬酸、聚乙二醇、佛手粉等<br>【功效成分及含量】每片含维生素D210‌μg<br>【适宜人群】需要补充维生素D的1-17岁人群及成人、孕妇、乳母<br>【不适宜人群】1岁以下人群<br>【食用方法及食用量】每日1次，每次1片，食用方法：每片月50ml温开水或凉开水泡腾溶解后饮用<br>【执行标准】Q/JFS0013S<br>【备案号】食健备G202433000165',
-					title: '',
-					subtitle: '',
-					backgroundImage: '',
-					items: [],
-					icons: []
-				},
-				{
-					type: 'images',
-					className: '',
-					content: '',
-					title: '',
-					subtitle: '',
-					backgroundImage: '',
-					items: [
-						{ src: getImageUrl('product3.png'), alt: '产品图片' }
-					],
-					icons: []
-				}
-			]
-		},
-		{
-			id: 2,
-			title: '适宜人群',
-			sections: [
-				{
-					type: 'paragraph',
-					className: 'paragraph',
-					content: '维生素D2泡腾片适宜各年龄段人群食用，特别是需要补充维生素D2的儿童、孕妇、老年人以及骨质疏松患者等。<br>食用方法简单，只需将泡腾片放入适量温水中，待其完全溶解后即可饮用。<br>建议每日一片，以满足身体对维生素D2的需求。',
-					title: '',
-					subtitle: '',
-					backgroundImage: '',
-					items: [],
-					icons: []
-				},
-				{
-					type: 'images',
-					className: '',
-					content: '',
-					title: '',
-					subtitle: '',
-					backgroundImage: '',
-					items: [
-						{ src: getImageUrl('product3.png'), alt: '产品图片' }
-					],
-					icons: []
-				},
-				{
-					type: 'paragraph',
-					className: 'paragraph secondary',
-					content: '金手宝维生素D2泡腾片充分考虑了不同年龄段人群的需求，采用科学配方和工艺设计，确保产品适合各年龄段人群食用。<br>无论是儿童、青少年、成年人还是老年人，都能通过这款产品获得充足的维生素D2，满足身体健康的需求。',
-					title: '',
-					subtitle: '',
-					backgroundImage: '',
-					items: [],
-					icons: []
-				}
-			]
-		}
-	],
+		
+		// 标签数据
+		tabs: [
+			{
+				id: 0,
+				title: '维生素D2',
+				topText: '维生素D2是维生素D的一种重要形式，对维持人体正常生理功能至关重要。<br>它参与钙磷代谢，促进骨骼发育和维持骨密度，对预防骨质疏松具有重要作用。<br>同时维生素D2还参与免疫调节、心血管健康等多个方面，是人体不可或缺的营养素。',
+				images: [
+					{ src: getImageUrl('product2.png'), alt: '产品图片' }
+				],
+				bottomText: '金手宝维生素D2泡腾片充分考虑了不同年龄段人群的需求，采用科学配方和工艺设计，确保产品适合各年龄段人群食用。<br>无论是儿童、青少年、成年人还是老年人，都能通过这款产品获得充足的维生素D2，满足身体健康的需求。'
+			},
+			{
+				id: 1,
+				title: '产品介绍',
+				topText: '【主要原料】维生素D2<br>【辅料】乳糖、碳酸氢钠、柠檬酸、聚乙二醇、佛手粉等<br>【功效成分及含量】每片含维生素D210‌μg<br>【适宜人群】需要补充维生素D的1-17岁人群及成人、孕妇、乳母<br>【不适宜人群】1岁以下人群<br>【食用方法及食用量】每日1次，每次1片，食用方法：每片月50ml温开水或凉开水泡腾溶解后饮用<br>【执行标准】Q/JFS0013S<br>【备案号】食健备G202433000165',
+				images: [
+					{ src: getImageUrl('product3.png'), alt: '产品图片' }
+				]
+			},
+			{
+				id: 2,
+				title: '适宜人群',
+				topText: '维生素D2泡腾片适宜各年龄段人群食用，特别是需要补充维生素D2的儿童、孕妇、老年人以及骨质疏松患者等。<br>食用方法简单，只需将泡腾片放入适量温水中，待其完全溶解后即可饮用。<br>建议每日一片，以满足身体对维生素D2的需求。',
+				images: [
+					{ src: getImageUrl('product3.png'), alt: '产品图片' }
+				],
+				bottomText: '金手宝维生素D2泡腾片充分考虑了不同年龄段人群的需求，采用科学配方和工艺设计，确保产品适合各年龄段人群食用。<br>无论是儿童、青少年、成年人还是老年人，都能通过这款产品获得充足的维生素D2，满足身体健康的需求。'
+			}
+		]
+	},
 	
-	// 状态管理
+	// 状态管理（前端交互状态，不从接口获取）
 	activeTab: 0,
 	isFullscreen: false
 })
