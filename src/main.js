@@ -27,13 +27,6 @@ if (!isMobile) {
   })
 }
 
-// 在开发环境中引入API测试功能
-if (import.meta.env.DEV) {
-  import('./api/test.js').then(module => {
-    console.log('API测试功能已加载，可在控制台使用 window.testApi 进行测试')
-  })
-}
-
 const app = createApp(App)
 
 app.use(createPinia())

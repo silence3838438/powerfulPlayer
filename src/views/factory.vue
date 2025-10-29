@@ -113,7 +113,7 @@
 			],
 			infoBlock: {
 				backgroundImage: getImageUrl('company3.png'),
-				content: '金佛手生物医药以金佛手为媒，融合自然与科技，致力为大众带来健康福祉。<br>未来，金佛手生物医药秉持"以匠心做真品，用诚信闯天下"的经营理念，<br>个断开拍进取，为生物医约行业及健康产业页献力量',
+				content: '金佛手生物医药以金佛手为媒，融合自然与科技，致力为大众带来健康福祉。<br>未来，金佛手生物医药秉持"以匠心做真品，用诚信闯天下"的经营理念，<br>不断开拓进取，为生物医药行业及健康产业贡献力量。',
 				icons: [
 					{ id: 1, src: getImageUrl('company-house.png'), alt: '公司' },
 					{ id: 2, src: getImageUrl('company-award.png'), alt: '奖项' },
@@ -144,7 +144,7 @@
 			],
 			infoBlock: {
 				backgroundImage: getImageUrl('company3.png'),
-				content: '金佛手生物医药以金佛手为媒，融合自然与科技，致力为大众带来健康福祉。<br>未来，金佛手生物医药秉持"以匠心做真品，用诚信闯天下"的经营理念，<br>个断开拍进取，为生物医约行业及健康产业页献力量',
+				content: '金佛手生物医药以金佛手为媒，融合自然与科技，致力为大众带来健康福祉。<br>未来，金佛手生物医药秉持"以匠心做真品，用诚信闯天下"的经营理念，<br>不断开拓进取，为生物医药行业及健康产业贡献力量。',
 				icons: [
 					{ id: 1, src: getImageUrl('company-house.png'), alt: '公司' },
 					{ id: 2, src: getImageUrl('company-award.png'), alt: '奖项' },
@@ -175,7 +175,7 @@
 			],
 			infoBlock: {
 				backgroundImage: getImageUrl('company3.png'),
-				content: '金佛手生物医药以金佛手为媒，融合自然与科技，致力为大众带来健康福祉。<br>未来，金佛手生物医药秉持"以匠心做真品，用诚信闯天下"的经营理念，<br>个断开拍进取，为生物医约行业及健康产业页献力量',
+				content: '金佛手生物医药以金佛手为媒，融合自然与科技，致力为大众带来健康福祉。<br>未来，金佛手生物医药秉持"以匠心做真品，用诚信闯天下"的经营理念，<br>不断开拓进取，为生物医药行业及健康产业贡献力量。',
 				icons: [
 					{ id: 1, src: getImageUrl('company-house.png'), alt: '公司' },
 					{ id: 2, src: getImageUrl('company-award.png'), alt: '奖项' },

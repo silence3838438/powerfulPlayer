@@ -8,13 +8,13 @@
 				arrow="never"
 			>
 				<el-carousel-item 
-					v-for="banner in data.pageData.carousel.banners" 
+					v-for="banner in currentBanners" 
 					:key="banner.id"
 					class="carousel-item"
 				>
 					<el-image 
 						class="carousel-image"
-						:src="banner.src" 
+						:src="banner.currentSrc" 
 						fit="cover" 
 					/>
 				</el-carousel-item>
@@ -105,7 +105,7 @@
 </template>
 
 <script setup>
-import { reactive, onMounted, onBeforeUnmount } from 'vue'
+import { reactive, computed, onMounted, onBeforeUnmount } from 'vue'
 import Footer from '@/components/footer/index.vue'
 import { getImageUrl } from '@/constants'
 // import { getHomePageData } from '@/api'
@@ -117,8 +117,18 @@ const data = reactive({
 		// 1. 轮播图区块
 		carousel: {
 			banners: [
-				{ id: 1, src: getImageUrl('homeBanner1.jpg'), alt: '轮播图1' },
-				{ id: 2, src: getImageUrl('homeBanner2.jpg'), alt: '轮播图2' }
+				{ 
+					id: 1, 
+					src: getImageUrl('homeBanner1.jpg'),              // PC端图片（CDN）
+					mobileSrc: getImageUrl('homeBanner1-mobile.jpg'), // 移动端图片（CDN）
+					alt: '轮播图1' 
+				},
+				{ 
+					id: 2, 
+					src: getImageUrl('homeBanner2.jpg'),              // PC端图片（CDN）
+					mobileSrc: getImageUrl('homeBanner2-mobile.jpg'), // 移动端图片（CDN）
+					alt: '轮播图2' 
+				}
 			]
 		},
 		
@@ -162,7 +172,19 @@ const data = reactive({
 	// 状态管理（前端交互状态，不从接口获取）
 	clickedIndex: -1,              // 当前点击的人群分类索引
 	selectedHealthyIndex: 0,        // 当前选中的健康分类索引
-	clickTimer: null                // 点击效果的定时器
+	clickTimer: null,               // 点击效果的定时器
+	isMobile: false                 // 是否为移动端设备
+})
+
+// ============ 计算属性 ============
+/**
+ * 获取当前设备应该使用的轮播图列表
+ */
+const currentBanners = computed(() => {
+	return data.pageData.carousel.banners.map(banner => ({
+		...banner,
+		currentSrc: data.isMobile ? banner.mobileSrc : banner.src
+	}))
 })
 
 // ============ 交互方法 ============
@@ -210,6 +232,21 @@ const selectHealthy = (index) => {
 	data.selectedHealthyIndex = index
 }
 
+// ============ 设备检测 ============
+/**
+ * 检测当前设备是否为移动端
+ */
+const checkIsMobile = () => {
+	data.isMobile = window.innerWidth <= 1000
+}
+
+/**
+ * 处理窗口大小变化
+ */
+const handleResize = () => {
+	checkIsMobile()
+}
+
 // ============ 滚动动画 ============
 /**
  * 初始化滚动动画观察器
@@ -251,6 +288,12 @@ const initScrollAnimation = () => {
 
 // ============ 生命周期 ============
 onMounted(() => {
+	// 检测设备类型
+	checkIsMobile()
+	
+	// 监听窗口大小变化
+	window.addEventListener('resize', handleResize)
+	
 	// 调用首页数据接口（不赋值，继续使用写死数据）
 	// fetchHomeData()
 	
@@ -260,12 +303,15 @@ onMounted(() => {
 	}, 100)
 })
 
-// 组件卸载时清理定时器，防止内存泄漏
+// 组件卸载时清理定时器和事件监听器，防止内存泄漏
 onBeforeUnmount(() => {
 	if (data.clickTimer) {
 		clearTimeout(data.clickTimer)
 		data.clickTimer = null
 	}
+	
+	// 移除窗口大小变化监听器
+	window.removeEventListener('resize', handleResize)
 })
 </script>
 

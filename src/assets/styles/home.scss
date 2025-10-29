@@ -623,7 +623,7 @@
 	}
 	
 	.carousel-view {
-		height: 50vh !important;
+		height: 45vh !important;
 		width: 100vw;
 		margin-left: calc(-50vw + 50%);
 		margin-right: calc(-50vw + 50%);
@@ -641,15 +641,15 @@
 	:deep(.el-carousel__container),
 	:deep(.el-carousel-item) {
 		width: 100vw !important;
-		height: 50vh !important;
+		height: 45vh !important;
 		position: relative !important;
 	}
 	
 	:deep(.el-image) {
 		width: 100vw !important;
-		height: 50vh !important;
+		height: 45vh !important;
 		object-fit: cover;
-		object-position: center;
+		object-position: center bottom;
 	}
 	
 	.home-part {
@@ -815,7 +815,7 @@
 	}
 	
 	.carousel-view {
-		height: 50vh !important;
+		height: 45vh !important;
 		width: 100vw;
 		margin-left: calc(-50vw + 50%);
 		margin-right: calc(-50vw + 50%);
@@ -833,15 +833,15 @@
 	:deep(.el-carousel__container),
 	:deep(.el-carousel-item) {
 		width: 100vw !important;
-		height: 50vh !important;
+		height: 45vh !important;
 		position: relative !important;
 	}
 	
 	:deep(.el-image) {
 		width: 100vw !important;
-		height: 50vh !important;
+		height: 45vh !important;
 		object-fit: cover;
-		object-position: center;
+		object-position: center bottom;
 	}
 	
 	.home-part {

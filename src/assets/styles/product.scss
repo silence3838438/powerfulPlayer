@@ -173,19 +173,46 @@
 }
 
 .content-item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	
 	.paragraph {
 		color: #666666;
-		line-height: 1.4rem;
+		line-height: 2.5;
 		font-size: 1rem;
 		text-align: center;
 		margin-bottom: 1rem;
 		margin-top: 0.5rem;
-		padding: 0 2rem;
-		line-height: 2;
+		padding: 0 4rem;
+		width: 100%;
+		max-width: 1200px;
+		box-sizing: border-box;
 		
 		&.secondary {
 			margin-top: 2rem;
 		}
+	}
+	
+	.paragraph.product-info {
+		text-align: left;
+		max-width: 1000px;
+		padding: 0 4rem;
+	}
+	
+	.paragraph.product-text-indent {
+		text-align: center;
+		max-width: 1200px;
+		padding: 0 4rem;
+	}
+	
+	.content-item .paragraph.product-text-indent .mobile-indent {
+		display: inline;
+		text-indent: 0;
+	}
+	
+	.content-item .paragraph.product-text-indent .mobile-line {
+		display: inline;
 	}
 }
 
@@ -259,11 +286,32 @@
 	
 	.content-item .paragraph {
 		font-size: 1.2rem;
-		line-height: 3rem;
+		line-height: 2.5;
+		// background-color: orange;
+		text-align: left !important;
+		padding: 0 10rem;
 		
 		&.secondary {
 			margin-top: 3rem !important;
 		}
+	}
+	
+	.content-item .paragraph.product-text-indent {
+		text-align: center !important;
+		text-indent: 0;
+	}
+	
+	.content-item .paragraph.product-text-indent .mobile-indent {
+		display: inline;
+		text-indent: 0;
+	}
+	
+	.content-item .paragraph.product-text-indent .mobile-line {
+		display: inline;
+	}
+	
+	.content-item .paragraph.product-info {
+		text-align: left !important;
 	}
 	
 	.content-bg-image {
@@ -314,11 +362,29 @@
 	
 	.content-item .paragraph {
 		font-size: 1.1rem;
-		line-height: 3rem;
+		line-height: 2.5;
 		
 		&.secondary {
 			margin-top: 3.5rem !important;
 		}
+	}
+	
+	.content-item .paragraph.product-text-indent {
+		text-align: center !important;
+		text-indent: 0;
+	}
+	
+	.content-item .paragraph.product-text-indent .mobile-indent {
+		display: inline;
+		text-indent: 0;
+	}
+	
+	.content-item .paragraph.product-text-indent .mobile-line {
+		display: inline;
+	}
+	
+	.content-item .paragraph.product-info {
+		text-align: left !important;
 	}
 	
 	.content-bg-image {
@@ -416,22 +482,49 @@
 	
 	.content-item .paragraph {
 		font-size: 0.8rem !important;
-		line-height: 1.6;
-		padding: 0 2rem;
-		text-align: center;
-		word-break: keep-all;
-		word-wrap: break-word;
-		text-align-last: center;
+		line-height: 2.5;
+		padding: 0 5rem;
+		text-align: left;
+		// word-break: keep-all;
+		// word-wrap: break-word;
+		// text-align-last: center;
 		
 		&:first-child {
 			margin-top: 0.2rem !important;
-			padding: 0 2rem;
-			text-justify: inter-ideograph;
+			padding: 0 5rem;
+			box-sizing: border-box;
+			// text-align: right !important;
+			
 		}
 		
 		&.secondary {
 			margin-top: 2.5rem !important;
 		}
+	}
+	
+	.content-item .paragraph.product-text-indent {
+		text-align: left !important;
+		text-align-last: left !important;
+		padding: 0 3rem !important;
+		line-height: 1.8 !important;
+	}
+	
+	.content-item .paragraph.product-text-indent .mobile-indent {
+		display: block !important;
+		text-indent: 2em !important;
+		line-height: 2.5 !important;
+		width: 100% !important;
+		margin-bottom: 0 !important;
+	}
+	
+	.content-item .paragraph.product-text-indent .mobile-line {
+		display: block !important;
+		text-align: left !important;
+		line-height: 1.8 !important;
+	}
+	
+	.content-item .paragraph.product-info {
+		text-align: left;
 	}
 	
 	.content-bg-image {
@@ -500,7 +593,7 @@
 	
 	.content-item .paragraph {
 		font-size: 0.8rem !important;
-		line-height: 2;
+		line-height: 2.5;
 		padding: 0 2rem;
 		text-align: center;
 		word-break: keep-all;
@@ -516,6 +609,31 @@
 		&.secondary {
 			margin-top: 2rem !important;
 		}
+	}
+	
+	.content-item .paragraph.product-text-indent {
+		text-align: left !important;
+		text-align-last: left !important;
+		padding: 0 3rem !important;
+		line-height: 1.8 !important;
+	}
+	
+	.content-item .paragraph.product-text-indent .mobile-indent {
+		display: block !important;
+		text-indent: 2em !important;
+		line-height: 2.5 !important;
+		width: 100% !important;
+		margin-bottom: 0 !important;
+	}
+	
+	.content-item .paragraph.product-text-indent .mobile-line {
+		display: block !important;
+		text-align: left !important;
+		line-height: 1.8 !important;
+	}
+	
+	.content-item .paragraph.product-info {
+		text-align: left;
 	}
 	
 	.content-bg-image {

@@ -57,7 +57,7 @@
 				>
 					<!-- 顶部文字 -->
 					<p 
-						class="paragraph animate-on-scroll"
+						:class="['paragraph', 'animate-on-scroll', { 'product-info': index === 1, 'product-text-indent': index === 0 || index === 2 }]"
 						v-html="tab.topText"
 					></p>
 					
@@ -108,11 +108,11 @@ const data = reactive({
 			{
 				id: 0,
 				title: '维生素D2',
-				topText: '维生素D2是维生素D的一种重要形式，对维持人体正常生理功能至关重要。<br>它参与钙磷代谢，促进骨骼发育和维持骨密度，对预防骨质疏松具有重要作用。<br>同时维生素D2还参与免疫调节、心血管健康等多个方面，是人体不可或缺的营养素。',
+				topText: '<div class="mobile-line">&emsp;&emsp;维生素D2是维生素D的一种重要形式，对维持人体正常生理功能至关重要。</div><div class="mobile-line">&emsp;&emsp;它参与钙磷代谢，促进骨骼发育和维持骨密度，对预防骨质疏松具有重要作用。</div><div class="mobile-line">&emsp;&emsp;同时维生素D2还参与免疫调节、心血管健康等多个方面，是人体不可或缺的营养素。</div>',
 				images: [
 					{ src: getImageUrl('product2.png'), alt: '产品图片' }
 				],
-				bottomText: '金手宝维生素D2泡腾片充分考虑了不同年龄段人群的需求，采用科学配方和工艺设计，确保产品适合各年龄段人群食用。<br>无论是儿童、青少年、成年人还是老年人，都能通过这款产品获得充足的维生素D2，满足身体健康的需求。'
+				bottomText: '<div class="mobile-line">&emsp;&emsp;金手宝维生素D2泡腾片充分考虑了不同年龄段人群的需求，采用科学配方和工艺设计，确保产品适合各年龄段人群食用。</div><div class="mobile-line">&emsp;&emsp;无论是儿童、青少年、成年人还是老年人，都能通过这款产品获得充足的维生素D2，满足身体健康的需求。</div>'
 			},
 			{
 				id: 1,
@@ -125,11 +125,11 @@ const data = reactive({
 			{
 				id: 2,
 				title: '适宜人群',
-				topText: '维生素D2泡腾片适宜各年龄段人群食用，特别是需要补充维生素D2的儿童、孕妇、老年人以及骨质疏松患者等。<br>食用方法简单，只需将泡腾片放入适量温水中，待其完全溶解后即可饮用。<br>建议每日一片，以满足身体对维生素D2的需求。',
+				topText: '<div class="mobile-line">&emsp;&emsp;维生素D2泡腾片适宜各年龄段人群食用，特别是需要补充维生素D2的儿童、孕妇、老年人以及骨质疏松患者等。</div><div class="mobile-line">&emsp;&emsp;食用方法简单，只需将泡腾片放入适量温水中，待其完全溶解后即可饮用。</div><div class="mobile-line">&emsp;&emsp;建议每日一片，以满足身体对维生素D2的需求。</div>',
 				images: [
 					{ src: getImageUrl('product3.png'), alt: '产品图片' }
 				],
-				bottomText: '金手宝维生素D2泡腾片充分考虑了不同年龄段人群的需求，采用科学配方和工艺设计，确保产品适合各年龄段人群食用。<br>无论是儿童、青少年、成年人还是老年人，都能通过这款产品获得充足的维生素D2，满足身体健康的需求。'
+				bottomText: '<div class="mobile-line">&emsp;&emsp;金手宝维生素D2泡腾片充分考虑了不同年龄段人群的需求，采用科学配方和工艺设计，确保产品适合各年龄段人群食用。</div><div class="mobile-line">&emsp;&emsp;无论是儿童、青少年、成年人还是老年人，都能通过这款产品获得充足的维生素D2，满足身体健康的需求。</div>'
 			}
 		]
 	},
