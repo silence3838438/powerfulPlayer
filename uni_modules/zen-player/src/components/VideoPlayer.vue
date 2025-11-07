@@ -1,9 +1,10 @@
 <template>
   <div class="video-player">
-    <div class="video-container" :class="{ 'fullscreen': isFullscreen }">
+    <div class="video-container" :class="{ 'fullscreen': isFullscreen, 'audio-mode': currentMediaType === 'audio' }">
       <div class="video-header">
         <h3 class="video-title">{{ videoTitle }}</h3>
-        <div class="video-controls-top">
+        <!-- 视频模式才显示大小屏按钮 -->
+        <div v-if="currentMediaType === 'video'" class="video-controls-top">
           <button @click="toggleSmallScreen" class="screen-btn">
             <img :src="smallScreen" alt="小屏" class="screen-icon" />
           </button>
@@ -13,7 +14,46 @@
         </div>
       </div>
       <div class="video-content" @click="togglePlay">
-        <video 
+        <!-- 音频模式：显示自定义封面背景 -->
+        <div v-if="currentMediaType === 'audio'" class="audio-poster" :style="{ backgroundImage: `url(${poster})` }">
+          <!-- 半透明遮罩 -->
+          <div class="audio-poster-overlay"></div>
+          
+          <!-- 未播放时：显示播放按钮 -->
+          <div v-if="!isPlaying" class="audio-play-button">
+            <img :src="playIcon" alt="播放" class="audio-play-icon" />
+          </div>
+          
+          <!-- 播放时：显示音乐图标（带动画） -->
+          <div v-if="isPlaying" class="audio-indicator playing">
+            <svg class="audio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+          </div>
+        </div>
+        
+        <!-- 音频元素（音频模式） -->
+        <audio
+          v-if="currentMediaType === 'audio'"
+          ref="videoPlayer"
+          :src="videoSrc"
+          @timeupdate="updateProgress"
+          @loadedmetadata="updateDuration"
+          @loadstart="onLoadStart"
+          @loadeddata="onLoadedData"
+          @ended="onVideoEnded"
+          @error="onVideoError"
+          @canplay="onVideoCanPlay"
+          :key="videoSrc"
+          class="audio-element"
+          preload="auto"
+        ></audio>
+        
+        <!-- 视频元素（视频模式） -->
+        <video
+          v-else
           ref="videoPlayer"
           :src="videoSrc"
           @timeupdate="updateProgress"
@@ -24,8 +64,9 @@
           @error="onVideoError"
           @canplay="onVideoCanPlay"
           :poster="poster"
+          :key="videoSrc"
           class="video-element"
-          preload="auto"
+          preload="metadata"
           playsinline
           webkit-playsinline
           x-webkit-airplay="allow"
@@ -33,7 +74,9 @@
           x5-video-player-fullscreen="true"
           x5-video-orientation="portraint"
         ></video>
-        <div class="video-overlay">
+        
+        <!-- 视频模式：显示播放按钮 -->
+        <div v-if="currentMediaType === 'video'" class="video-overlay" :class="{ 'playing': isPlaying }">
           <div class="play-button">
             <img :src="isPlaying ? pauseIcon : playIcon" alt="播放/暂停" class="play-icon" />
           </div>
@@ -66,7 +109,6 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted, watch } from 'vue'
-import { getImageUrl } from '@/constants'
 
 // Props
 const props = defineProps({
@@ -105,16 +147,75 @@ const props = defineProps({
   fullScreenIcon: {
     type: String,
     default: ''
+  },
+  mediaType: {
+    type: String,
+    default: 'auto', // 'auto', 'video', 'audio'
+    validator: (value) => ['auto', 'video', 'audio'].includes(value)
   }
 })
 
-// 图片资源 URL（使用 props 传入的值，如果没有则使用默认图片）
-const backIcon = props.backIcon || getImageUrl('backVideo.png')
-const pauseIcon = props.pauseIcon || getImageUrl('pause.png')
-const playIcon = props.playIcon || getImageUrl('playVideo.png')
-const frontIcon = props.frontIcon || getImageUrl('frontVideo.png')
-const smallScreen = props.smallScreenIcon || getImageUrl('smallScreen.png')
-const fullScreen = props.fullScreenIcon || getImageUrl('fullScreen.png')
+// 默认SVG图标 (Base64编码)
+const defaultPlayIcon = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+PHBhdGggZD0iTTggNXYxNGwxMS03eiIvPjwvc3ZnPg=='
+const defaultPauseIcon = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+PHBhdGggZD0iTTYgNGg0djE2SDZ6bTggMGg0djE2aC00eiIvPjwvc3ZnPg=='
+const defaultBackIcon = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+PHBhdGggZD0iTTExLjk5IDVWMWwtNSA1IDUgNVY3YzMuMzEgMCA2IDIuNjkgNiA2cy0yLjY5IDYtNiA2LTYtMi42OS02LTZoLTJjMCA0LjQyIDMuNTggOCA4IDhzOC0zLjU4IDgtOC0zLjU4LTgtOC04eiIvPjwvc3ZnPg=='
+const defaultForwardIcon = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+PHBhdGggZD0iTTEyIDVWMWw1IDUtNSA1VjdjLTMuMzEgMC02IDIuNjktNiA2czIuNjkgNiA2IDYgNi0yLjY5IDYtNmgyYzAgNC40Mi0zLjU4IDgtOCA4cy04LTMuNTgtOC04IDMuNTgtOCA4LTh6Ii8+PC9zdmc+'
+const defaultSmallScreenIcon = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+PHBhdGggZD0iTTUgMTZoM3YzaDJ2LTVINXYyem0zLThINXYyaDV2LTVIN3Y1em02IDExaDJ2LTNoM3YtMmgtNXY1em0yLTExVjVoLTJ2NWg1VjhoLTN6Ii8+PC9zdmc+'
+const defaultFullScreenIcon = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+PHBhdGggZD0iTTcgMTRINXY1aDV2LTJIN3Yyem0tMi00aDJWN2gzVjVINXY1em0xMiA3aC0zdjJoNXYtNWgtMnYzek0xNCA1djJoM3YzaDJWNWgtNXoiLz48L3N2Zz4='
+
+// 图片资源 URL（使用 props 传入的值，如果没有则使用默认图标）
+const backIcon = props.backIcon || defaultBackIcon
+const pauseIcon = props.pauseIcon || defaultPauseIcon
+const playIcon = props.playIcon || defaultPlayIcon
+const frontIcon = props.frontIcon || defaultForwardIcon
+const smallScreen = props.smallScreenIcon || defaultSmallScreenIcon
+const fullScreen = props.fullScreenIcon || defaultFullScreenIcon
+
+// 媒体类型检测
+const detectMediaType = (url) => {
+  if (!url) return 'video'
+  const audioExtensions = ['.mp3', '.wav', '.ogg', '.aac', '.m4a', '.flac', '.wma', '.ape']
+  const videoExtensions = ['.mp4', '.webm', '.ogg', '.ogv', '.avi', '.mov', '.mkv', '.flv']
+  
+  const urlLower = url.toLowerCase()
+  
+  if (audioExtensions.some(ext => urlLower.includes(ext))) {
+    return 'audio'
+  }
+  if (videoExtensions.some(ext => urlLower.includes(ext))) {
+    return 'video'
+  }
+  
+  return 'video' // 默认为视频
+}
+
+// 计算当前媒体类型 - 初始默认为视频模式
+const currentMediaType = ref('video')
+const detectedType = ref('video')
+
+// 检测媒体类型但不立即应用
+const updateDetectedType = (url) => {
+  if (props.mediaType === 'auto') {
+    detectedType.value = detectMediaType(url)
+  } else {
+    detectedType.value = props.mediaType
+  }
+}
+
+// 初始检测
+updateDetectedType(props.videoSrc)
+
+// 监听 videoSrc 变化
+watch(() => props.videoSrc, (newSrc) => {
+  // 重置为视频模式，等待实际加载后再切换
+  currentMediaType.value = 'video'
+  updateDetectedType(newSrc)
+})
+
+// 监听 mediaType 变化
+watch(() => props.mediaType, (newType) => {
+  updateDetectedType(props.videoSrc)
+})
 
 // Emits
 const emit = defineEmits(['videoEnded', 'play', 'pause', 'timeUpdate'])
@@ -129,30 +230,39 @@ const progressPercentage = ref(0)
 
 // 播放/暂停切换
 const togglePlay = () => {
+  console.log('🎵 togglePlay 被调用')
+  console.log('  - 当前媒体类型:', currentMediaType.value)
+  console.log('  - 当前播放状态:', isPlaying.value)
+  console.log('  - 视频源:', props.videoSrc)
+  
   if (videoPlayer.value) {
     if (isPlaying.value) {
+      console.log('  - 操作: 暂停')
       videoPlayer.value.pause()
       emit('pause')
       isPlaying.value = false
     } else {
+      console.log('  - 操作: 播放')
       // iOS 兼容性：使用 Promise 处理 play() 
       const playPromise = videoPlayer.value.play()
       if (playPromise !== undefined) {
         playPromise
           .then(() => {
-            console.log('视频播放成功')
+            console.log('✅ 播放成功')
             isPlaying.value = true
             emit('play')
           })
           .catch((error) => {
-            console.warn('视频播放失败:', error)
+            console.error('❌ 播放失败:', error)
             isPlaying.value = false
           })
       } else {
         isPlaying.value = true
-      emit('play')
+        emit('play')
       }
     }
+  } else {
+    console.error('❌ videoPlayer 不存在')
   }
 }
 
@@ -293,40 +403,42 @@ const onVideoEnded = () => {
 
 // 视频加载错误
 const onVideoError = (event) => {
-  console.error('视频加载错误:', event)
-  console.error('视频源:', props.videoSrc)
+  console.error('❌ 媒体加载错误:', event)
+  console.error('  - 视频源:', props.videoSrc)
+  console.error('  - 封面:', props.poster)
   if (videoPlayer.value && videoPlayer.value.error) {
     const errorCode = videoPlayer.value.error.code
     const errorMessages = {
-      1: 'MEDIA_ERR_ABORTED - 用户中止了视频加载',
-      2: 'MEDIA_ERR_NETWORK - 网络错误导致视频下载失败',
-      3: 'MEDIA_ERR_DECODE - 视频解码失败',
-      4: 'MEDIA_ERR_SRC_NOT_SUPPORTED - 视频格式不支持或视频源无效'
+      1: 'MEDIA_ERR_ABORTED - 用户中止了加载',
+      2: 'MEDIA_ERR_NETWORK - 网络错误导致下载失败',
+      3: 'MEDIA_ERR_DECODE - 媒体解码失败',
+      4: 'MEDIA_ERR_SRC_NOT_SUPPORTED - 媒体格式不支持或源无效'
     }
-    console.error('错误代码:', errorCode, '-', errorMessages[errorCode] || '未知错误')
-    console.error('错误详情:', videoPlayer.value.error.message)
-    console.error('当前网络状态:', videoPlayer.value.networkState)
-    console.error('当前准备状态:', videoPlayer.value.readyState)
+    console.error('  - 错误代码:', errorCode, '-', errorMessages[errorCode] || '未知错误')
+    console.error('  - 错误详情:', videoPlayer.value.error.message)
+    console.error('  - 网络状态:', videoPlayer.value.networkState)
+    console.error('  - 准备状态:', videoPlayer.value.readyState)
   }
+}
+
+// 视频开始加载
+const onLoadStart = () => {
+  console.log('📥 开始加载媒体:', props.videoSrc)
+}
+
+// 视频数据加载完成
+const onLoadedData = () => {
+  console.log('📊 媒体数据加载完成')
 }
 
 // 视频可以播放
 const onVideoCanPlay = () => {
-  console.log('✅ 视频已准备好播放')
-  console.log('- 视频时长:', videoPlayer.value?.duration, '秒')
-  console.log('- 视频源:', props.videoSrc)
-  console.log('- 网络状态:', videoPlayer.value?.networkState)
-  console.log('- 准备状态:', videoPlayer.value?.readyState)
-}
-
-// 视频开始加载数据
-const onLoadStart = () => {
-  console.log('📥 视频开始加载:', props.videoSrc)
-}
-
-// 视频正在加载数据
-const onLoadedData = () => {
-  console.log('📊 视频数据加载完成')
+  console.log('✅ 媒体已准备好播放')
+  console.log('  - 时长:', videoPlayer.value?.duration, '秒')
+  console.log('  - 封面:', props.poster)
+  console.log('  - 视频源:', props.videoSrc)
+  // 媒体加载完成后，应用检测到的媒体类型
+  currentMediaType.value = detectedType.value
 }
 
 // 格式化时间显示
@@ -362,13 +474,26 @@ const handleWebkitEndFullscreen = () => {
 // 监听视频源变化
 watch(() => props.videoSrc, (newSrc, oldSrc) => {
   if (videoPlayer.value && newSrc) {
-    console.log('视频源变化:', oldSrc, '->', newSrc)
-    // 重置播放状态
+    console.log('🎬 视频源变化:', oldSrc, '->', newSrc)
+    // 停止播放
     isPlaying.value = false
     currentTime.value = 0
     progressPercentage.value = 0
     // 加载新视频
     videoPlayer.value.load()
+  }
+})
+
+// 监听封面变化 - 关键修复！
+watch(() => props.poster, (newPoster, oldPoster) => {
+  if (videoPlayer.value && newPoster !== oldPoster) {
+    console.log('🖼️  封面更新:', oldPoster, '->', newPoster)
+    // 更新video元素的poster属性
+    videoPlayer.value.poster = newPoster
+    // 如果视频未播放，重新加载以显示新封面
+    if (!isPlaying.value && currentTime.value === 0) {
+      videoPlayer.value.load()
+    }
   }
 })
 
@@ -383,12 +508,6 @@ onMounted(() => {
   if (videoPlayer.value) {
     videoPlayer.value.addEventListener('webkitbeginfullscreen', handleWebkitBeginFullscreen)
     videoPlayer.value.addEventListener('webkitendfullscreen', handleWebkitEndFullscreen)
-    
-    // 移动端视频加载优化
-    console.log('视频播放器挂载完成, videoSrc:', props.videoSrc)
-    if (props.videoSrc) {
-      videoPlayer.value.load()
-    }
   }
 })
 
@@ -546,17 +665,22 @@ defineExpose({
   width: 100%;
   height: 40rem;
   cursor: pointer;
-  background-color: #000;
-  display: block;
 }
 
 .video-element {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   background-color: #000;
-  display: block;
-  max-width: 100%;
+}
+
+/* 音频元素（隐藏但保持功能） */
+.audio-element {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  height: 0;
 }
 
 .video-overlay {
@@ -578,6 +702,18 @@ defineExpose({
   background: rgba(0, 0, 0, 0.2);
 }
 
+/* 视频播放中时，隐藏中间的按钮 */
+.video-overlay.playing .play-button {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 鼠标悬停时显示 */
+.video-overlay.playing:hover .play-button {
+  opacity: 0.8;
+  pointer-events: auto;
+}
+
 .play-button {
   width: 80px;
   height: 80px;
@@ -588,7 +724,7 @@ defineExpose({
   align-items: center;
   cursor: pointer;
   transition: all 0.3s ease;
-  opacity: 0.8;
+  opacity: 0.9;
   pointer-events: auto; /* 恢复点击事件，确保播放按钮可点击 */
 }
 
@@ -720,6 +856,142 @@ defineExpose({
   color: rgba(255, 255, 255, 0.8);
 }
 
+/* 音频模式专用样式 - 移除高度限制，让它和视频模式一样 */
+.audio-mode {
+  /* 不再强制设置高度，使用默认的 .video-content 高度 */
+}
+
+/* 音频指示器 */
+/* 音频封面容器 */
+.audio-poster {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: background-image 0.3s ease;
+  z-index: 1;
+  cursor: pointer; /* 显示可点击光标 */
+}
+
+/* 音频封面半透明遮罩 */
+.audio-poster-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 2;
+  pointer-events: none; /* 允许点击事件穿透 */
+}
+
+/* 音频播放按钮（未播放时） - 透明样式，和视频一致 */
+.audio-play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  pointer-events: none;
+  width: 80px;
+  height: 80px;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s ease;
+  opacity: 0.8;
+}
+
+.audio-play-button:hover {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.audio-play-icon {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
+}
+
+/* 音频指示器（播放时） */
+.audio-indicator {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.audio-icon {
+  width: 80px;
+  height: 80px;
+  color: rgba(255, 255, 255, 0.95);
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+  transition: all 0.3s ease;
+}
+
+/* 音频播放中动画 */
+.audio-indicator.playing .audio-icon {
+  color: rgba(255, 255, 255, 1);
+  animation: audioPlaying 2s ease-in-out infinite;
+}
+
+@keyframes audioPlaying {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+/* 移动端音频图标调整 */
+@media (max-width: 768px) {
+  .audio-play-button {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .audio-play-icon {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .audio-icon {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  .audio-play-button {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .audio-play-icon {
+    width: 35px;
+    height: 35px;
+  }
+  
+  .audio-icon {
+    width: 50px;
+    height: 50px;
+  }
+}
+
 // 响应式设计
 // PC端适配 (≥1200px)
 @media (min-width: 1200px) {
@@ -749,11 +1021,6 @@ defineExpose({
      margin: 0.8rem 1rem;
   }
   
-  .video-container {
-    display: block;
-    position: relative;
-  }
-  
   .video-container::after {
     height: 1.5rem;
     background: linear-gradient(transparent, rgba(0, 0, 0, 0.08));
@@ -761,14 +1028,6 @@ defineExpose({
 
   .video-content {
     height: 250px;
-    min-height: 250px;
-    display: block;
-    background-color: #000;
-  }
-  
-  .video-element {
-    object-fit: contain;
-    display: block;
   }
 
   .video-header {
@@ -845,11 +1104,6 @@ defineExpose({
     margin: 0.8rem 1rem;
   }
   
-  .video-container {
-    display: block;
-    position: relative;
-  }
-  
   .video-container::after {
     height: 1rem;
     background: linear-gradient(transparent, rgba(0, 0, 0, 0.06));
@@ -857,14 +1111,6 @@ defineExpose({
 
   .video-content {
     height: 220px;
-    min-height: 220px;
-    display: block;
-    background-color: #000;
-  }
-  
-  .video-element {
-    object-fit: contain;
-    display: block;
   }
 
   .video-header {

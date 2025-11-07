@@ -1,6 +1,5 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
-import ScienceView from '@/views/science.vue' // 大成科普页面
-import PluginDemoView from '@/views/plugin-demo.vue' // 插件演示页面
+import PlayerView from '@/views/player.vue' // 音视频播放页面
 
 const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
@@ -8,17 +7,17 @@ const router = createRouter({
     {
       path: '/',
       name: 'home',
-      redirect: '/plugin-demo'
+      redirect: '/player'
     },
     {
-      path: '/science',
-      name: 'science',
-      component: ScienceView,
+      path: '/player',
+      name: 'player',
+      component: PlayerView,
     },
+    // 兼容旧路径
     {
       path: '/plugin-demo',
-      name: 'plugin-demo',
-      component: PluginDemoView,
+      redirect: '/player'
     }
   ],
 })

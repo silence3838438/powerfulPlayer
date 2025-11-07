@@ -7,6 +7,20 @@
 
 ## [未发布]
 
+### 新增
+- 🎵 **音频播放支持**
+  - 智能媒体类型检测（自动识别音频/视频）
+  - 音频专用UI界面
+  - 支持多种音频格式（mp3, wav, ogg, aac, m4a, flac等）
+  - 新增 `mediaType` prop（auto/video/audio）
+  - 优化音频播放体验
+
+### 优化
+- 📱 移动端播放按钮图标调整至25px
+- 🎯 分页控制显示条件优化
+- 🎬 视频选择后自动播放并滚动到播放器
+- 🖼️ 视频缩略图添加悬停播放按钮
+
 ### 计划添加
 - 清晰度切换功能
 - 播放速度控制
@@ -85,6 +99,6 @@
 
 ---
 
-[未发布]: https://github.com/yourusername/immersive-media-player/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/yourusername/immersive-media-player/releases/tag/v1.0.0
+[未发布]: https://github.com/yourusername/zen-player/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/yourusername/zen-player/releases/tag/v1.0.0
 

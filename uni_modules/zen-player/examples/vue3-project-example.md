@@ -3,11 +3,11 @@
 ## 1. 安装插件
 
 ```bash
-npm install immersive-media-player
+npm install zen-player
 # 或
-yarn add immersive-media-player
+yarn add zen-player
 # 或
-pnpm add immersive-media-player
+pnpm add zen-player
 ```
 
 ## 2. 全局注册（推荐）
@@ -17,7 +17,7 @@ pnpm add immersive-media-player
 ```javascript
 import { createApp } from 'vue'
 import App from './App.vue'
-import ImmersiveMediaPlayer from 'immersive-media-player'
+import ImmersiveMediaPlayer from 'zen-player'
 
 const app = createApp(App)
 
@@ -47,7 +47,7 @@ app.mount('#app')
 </template>
 
 <script setup>
-import { VideoPlayer as ImmersiveVideoPlayer } from 'immersive-media-player'
+import { VideoPlayer as ImmersiveVideoPlayer } from 'zen-player'
 </script>
 ```
 
@@ -88,7 +88,7 @@ import { VideoPlayer as ImmersiveVideoPlayer } from 'immersive-media-player'
 
 <script setup>
 import { ref, reactive } from 'vue'
-import { VideoPlayer as ImmersiveVideoPlayer } from 'immersive-media-player'
+import { VideoPlayer as ImmersiveVideoPlayer } from 'zen-player'
 
 const playerRef = ref(null)
 
@@ -204,7 +204,7 @@ import { ref, reactive } from 'vue'
 import {
   VideoPlayer as ImmersiveVideoPlayer,
   MediaGallery as ImmersiveMediaGallery
-} from 'immersive-media-player'
+} from 'zen-player'
 
 const playerRef = ref(null)
 
@@ -315,8 +315,8 @@ import { ref, reactive } from 'vue'
 import {
   VideoPlayer as ImmersiveVideoPlayer,
   MediaGallery as ImmersiveMediaGallery
-} from 'immersive-media-player'
-import type { Category, Video } from 'immersive-media-player'
+} from 'zen-player'
+import type { Category, Video } from 'zen-player'
 
 // 类型安全的数据定义
 const categories = ref<Category[]>([
@@ -380,13 +380,13 @@ A: 支持所有浏览器支持的 HTML5 视频格式（MP4、WebM、Ogg 等）�
 ## 9. 更多示例
 
 查看完整示例代码：
-- GitHub: https://github.com/yourusername/immersive-media-player/tree/main/examples
-- 在线演示: https://yourusername.github.io/immersive-media-player/
+- GitHub: https://github.com/yourusername/zen-player/tree/main/examples
+- 在线演示: https://yourusername.github.io/zen-player/
 
 ## 10. 技术支持
 
-- 文档: https://github.com/yourusername/immersive-media-player
-- Issues: https://github.com/yourusername/immersive-media-player/issues
+- 文档: https://github.com/yourusername/zen-player
+- Issues: https://github.com/yourusername/zen-player/issues
 - QQ群: 123456789
 
 
