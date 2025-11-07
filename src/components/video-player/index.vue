@@ -18,16 +18,19 @@
           :src="videoSrc"
           @timeupdate="updateProgress"
           @loadedmetadata="updateDuration"
+          @loadstart="onLoadStart"
+          @loadeddata="onLoadedData"
           @ended="onVideoEnded"
           @error="onVideoError"
           @canplay="onVideoCanPlay"
           :poster="poster"
           class="video-element"
-          preload="metadata"
+          preload="auto"
           playsinline
           webkit-playsinline
           x-webkit-airplay="allow"
           x5-video-player-type="h5"
+          x5-video-player-fullscreen="true"
           x5-video-orientation="portraint"
         ></video>
         <div class="video-overlay">
@@ -293,13 +296,37 @@ const onVideoError = (event) => {
   console.error('视频加载错误:', event)
   console.error('视频源:', props.videoSrc)
   if (videoPlayer.value && videoPlayer.value.error) {
-    console.error('错误详情:', videoPlayer.value.error.message, '错误代码:', videoPlayer.value.error.code)
+    const errorCode = videoPlayer.value.error.code
+    const errorMessages = {
+      1: 'MEDIA_ERR_ABORTED - 用户中止了视频加载',
+      2: 'MEDIA_ERR_NETWORK - 网络错误导致视频下载失败',
+      3: 'MEDIA_ERR_DECODE - 视频解码失败',
+      4: 'MEDIA_ERR_SRC_NOT_SUPPORTED - 视频格式不支持或视频源无效'
+    }
+    console.error('错误代码:', errorCode, '-', errorMessages[errorCode] || '未知错误')
+    console.error('错误详情:', videoPlayer.value.error.message)
+    console.error('当前网络状态:', videoPlayer.value.networkState)
+    console.error('当前准备状态:', videoPlayer.value.readyState)
   }
 }
 
 // 视频可以播放
 const onVideoCanPlay = () => {
-  console.log('视频已准备好播放, duration:', videoPlayer.value?.duration)
+  console.log('✅ 视频已准备好播放')
+  console.log('- 视频时长:', videoPlayer.value?.duration, '秒')
+  console.log('- 视频源:', props.videoSrc)
+  console.log('- 网络状态:', videoPlayer.value?.networkState)
+  console.log('- 准备状态:', videoPlayer.value?.readyState)
+}
+
+// 视频开始加载数据
+const onLoadStart = () => {
+  console.log('📥 视频开始加载:', props.videoSrc)
+}
+
+// 视频正在加载数据
+const onLoadedData = () => {
+  console.log('📊 视频数据加载完成')
 }
 
 // 格式化时间显示
@@ -333,8 +360,14 @@ const handleWebkitEndFullscreen = () => {
 }
 
 // 监听视频源变化
-watch(() => props.videoSrc, (newSrc) => {
+watch(() => props.videoSrc, (newSrc, oldSrc) => {
   if (videoPlayer.value && newSrc) {
+    console.log('视频源变化:', oldSrc, '->', newSrc)
+    // 重置播放状态
+    isPlaying.value = false
+    currentTime.value = 0
+    progressPercentage.value = 0
+    // 加载新视频
     videoPlayer.value.load()
   }
 })
@@ -350,6 +383,12 @@ onMounted(() => {
   if (videoPlayer.value) {
     videoPlayer.value.addEventListener('webkitbeginfullscreen', handleWebkitBeginFullscreen)
     videoPlayer.value.addEventListener('webkitendfullscreen', handleWebkitEndFullscreen)
+    
+    // 移动端视频加载优化
+    console.log('视频播放器挂载完成, videoSrc:', props.videoSrc)
+    if (props.videoSrc) {
+      videoPlayer.value.load()
+    }
   }
 })
 
@@ -403,7 +442,6 @@ defineExpose({
 <style lang="scss" scoped>
 .video-player {
   margin: 1.5rem 2rem;
-  max-width: calc(100vw - 4rem);
 }
 
 .video-container {
@@ -508,13 +546,17 @@ defineExpose({
   width: 100%;
   height: 40rem;
   cursor: pointer;
+  background-color: #000;
+  display: block;
 }
 
 .video-element {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   background-color: #000;
+  display: block;
+  max-width: 100%;
 }
 
 .video-overlay {
@@ -679,9 +721,37 @@ defineExpose({
 }
 
 // 响应式设计
+// PC端适配 (≥1200px)
+@media (min-width: 1200px) {
+  .video-player {
+    margin: 2.5rem auto;
+    max-width: 1200px;
+    width: 95%;
+    box-sizing: border-box;
+  }
+
+  .video-container {
+    margin: 0;
+    border-radius: 25px;
+  }
+
+  .video-content {
+    height: 600px;
+  }
+
+  .video-title {
+    font-size: 1.1rem;
+  }
+}
+
 @media (max-width: 768px) {
   .video-player {
-    margin: 1.5rem 2rem;
+     margin: 0.8rem 1rem;
+  }
+  
+  .video-container {
+    display: block;
+    position: relative;
   }
   
   .video-container::after {
@@ -691,6 +761,14 @@ defineExpose({
 
   .video-content {
     height: 250px;
+    min-height: 250px;
+    display: block;
+    background-color: #000;
+  }
+  
+  .video-element {
+    object-fit: contain;
+    display: block;
   }
 
   .video-header {
@@ -764,7 +842,12 @@ defineExpose({
 
 @media (max-width: 480px) {
   .video-player {
-    margin: 0.8rem 2rem;
+    margin: 0.8rem 1rem;
+  }
+  
+  .video-container {
+    display: block;
+    position: relative;
   }
   
   .video-container::after {
@@ -774,6 +857,14 @@ defineExpose({
 
   .video-content {
     height: 220px;
+    min-height: 220px;
+    display: block;
+    background-color: #000;
+  }
+  
+  .video-element {
+    object-fit: contain;
+    display: block;
   }
 
   .video-header {

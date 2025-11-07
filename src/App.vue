@@ -1,41 +1,14 @@
 <template>
   <div class="common-layout">
     <el-container>
-      <el-header :style="{ background: headerBackgroundColor }">
-        <Header></Header>
-      </el-header>
-      <el-container>
-        <el-main>
-          <RouterView />
-        </el-main>
-      </el-container>
+      <el-main>
+        <RouterView />
+      </el-main>
     </el-container>
   </div>
 </template>
 <script setup>
-import { RouterView, useRoute } from 'vue-router'
-import { computed } from 'vue'
-import Header from '@/components/header/index.vue'
-
-const route = useRoute()
-
-// 根据当前路由设置header背景色
-const headerBackgroundColor = computed(() => {
-  if (route.path === '/product') {
-    return 'rgba(111, 186, 69, 0.8)'
-  }
-  if (route.path === '/science') {
-    return 'rgba(111, 186, 69, 0.8)'
-  }
-  if (route.path === '/factory') {
-    return 'rgba(111, 186, 69, 0.8)'
-  }
-  if (route.path === '/about') {
-    return 'rgba(111, 186, 69, 0.8)'
-  }
-  // return 'transparent' // 首页背景透明
-  return 'rgba(129, 135, 137, 0.3)'
-})
+import { RouterView } from 'vue-router'
 </script>
 
 <style scoped lang="scss">

@@ -41,3 +41,8 @@ export const getVideoUrl = (filename) => {
 export const getVideoCoverUrl = (filename) => {
   return `${RESOURCE_BASE_URL.VIDEO_COVER}/${filename}`
 }
+
+
+
+
+

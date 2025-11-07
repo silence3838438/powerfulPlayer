@@ -1,0 +1,68 @@
+{
+  "id": "immersive-media-player",
+  "displayName": "沉浸式音视频播放器",
+  "version": "1.0.1",
+  "description": "一款功能强大的沉浸式音视频播放器插件，提供视频播放器和媒体画廊组件",
+  "keywords": [
+    "video",
+    "audio",
+    "player",
+    "media",
+    "gallery",
+    "immersive",
+    "音视频",
+    "播放器",
+    "媒体画廊"
+  ],
+  "repository": "",
+  "engines": {
+    "HBuilderX": "^3.0.0"
+  },
+  "dcloudext": {
+    "type": "component-vue",
+    "sale": {
+      "regular": {
+        "price": "0.00"
+      },
+      "sourcecode": {
+        "price": "0.00"
+      }
+    },
+    "contact": {
+      "qq": ""
+    },
+    "declaration": {
+      "ads": "无",
+      "data": "无",
+      "permissions": "无"
+    },
+    "npmurl": ""
+  },
+  "uni_modules": {
+    "dependencies": [],
+    "encrypt": [],
+    "platforms": {
+      "cloud": {
+        "tcb": "y",
+        "aliyun": "y"
+      },
+      "client": {
+        "Vue": {
+          "vue2": "n",
+          "vue3": "y"
+        }
+      }
+    }
+  },
+  "main": "src/index.js",
+  "types": "types/index.d.ts",
+  "files": [
+    "src",
+    "types",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "author": "",
+  "license": "MIT"
+}

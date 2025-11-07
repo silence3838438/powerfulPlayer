@@ -102,10 +102,6 @@
 				</div>
 			</div>
 		</div>
-
-		<div class="home-footer">
-			<Footer :isFixed="false"></Footer>
-		</div>
 	</div>
 </template>
 
@@ -116,7 +112,6 @@
 		onMounted,
 		onUnmounted
 	} from 'vue'
-	import Footer from '@/components/footer/index.vue'
 	import VideoPlayer from '@/components/video-player/index.vue'
 	import {
 		getImageUrl,
@@ -546,12 +541,14 @@
 
 	// 选择分类
 	const selectCategory = (categoryIndex) => {
-		console.log('选择分类:', categoryIndex)
+		console.log('🎯 选择分类:', categoryIndex)
 		const selectedCategory = data.pageData.categories[categoryIndex]
 		if (!selectedCategory) {
-			console.error('选中的分类不存在')
+			console.error('❌ 选中的分类不存在')
 			return
 		}
+		
+		console.log('📂 选中的分类:', selectedCategory.name, selectedCategory.nameEn)
 		
 		// 停止当前播放的视频
 		if (videoPlayerRef.value) {
@@ -565,8 +562,7 @@
 		
 		// 更新当前视频描述
 		data.currentVideoDescription = data.pageData.categories[categoryIndex]?.description || ''
-		console.log('更新视频描述 - categoryIndex:', categoryIndex)
-		console.log('更新视频描述 - currentVideoDescription:', data.currentVideoDescription)
+		console.log('📝 更新视频描述 - categoryIndex:', categoryIndex)
 
 		// 根据分类筛选视频
 		data.filteredVideoList = data.pageData.videoList.filter(video =>
@@ -576,8 +572,8 @@
 		// 重置到第一页
 		data.currentPage = 0
 
-		console.log('筛选后的视频列表:', data.filteredVideoList)
-		console.log('当前分类:', selectedCategory.name, selectedCategory.nameEn)
+		console.log('🎬 筛选后的视频列表数量:', data.filteredVideoList.length)
+		console.log('视频列表详情:', data.filteredVideoList.map(v => ({ title: v.title, src: v.src })))
 
 		// 生成分类对应的二维码URL
 		generateQRCodeForCategory(selectedCategory.name, categoryIndex)
@@ -588,6 +584,11 @@
 		// 默认选中第一个视频，但不自动播放
 		if (data.filteredVideoList.length > 0) {
 			const firstVideo = data.filteredVideoList[0]
+			console.log('🎥 准备加载第一个视频:')
+			console.log('  - 标题:', firstVideo.title)
+			console.log('  - 视频源:', firstVideo.src)
+			console.log('  - 封面:', firstVideo.cover)
+			
 			data.currentVideo = firstVideo.src
 			data.currentVideoTitle = firstVideo.title
 			data.currentVideoCover = firstVideo.cover
@@ -599,9 +600,13 @@
 
 			// 加载视频但不播放
 			if (videoPlayerRef.value) {
+				console.log('📺 调用 videoPlayer.load() 加载视频')
 				videoPlayerRef.value.load()
+			} else {
+				console.error('❌ videoPlayerRef 不存在，无法加载视频')
 			}
 		} else {
+			console.warn('⚠️ 该分类下没有视频')
 			// 如果没有视频，清空当前视频
 			data.currentVideo = ''
 			data.currentVideoTitle = ''
