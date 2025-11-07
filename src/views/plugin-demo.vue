@@ -156,7 +156,7 @@ const data = reactive({
       title: '大兔子邦尼 - 友谊篇',
       titleEn: 'Big Buck Bunny - Friendship',
       cover: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg',
-      src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+      src: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_30MB.mp4',
       category: '动画短片',
       categoryEn: 'Animation'
     },
@@ -165,7 +165,7 @@ const data = reactive({
       title: '大象之梦 - 探索篇',
       titleEn: 'Elephants Dream - Exploration',
       cover: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/ElephantsDream.jpg',
-      src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
+      src: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_5MB.mp4',
       category: '动画短片',
       categoryEn: 'Animation'
     },
@@ -174,7 +174,7 @@ const data = reactive({
       title: '辛特尔 - 勇气篇',
       titleEn: 'Sintel - Courage',
       cover: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/Sintel.jpg',
-      src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',
+      src: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_10MB.mp4',
       category: '动画短片',
       categoryEn: 'Animation'
     },
@@ -183,17 +183,17 @@ const data = reactive({
       title: '钢铁之泪 - 未来篇',
       titleEn: 'Tears of Steel - Future',
       cover: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/TearsOfSteel.jpg',
-      src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
+      src: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/1080/Big_Buck_Bunny_1080_10s_5MB.mp4',
       category: '动画短片',
       categoryEn: 'Animation'
     },
-    // 汽车世界分类 - 8个视频
+    // 汽车世界分类 - 8个视频（使用移动端友好的视频源）
     {
       id: 11,
       title: '大众GTI深度评测',
       titleEn: 'Volkswagen GTI Review',
       cover: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/VolkswagenGTIReview.jpg',
-      src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/VolkswagenGTIReview.mp4',
+      src: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4',
       category: '汽车世界',
       categoryEn: 'Automotive'
     },
@@ -202,7 +202,7 @@ const data = reactive({
       title: '公牛跑越野挑战赛',
       titleEn: 'We Are Going On Bullrun',
       cover: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/WeAreGoingOnBullrun.jpg',
-      src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4',
+      src: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_2MB.mp4',
       category: '汽车世界',
       categoryEn: 'Automotive'
     },
@@ -211,7 +211,7 @@ const data = reactive({
       title: '大众GTI性能测试',
       titleEn: 'GTI Performance Test',
       cover: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/VolkswagenGTIReview.jpg',
-      src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/VolkswagenGTIReview.mp4',
+      src: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_3MB.mp4',
       category: '汽车世界',
       categoryEn: 'Automotive'
     },
@@ -220,7 +220,7 @@ const data = reactive({
       title: '公牛跑 - 激情驾驶',
       titleEn: 'Bullrun - Passion Drive',
       cover: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/WeAreGoingOnBullrun.jpg',
-      src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4',
+      src: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_4MB.mp4',
       category: '汽车世界',
       categoryEn: 'Automotive'
     },
@@ -229,7 +229,7 @@ const data = reactive({
       title: '大众GTI驾驶体验',
       titleEn: 'GTI Driving Experience',
       cover: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/VolkswagenGTIReview.jpg',
-      src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/VolkswagenGTIReview.mp4',
+      src: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_3MB.mp4',
       category: '汽车世界',
       categoryEn: 'Automotive'
     },
@@ -238,7 +238,7 @@ const data = reactive({
       title: '越野赛事精彩集锦',
       titleEn: 'Off-road Racing Highlights',
       cover: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/WeAreGoingOnBullrun.jpg',
-      src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4',
+      src: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_4MB.mp4',
       category: '汽车世界',
       categoryEn: 'Automotive'
     },
@@ -247,7 +247,7 @@ const data = reactive({
       title: '性能钢炮全面解析',
       titleEn: 'Hot Hatch Analysis',
       cover: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/VolkswagenGTIReview.jpg',
-      src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/VolkswagenGTIReview.mp4',
+      src: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_3MB.mp4',
       category: '汽车世界',
       categoryEn: 'Automotive'
     },
@@ -256,7 +256,7 @@ const data = reactive({
       title: '极限赛道挑战',
       titleEn: 'Ultimate Track Challenge',
       cover: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/WeAreGoingOnBullrun.jpg',
-      src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4',
+      src: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_4MB.mp4',
       category: '汽车世界',
       categoryEn: 'Automotive'
     },
@@ -266,7 +266,7 @@ const data = reactive({
       title: '辛特尔传奇 - 科幻冒险',
       titleEn: 'Sintel - Sci-fi Adventure',
       cover: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/Sintel.jpg',
-      src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',
+      src: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_2MB.mp4',
       category: '科技生活',
       categoryEn: 'Tech & Life'
     },
@@ -275,7 +275,7 @@ const data = reactive({
       title: '钢铁之泪 - 未来科幻世界',
       titleEn: 'Tears of Steel - Future World',
       cover: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/TearsOfSteel.jpg',
-      src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
+      src: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_3MB.mp4',
       category: '科技生活',
       categoryEn: 'Tech & Life'
     },
@@ -284,7 +284,7 @@ const data = reactive({
       title: '大象之梦 - 虚拟现实',
       titleEn: 'Elephants Dream - Virtual Reality',
       cover: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/ElephantsDream.jpg',
-      src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
+      src: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_4MB.mp4',
       category: '科技生活',
       categoryEn: 'Tech & Life'
     },
@@ -293,7 +293,7 @@ const data = reactive({
       title: '辛特尔 - 数字奇幻',
       titleEn: 'Sintel - Digital Fantasy',
       cover: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/Sintel.jpg',
-      src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',
+      src: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_2MB.mp4',
       category: '科技生活',
       categoryEn: 'Tech & Life'
     },
@@ -302,7 +302,7 @@ const data = reactive({
       title: '钢铁之泪 - 人工智能',
       titleEn: 'Tears of Steel - AI',
       cover: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/TearsOfSteel.jpg',
-      src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
+      src: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_3MB.mp4',
       category: '科技生活',
       categoryEn: 'Tech & Life'
     },
@@ -311,7 +311,7 @@ const data = reactive({
       title: '大象之梦 - 机械奇观',
       titleEn: 'Elephants Dream - Mechanical Wonder',
       cover: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/ElephantsDream.jpg',
-      src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
+      src: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_4MB.mp4',
       category: '科技生活',
       categoryEn: 'Tech & Life'
     },
@@ -320,7 +320,7 @@ const data = reactive({
       title: '辛特尔 - 科技与魔法',
       titleEn: 'Sintel - Tech & Magic',
       cover: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/Sintel.jpg',
-      src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',
+      src: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_2MB.mp4',
       category: '科技生活',
       categoryEn: 'Tech & Life'
     },
@@ -329,7 +329,7 @@ const data = reactive({
       title: '钢铁之泪 - 赛博朋克',
       titleEn: 'Tears of Steel - Cyberpunk',
       cover: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/TearsOfSteel.jpg',
-      src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
+      src: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_3MB.mp4',
       category: '科技生活',
       categoryEn: 'Tech & Life'
     },
@@ -339,7 +339,7 @@ const data = reactive({
       title: '大兔子邦尼的冒险',
       titleEn: 'Big Buck Bunny Adventure',
       cover: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg',
-      src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+      src: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/1080/Big_Buck_Bunny_1080_10s_1MB.mp4',
       category: '经典回顾',
       categoryEn: 'Classic Review'
     },
@@ -348,7 +348,7 @@ const data = reactive({
       title: '大象之梦经典版',
       titleEn: 'Elephants Dream Classic',
       cover: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/ElephantsDream.jpg',
-      src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
+      src: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_4MB.mp4',
       category: '经典回顾',
       categoryEn: 'Classic Review'
     },
@@ -357,7 +357,7 @@ const data = reactive({
       title: '辛特尔 - 经典重温',
       titleEn: 'Sintel - Classic Revisit',
       cover: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/Sintel.jpg',
-      src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',
+      src: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_2MB.mp4',
       category: '经典回顾',
       categoryEn: 'Classic Review'
     },
@@ -366,7 +366,7 @@ const data = reactive({
       title: '钢铁之泪 - 永恒经典',
       titleEn: 'Tears of Steel - Eternal Classic',
       cover: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/TearsOfSteel.jpg',
-      src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
+      src: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_3MB.mp4',
       category: '经典回顾',
       categoryEn: 'Classic Review'
     },
@@ -375,7 +375,7 @@ const data = reactive({
       title: '大兔子邦尼 - 怀旧之作',
       titleEn: 'Big Buck Bunny - Nostalgia',
       cover: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg',
-      src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+      src: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/1080/Big_Buck_Bunny_1080_10s_1MB.mp4',
       category: '经典回顾',
       categoryEn: 'Classic Review'
     },
@@ -384,7 +384,7 @@ const data = reactive({
       title: '大象之梦 - 永不褪色',
       titleEn: 'Elephants Dream - Timeless',
       cover: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/ElephantsDream.jpg',
-      src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
+      src: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_4MB.mp4',
       category: '经典回顾',
       categoryEn: 'Classic Review'
     },
@@ -393,7 +393,7 @@ const data = reactive({
       title: '辛特尔 - 传奇再现',
       titleEn: 'Sintel - Legend Returns',
       cover: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/Sintel.jpg',
-      src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',
+      src: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_2MB.mp4',
       category: '经典回顾',
       categoryEn: 'Classic Review'
     },
@@ -402,7 +402,7 @@ const data = reactive({
       title: '钢铁之泪 - 回忆录',
       titleEn: 'Tears of Steel - Memoir',
       cover: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/TearsOfSteel.jpg',
-      src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
+      src: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_3MB.mp4',
       category: '经典回顾',
       categoryEn: 'Classic Review'
     },
